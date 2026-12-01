@@ -72,13 +72,32 @@ const network = [
   },
 ]
 
-// Who answers what. `note` says what a person is here, where their title in
-// team.js would mislead: David Szilagyi coordinates CORE Labs and studied at
-// Babeș-Bolyai, but his doctorate is at TU Clausthal, so he is not a PhD
-// student of this group and must not be shown as one.
+// Who answers what. `note` is one or two lines on who the person is; for
+// David Szilagyi it also corrects what his title in team.js would suggest:
+// he coordinates CORE Labs and studied at Babeș-Bolyai, but his doctorate is
+// at TU Clausthal, so he is not a PhD student of this group and must not be
+// shown as one.
 const contacts = [
-  { about: ['Promotion', 'PhD'], member: 'sacarea' },
-  { about: ['Robotics Club', 'Robotics Club'], member: 'benta' },
+  {
+    about: ['Promotion', 'PhD'],
+    member: 'sacarea',
+    // Sources (checked 2026-12): his managerial programme for the German line
+    // (deutsch.ubbcluj.ro, 2024) and Economedia, 20 March 2025.
+    note: [
+      'Prorektor der Babeș-Bolyai-Universität für die deutschsprachigen Studien. Forscht zu Formaler Begriffsanalyse und Wissensrepräsentation.',
+      'Vice-rector of Babeș-Bolyai University for the German-language programmes. Works on formal concept analysis and knowledge representation.',
+    ],
+  },
+  {
+    about: ['Robotics Club', 'Robotics Club'],
+    member: 'benta',
+    // Sources (checked 2026-12): his CV on cs.ubbcluj.ro (Lect. dr. ing., Dec
+    // 2024) and his papers since 2024 as listed by DBLP.
+    note: [
+      'Dozent für Informatik an der Babeș-Bolyai-Universität. Arbeitet zu Simulation für autonomes Fahren, Federated Learning und KI in der Lehre.',
+      'Lecturer in computer science at Babeș-Bolyai University. Works on simulation for autonomous driving, federated learning and AI in education.',
+    ],
+  },
   {
     about: ['CORE Labs', 'CORE Labs'],
     member: 'szilagyi',
