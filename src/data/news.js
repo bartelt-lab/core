@@ -374,8 +374,8 @@ export const news = [
             'Together with Babeș-Bolyai University in Cluj and the University of Rostock, TU Clausthal has put the first lab of the European CORE Labs network into operation: a platform for embodied AI.',
         ],
         lead: [
-            'Bei einer Auftaktveranstaltung ging an der TU Clausthal das erste Labor der [CORE Labs](/core-labs) offiziell in Betrieb. Die Forschungsgruppe CORE am ISSE hat die Initiative gemeinsam mit der Babeș-Bolyai-Universität in Cluj und der Universität Rostock gestartet ([Pressemitteilung der TU Clausthal](https://www.tu-clausthal.de/pressemitteilungen/pressemitteilungendetail/europaeisches-robotiknetzwerk-fuer-embodied-ai-startet-an-der-tu-clausthal)).',
-            'At a kick-off event, the first lab of the [CORE Labs](/core-labs) went into official operation at TU Clausthal. The CORE research group at the ISSE started the initiative together with Babeș-Bolyai University in Cluj and the University of Rostock ([TU Clausthal press release](https://www.tu-clausthal.de/pressemitteilungen/pressemitteilungendetail/europaeisches-robotiknetzwerk-fuer-embodied-ai-startet-an-der-tu-clausthal), in German).',
+            'Bei einer Auftaktveranstaltung ging an der TU Clausthal das erste Labor der [CORE Labs](/core-robotics) offiziell in Betrieb. Die Forschungsgruppe CORE am ISSE hat die Initiative gemeinsam mit der Babeș-Bolyai-Universität in Cluj und der Universität Rostock gestartet ([Pressemitteilung der TU Clausthal](https://www.tu-clausthal.de/pressemitteilungen/pressemitteilungendetail/europaeisches-robotiknetzwerk-fuer-embodied-ai-startet-an-der-tu-clausthal)).',
+            'At a kick-off event, the first lab of the [CORE Labs](/core-robotics) went into official operation at TU Clausthal. The CORE research group at the ISSE started the initiative together with Babeș-Bolyai University in Cluj and the University of Rostock ([TU Clausthal press release](https://www.tu-clausthal.de/pressemitteilungen/pressemitteilungendetail/europaeisches-robotiknetzwerk-fuer-embodied-ai-startet-an-der-tu-clausthal), in German).',
         ],
         body: [
             [
@@ -390,10 +390,10 @@ export const news = [
         cta: {
             heading: ['Mehr zu den CORE Labs', 'More on CORE Labs'],
             text: [
-                'Laborausstattung, Demonstrationen und Projekte stehen auf der [Seite der CORE Labs](/core-labs).',
-                'Equipment, demonstrations and projects are on the [CORE Labs page](/core-labs).',
+                'Laborausstattung, Demonstrationen und Projekte stehen auf der [Seite der CORE Labs](/core-robotics).',
+                'Equipment, demonstrations and projects are on the [CORE Labs page](/core-robotics).',
             ],
-            href: '/core-labs',
+            href: '/core-robotics',
             label: ['Zu den CORE Labs', 'See CORE Labs'],
         },
         image: '/images/news/core-labs-opening.webp',
@@ -432,8 +432,8 @@ export const news = [
                 'Dressed as Saint Nicholas, Thorsten handed out gifts, walked across the uneven paving and applauded the crowd: his first encounters with the public. Students of Digital Technologies, exchange students from Babeș-Bolyai University in Cluj-Napoca and pupils of the Ratsgymnasium Goslar, who are planning a taster study period at TU Clausthal, came along.',
             ],
             [
-                'Der Auftritt markierte den Start des neuen Labors für kognitive Robotik unter Leitung von Prof. Christian Bartelt. Dort erforscht die Gruppe Methoden, mit denen Roboter aus ihrer Umgebung und aus der Interaktion mit Menschen lernen, um sich in den Alltag einzufügen. Ende November 2025 gründete die Gruppe mit der Babeș-Bolyai-Universität außerdem die europäische Initiative [CORE Labs](/core-labs).',
-                'The appearance marked the start of the new lab for cognitive robotics led by Prof. Christian Bartelt. There the group researches methods that let robots learn from their surroundings and from interaction with people, so they can fit into everyday life. At the end of November 2025 the group also founded the European [CORE Labs](/core-labs) initiative with Babeș-Bolyai University.',
+                'Der Auftritt markierte den Start des neuen Labors für kognitive Robotik unter Leitung von Prof. Christian Bartelt. Dort erforscht die Gruppe Methoden, mit denen Roboter aus ihrer Umgebung und aus der Interaktion mit Menschen lernen, um sich in den Alltag einzufügen. Ende November 2025 gründete die Gruppe mit der Babeș-Bolyai-Universität außerdem die europäische Initiative [CORE Labs](/core-robotics).',
+                'The appearance marked the start of the new lab for cognitive robotics led by Prof. Christian Bartelt. There the group researches methods that let robots learn from their surroundings and from interaction with people, so they can fit into everyday life. At the end of November 2025 the group also founded the European [CORE Labs](/core-robotics) initiative with Babeș-Bolyai University.',
             ],
         ],
         image: '/images/news/goslar-christmas-market.webp',

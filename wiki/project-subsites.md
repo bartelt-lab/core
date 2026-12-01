@@ -72,11 +72,11 @@ adding a separate Objective section up top.
 ### Back-to-labs pill (steal this)
 
 A white pill, primary text, top of the page or bottom of the hero — links to
-`/core-labs`. Use the `BackToLabsPill` component, which carries exactly these classes
+`/core-robotics`. Use the `BackToLabsPill` component, which carries exactly these classes
 in its `dark` and `light` variants; the snippet is here to show what it renders:
 
 ```jsx
-<Link to="/core-labs"
+<Link to="/core-robotics"
   className="inline-flex items-center gap-2 rounded-full border border-white/30 bg-white/90 px-4 py-2 text-[11px] font-bold uppercase tracking-[0.18em] text-primary-700 shadow-lg shadow-slate-950/30 backdrop-blur transition hover:-translate-y-0.5 hover:bg-white hover:text-primary-900">
   <FaArrowLeft className="h-3 w-3" /> CORE Labs
 </Link>

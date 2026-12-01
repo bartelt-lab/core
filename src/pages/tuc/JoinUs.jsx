@@ -26,7 +26,7 @@ const NETWORK = {
     shared: [
         {
             icon: FiLayers,
-            to: '/core-labs',
+            to: '/core-robotics',
             title: ['Gemeinsame Labore', 'Shared labs'],
             text: [
                 'Die CORE Labs an der TU Clausthal und der Babeș-Bolyai-Universität, verbunden durch gemeinsame Experimente und technische Plattformen.',

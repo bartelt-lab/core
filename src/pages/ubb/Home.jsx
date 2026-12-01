@@ -17,7 +17,7 @@ import { useLanguage } from '../../i18n/useLanguage'
 //   - the people to write to, each for one thing
 // There is no photo of the group and no list of members, so the page has
 // neither a group picture nor a people grid; the contacts are the people
-// it shows. The laboratories are described on /core-labs only.
+// it shows. The laboratories are described on /core-robotics only.
 //
 // Colour: the Babeș-Bolyai blue (site-*) marks place only: kickers, tints,
 // the wordmark. Everything one can click is green (wiki/visual-identity.md).
@@ -50,14 +50,14 @@ const club = {
 // section of one there.
 const network = [
   {
-    to: '/core-labs#autonomous',
-    kicker: ['CORE Labs', 'CORE Labs'],
+    to: '/core-robotics#autonomous',
+    kicker: ['CORE Robotics', 'CORE Robotics'],
     title: ['Labor für autonomes Fahren', 'Autonomous driving lab'],
     text: ['Demonstrationen zu Fahrzeugsehen, Simulation und Planung.', 'Demonstrations of vehicle vision, simulation and planning.'],
   },
   {
-    to: '/core-labs#cluj',
-    kicker: ['CORE Labs', 'CORE Labs'],
+    to: '/core-robotics#cluj',
+    kicker: ['CORE Robotics', 'CORE Robotics'],
     title: ['Humanoide Robotik', 'Humanoid robotics'],
     text: ['Eine neue Plattform für Embodied AI, im Aufbau.', 'A new platform for embodied AI, being set up.'],
   },

@@ -255,14 +255,14 @@ const HumanAwarenessDetection = () => {
                 </div>
 
                 <Link
-                    to="/core-labs"
+                    to="/core-robotics"
                     className="group mt-5 flex flex-wrap items-center justify-between gap-x-6 gap-y-3 rounded-2xl border border-primary-200 bg-primary-50/70 px-5 py-4 shadow-sm transition hover:border-primary-300 hover:bg-primary-50"
                 >
                     <span className="block">
                         <span className="block text-[10px] font-bold uppercase tracking-[0.18em] text-primary-700">
                             {pick('Part of', 'Teil von')}
                         </span>
-                        <span className="mt-1 block text-base font-bold text-primary-900">CORE Labs</span>
+                        <span className="mt-1 block text-base font-bold text-primary-900">CORE Robotics</span>
                         <span className="mt-1 block max-w-2xl text-xs leading-5 text-slate-600">
                             {pick(
                                 'A CORE Robotics Lab project at Clausthal University of Technology, run with partners in Mannheim and Cluj-Napoca.',
@@ -271,7 +271,7 @@ const HumanAwarenessDetection = () => {
                         </span>
                     </span>
                     <span className="inline-flex shrink-0 items-center gap-2 text-[11px] font-bold uppercase tracking-[0.18em] text-primary-700">
-                        {pick('Explore CORE Labs', 'CORE Labs entdecken')}
+                        {pick('Explore CORE Robotics', 'CORE Robotics entdecken')}
                         <FaArrowRight className="h-3 w-3 transition group-hover:translate-x-0.5" aria-hidden="true" />
                     </span>
                 </Link>

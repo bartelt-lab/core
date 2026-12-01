@@ -27,7 +27,7 @@ A floating pill at the top of every network page.
   page.
 - **CORE Labs** is not a page but a group of two labs, drawn as a pill with a
   green gradient rim (`LabsPill`): a "CORE Labs" tag, then **Robotics**
-  (`/core-labs` and its project pages, `ROBOTICS_PATHS`) and **Tab** (CORE Tab,
+  (`/core-robotics` and its project pages, `ROBOTICS_PATHS`) and **Tab** (CORE Tab,
   tabular foundation models, `/core-tab`). The tag is not a link. In the menu
   below 1024px the same two show as a rimmed block with a one-line tagline each.
 - **Join Us:** the outlined button, to `/join-us`.
@@ -149,7 +149,7 @@ with an empty list, or none, has no dots.
 it neither scrolls nor lights up. Two traps:
 
 1. **An id can come from a child component, not the page file.**
-   - `/core-labs` gets `#dynamo` and `#autonomous` from
+   - `/core-robotics` gets `#dynamo` and `#autonomous` from
      `components/demonstrations/DemonstrationsSection.jsx`.
    - Project pages get `#hero #features #evaluation #extra` from
      `components/tuc/ProjectLayout.jsx`. `#evaluation` only renders when
@@ -164,7 +164,7 @@ Current lists:
 | Path | Dots |
 |---|---|
 | `/`, `/network` | hero, news, research, network, team, contact |
-| `/core-labs` | hero, initiative, dynamo, autonomous, augmentation, publications, cluj |
+| `/core-robotics` | hero, initiative, dynamo, autonomous, augmentation, publications, cluj |
 | `/ai-team-projects` | hero, active-projects, archive (`testimonials` is switched off) |
 | `/compute-cluster` | hero, purpose, capabilities, sites, policies |
 

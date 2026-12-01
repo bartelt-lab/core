@@ -60,7 +60,7 @@ const CoreLabs = () => {
 
         <div className="container relative z-10 mx-auto max-w-7xl px-6 md:px-12 lg:px-20">
           <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.2 }} className="max-w-3xl">
-            <p className="mb-4 text-sm font-bold uppercase tracking-[0.22em] text-secondary-400">CORE Labs</p>
+            <p className="mb-4 text-sm font-bold uppercase tracking-[0.22em] text-secondary-400">CORE Robotics</p>
             <h1 className="mb-6 text-4xl font-heading font-bold leading-tight tracking-tight text-white md:text-5xl lg:text-7xl">
               {pick(
                 <>Labs for Cognitive<br className="hidden md:block" /> Robotics in Europe</>,
@@ -103,8 +103,8 @@ const CoreLabs = () => {
               </h2>
               <p className="text-base leading-7 text-slate-700 md:text-lg md:leading-8">
                 {pick(
-                  'CORE Labs runs shared laboratories in Goslar, Cluj-Napoca, and Rostock as a single facility. A joint compute cluster, common datasets, and a co-supervised student project programme let teams collaborate across borders.',
-                  'CORE Labs betreibt gemeinsame Labore in Goslar, Cluj-Napoca und Rostock als eine zusammenhängende Einrichtung. Ein gemeinsamer Rechencluster, gemeinsame Datensätze und co-betreute Studierendenprojekte ermöglichen grenzüberschreitende Zusammenarbeit.',
+                  'CORE Robotics runs shared laboratories in Goslar, Cluj-Napoca, and Rostock as a single facility. A joint compute cluster, common datasets, and a co-supervised student project programme let teams collaborate across borders.',
+                  'CORE Robotics betreibt gemeinsame Labore in Goslar, Cluj-Napoca und Rostock als eine zusammenhängende Einrichtung. Ein gemeinsamer Rechencluster, gemeinsame Datensätze und co-betreute Studierendenprojekte ermöglichen grenzüberschreitende Zusammenarbeit.',
                 )}
               </p>
               <p className="mt-4 text-base leading-7 text-slate-700 md:text-lg md:leading-8">
@@ -222,7 +222,7 @@ const CoreLabs = () => {
       <section id="publications" className="scroll-mt-24 border-t border-slate-100 bg-gradient-to-br from-white via-slate-50 to-white py-10 md:py-14">
         <div className="container mx-auto grid max-w-6xl gap-8 px-6 md:grid-cols-[1fr_0.82fr] md:items-center md:px-12 lg:px-20">
           <div>
-            <p className="mb-3 text-xs font-bold uppercase tracking-[0.22em] text-primary-700">CORE Labs</p>
+            <p className="mb-3 text-xs font-bold uppercase tracking-[0.22em] text-primary-700">CORE Robotics</p>
             <h2 className="mb-4 text-3xl font-heading font-bold leading-tight tracking-tight text-slate-950 md:text-4xl">{pick('Research publications', 'Forschungspublikationen')}</h2>
             <p className="text-sm leading-6 text-slate-600">
               {pick(
@@ -248,7 +248,7 @@ const CoreLabs = () => {
         <div className="mx-auto max-w-7xl px-6 md:px-8">
           <div className="grid gap-10 lg:grid-cols-[0.72fr_1.28fr] lg:items-center">
             <div>
-              <p className="text-xs font-bold uppercase tracking-[0.22em] text-primary-300">CORE Labs · Cluj-Napoca</p>
+              <p className="text-xs font-bold uppercase tracking-[0.22em] text-primary-300">CORE Robotics · Cluj-Napoca</p>
               <h2 className="mt-3 text-3xl font-semibold tracking-tight md:text-5xl">{pick('Humanoid robotics in Cluj', 'Humanoide Robotik in Cluj')}</h2>
               <p className="mt-5 text-base leading-8 text-slate-300">
                 {pick(

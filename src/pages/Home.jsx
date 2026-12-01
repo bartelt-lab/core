@@ -38,7 +38,7 @@ const topicIcons = [FaTable, FaEye, FaRobot, FaComments, FaCode, FaLightbulb]
 const researchLinks = [
   { to: '/publications', label: ['Publikationen', 'Publications'] },
   { to: '/industry-projects', label: ['Industrieprojekte', 'Industry Projects'] },
-  { to: '/core-labs', label: ['CORE Labs', 'CORE Labs'] },
+  { to: '/core-robotics', label: ['CORE Robotics', 'CORE Robotics'] },
   { to: '/ai-team-projects', label: ['AI-Team-Projekte', 'AI Team Projects'] },
 ]
 
@@ -86,7 +86,7 @@ const Home = () => {
   const [leadNews, ...moreNews] = homepageNews
 
   // Other pages deep-link a single person as `/#member-<slug>` (see the
-  // institutions card on /core-labs). The browser cannot honour that hash on a
+  // institutions card on /core-robotics). The browser cannot honour that hash on a
   // client-side navigation, so scroll and flag the card here.
   const location = useLocation()
   const requestedSlug = location.hash.startsWith(MEMBER_HASH) ? location.hash.slice(MEMBER_HASH.length) : ''

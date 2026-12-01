@@ -110,7 +110,7 @@ neither a figure nor a first page.
 topic filter on `/publications`.
 
 **A paper tagged `robotics` also appears on the CORE Labs page.** That is the
-only switch for it: to put a paper on `/core-labs`, give it that topic; to take
+only switch for it: to put a paper on `/core-robotics`, give it that topic; to take
 it off, remove the topic.
 
 The topic list and most assignments were drafted from the titles in November

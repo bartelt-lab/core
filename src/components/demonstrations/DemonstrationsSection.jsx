@@ -6,7 +6,7 @@ import assetUrl from '../../utils/assetUrl'
 import ProjectPeople from '../common/ProjectPeople'
 
 // tightTop trims the first section's top padding for pages that already end
-// their previous section close to the fold (/core-labs). /demos opens with this
+// their previous section close to the fold (/core-robotics). /demos opens with this
 // component, so it keeps the roomier default.
 const DemonstrationsSection = ({ priority = false, tightTop = false }) => {
   return (

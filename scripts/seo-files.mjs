@@ -124,7 +124,7 @@ function buildLlmsTxt() {
         '> software, autonomous systems, and machine learning. CORE is a community of',
         '> researchers, not an official body of these universities.',
         '',
-        group('Overview', (r) => r.path === '/' || ['/core-labs', '/publications', '/compute-cluster', '/demos'].includes(r.path)),
+        group('Overview', (r) => r.path === '/' || ['/core-robotics', '/publications', '/compute-cluster', '/demos'].includes(r.path)),
         group('Research demonstrators', (r) => ['/dynamo', '/leader-following', '/vial-sort'].includes(r.path)),
         group('AI Team Projects', (r) => r.path.startsWith('/ai-team-projects')),
         group('Cognitive Software (TU Clausthal)', (r) => r.path.startsWith('/tuc')),

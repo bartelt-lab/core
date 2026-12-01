@@ -100,11 +100,21 @@ export const routes = [
     image: item.image,
   })),
   {
-    path: '/core-labs',
+    path: '/core-robotics',
     source: 'src/pages/CoreLabs.jsx',
-    title: 'CORE Labs',
+    title: 'CORE Robotics | CORE',
     description:
       'The laboratories behind the CORE Network: robotics, multi-modal egocentric perception, spatial reasoning, and robot learning across Goslar, Cluj-Napoca, and Rostock.',
+  },
+  // CORE Labs was renamed CORE Robotics (2026-12); the old URL forwards there
+  // (ForwardKeepingHash in App.jsx) and stays prerendered as an alias.
+  {
+    path: '/core-labs',
+    source: 'src/pages/CoreLabs.jsx',
+    title: 'CORE Robotics | CORE',
+    description:
+      'The laboratories behind the CORE Network: robotics, multi-modal egocentric perception, spatial reasoning, and robot learning across Goslar, Cluj-Napoca, and Rostock.',
+    canonical: '/core-robotics',
   },
   {
     path: '/demos',

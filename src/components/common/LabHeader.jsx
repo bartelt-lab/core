@@ -35,7 +35,7 @@ const networkNav = (lab) => [
     { to: `/publications?institution=${lab}`, label: ['Publikationen', 'Publications'] },
     { to: '/industry-projects', label: ['Industrie', 'Industry'] },
     // The two CORE Labs, grouped in the top row as in the network navbar.
-    { to: '/core-labs', label: ['CORE Robotics', 'CORE Robotics'], short: 'Robotics', coreLab: true },
+    { to: '/core-robotics', label: ['CORE Robotics', 'CORE Robotics'], short: 'Robotics', coreLab: true },
     { to: '/core-tab', label: ['CORE Tab', 'CORE Tab'], short: 'Tab', coreLab: true },
     { to: '/ai-team-projects', label: ['AI-Team-Projekte', 'AI Team Projects'] },
     { to: '/compute-cluster', label: ['Cluster', 'Cluster'] },

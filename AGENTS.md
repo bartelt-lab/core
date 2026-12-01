@@ -21,7 +21,7 @@ It describes three kinds of thing, and mixing them is the commonest mistake:
 - **the network** (CORE itself): every page not under `/tuc` or `/ubb`;
 - **a group** (the researchers at one place): TU Clausthal at `/tuc/*`,
   CORE Cluj at `/ubb`; the Rostock group has its own site;
-- **the labs** (CORE Labs, the shared laboratories): `/core-labs` and its
+- **the labs** (CORE Labs, the shared laboratories): `/core-robotics` and its
   project pages.
 
 Wording, in everything a visitor reads or hears: TU Clausthal, CORE Cluj and
@@ -63,7 +63,7 @@ footer:
 | `UbbShell` | `/ubb` | `components/common/LabHeader.jsx` |
 
 Network pages: `/` and `/network` (same page), `/publications`,
-`/industry-projects` (+ `/medicar`), `/core-labs`, `/demos`, `/dynamo`,
+`/industry-projects` (+ `/medicar`), `/core-robotics`, `/demos`, `/dynamo`,
 `/vial-sort`, `/leader-following`, `/ai-team-projects` (+ 11 project pages),
 `/compute-cluster`, `/join-us`, `/join-us/tuc`, `/news` (+ one page per item),
 `/iclr-2025`, `/impressum`, `/datenschutz`. The full table with files, and the
@@ -105,9 +105,9 @@ Each is one line here; the linked page has the reasoning.
   used in links, so never rename one.
 - Publications: `src/data/publications.json` only; consumers import it through
   `data/publications.js`. `page` is written by `scripts/paper-pages.mjs`, not by
-  hand. A paper tagged `robotics` appears on `/core-labs`.
+  hand. A paper tagged `robotics` appears on `/core-robotics`.
   (`wiki/editing-content.md`)
-- Everything about a laboratory goes on `/core-labs`, once; a group's page
+- Everything about a laboratory goes on `/core-robotics`, once; a group's page
   links there. A group's page is shaped by what that group has to show: do not
   copy `/tuc`'s layout onto `/ubb`. (`wiki/site-structure.md`)
 - `/join-us` speaks for no single place; positions in Goslar are on
@@ -184,7 +184,7 @@ src/
                        pages), PartnerLogoStrip, fonts.js (IBM Plex Sans)
     ubb/               Layout (UbbShell)
   pages/
-    Home.jsx           network home          CoreLabs.jsx   /core-labs
+    Home.jsx           network home          CoreLabs.jsx   /core-robotics
     Publications.jsx   ComputeCluster.jsx    Demos.jsx      News*.jsx
     Dynamo.jsx VialSort.jsx LeaderFollowing.jsx HumanAwarenessDetection.jsx
     Iclr2025.jsx       legal/ (Impressum, Datenschutz, shared)

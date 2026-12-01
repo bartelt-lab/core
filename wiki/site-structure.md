@@ -12,14 +12,14 @@ site came from mixing two of them.
 |---|---|---|---|
 | **The network** | CORE: a network of researchers and research groups | everything not under `/tuc` or `/ubb` | floating pill navbar, CORE green |
 | **A group** | the researchers at one place: TU Clausthal, CORE Cluj, MDS Rostock | `/tuc/*`, `/ubb`; Rostock has its own site (mds-lab.de) | the group header (two tiers), the group's accent colour |
-| **The labs** | CORE Labs: the labs the network runs together. Two so far: CORE Robotics (the laboratories in Goslar, Cluj-Napoca and Rostock) and CORE Tab (tabular foundation models). No page of its own; the navbar groups the two | CORE Robotics: `/core-labs` and the project pages under it; CORE Tab: `/core-tab` (no page yet) | part of the network site |
+| **The labs** | CORE Labs: the labs the network runs together. Two so far: CORE Robotics (the laboratories in Goslar, Cluj-Napoca and Rostock) and CORE Tab (tabular foundation models). No page of its own; the navbar groups the two | CORE Robotics: `/core-robotics` and the project pages under it; CORE Tab: `/core-tab` (no page yet) | part of the network site |
 
 Rules that follow from this:
 
 - **CORE is a network of researchers, not of universities.** No page may read
   as if a university owned or ran the site. University logos appear as "where
   our members work", with the disclaimer in the footer.
-- **Everything about a laboratory goes on `/core-labs`,** once. A group's page
+- **Everything about a laboratory goes on `/core-robotics`,** once. A group's page
   links there; it does not describe the lab again. (`/ubb` used to be a second
   lab page; that is why this rule exists.)
 - **A group's page is about the group:** who to talk to, what they work on,
@@ -67,7 +67,7 @@ How the headers work, and how the jump between shells is animated, is in
 | `/`, `/network` | the network's home page: news, research, groups, team | `pages/Home.jsx` |
 | `/publications` | all papers of the network, with filters | `pages/Publications.jsx` |
 | `/industry-projects`, `/industry-projects/medicar` | funded and industry projects | `pages/tuc/IndustryProjects.jsx`, `pages/tuc/industry/MediCar.jsx` |
-| `/core-labs` | the laboratories: who, projects, papers | `pages/CoreLabs.jsx` |
+| `/core-robotics` | the laboratories: who, projects, papers | `pages/CoreLabs.jsx` |
 | `/dynamo`, `/vial-sort`, `/leader-following`, `/demos` | lab project pages | `pages/*.jsx` |
 | `/ai-team-projects`, `/ai-team-projects/<project>` | the student project programme | `pages/tuc/AiTeamProjects.jsx`, `pages/tuc/projects/*Project.jsx` |
 | `/compute-cluster` | the GenAI cluster | `pages/ComputeCluster.jsx` |
@@ -106,6 +106,7 @@ and an alias entry in `src/routes.js` with `canonical` set.
 | `/tuc/join-us` | `/join-us/tuc` |
 | `/tuc/iclr-2025` | `/iclr-2025` |
 | `/ai-team-projects/ai4ai` | `/ai-team-projects/ai4bim` |
+| `/core-labs` (keeps its `#section`, via `ForwardKeepingHash` in `App.jsx`) | `/core-robotics` (renamed 2026-12) |
 
 There is no `/tuc/publications` and no `/ai-team-projects/dynamo`.
 
@@ -113,9 +114,9 @@ There is no `/tuc/publications` and no `/ai-team-projects/dynamo`.
 
 | You have | It goes |
 |---|---|
-| a paper | `publications.json`; it appears on `/publications`, and on `/core-labs` if tagged `robotics` |
+| a paper | `publications.json`; it appears on `/publications`, and on `/core-robotics` if tagged `robotics` |
 | a new person | `team.js`; they appear in the network's team grid and on their group's page |
-| a lab demo, a robot, a lab photo | `/core-labs` |
+| a lab demo, a robot, a lab photo | `/core-robotics` |
 | something a group offers (a club, a course, a position) | that group's page |
 | a position | the group's own Join Us page if it has one (`/join-us/tuc`), else its card on `/join-us` |
 | an announcement | a news item in `news.js` |

@@ -14,7 +14,7 @@ const ROUTE_SECTIONS = {
         { id: 'team', label: 'Team' },
         { id: 'contact', label: 'Join us' },
     ],
-    '/core-labs': [
+    '/core-robotics': [
         { id: 'hero', label: 'Overview' },
         { id: 'initiative', label: 'Initiative' },
         { id: 'dynamo', label: 'Dynamo' },
@@ -62,7 +62,7 @@ const ROUTE_SECTIONS = {
 };
 
 // Routes with dark hero — sidebar uses light theme over the hero section
-const DARK_HERO_ROUTES = new Set(['/core-labs', '/dynamo', '/compute-cluster']);
+const DARK_HERO_ROUTES = new Set(['/core-robotics', '/dynamo', '/compute-cluster']);
 
 const RightSidebar = () => {
     const [activeSection, setActiveSection] = useState('hero');
@@ -70,7 +70,7 @@ const RightSidebar = () => {
 
     // The pathname is authoritative under BrowserRouter. Normalizing strips the
     // trailing slash from the directory-style URLs GitHub Pages serves
-    // ('/core-labs/'), so they still match ROUTE_SECTIONS.
+    // ('/core-robotics/'), so they still match ROUTE_SECTIONS.
     const resolvedPath = normalizePath(location.pathname);
 
     const sections = useMemo(() => ROUTE_SECTIONS[resolvedPath] || [], [resolvedPath]);

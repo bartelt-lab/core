@@ -1,5 +1,5 @@
 import { lazy, Suspense } from 'react'
-import { Routes, Route, BrowserRouter, Navigate } from 'react-router-dom'
+import { Routes, Route, BrowserRouter, Navigate, useLocation } from 'react-router-dom'
 import Navbar from './components/common/Navbar'
 import RightSidebar from './components/common/RightSidebar'
 import Footer from './components/common/Footer'
@@ -58,6 +58,12 @@ const UnderNavbar = ({ children }) => (
   <div className="bg-slate-50 pt-[4.5rem] sm:pt-[5.5rem]">{children}</div>
 )
 
+// A <Navigate> that keeps the #section of the old link (/core-labs#autonomous).
+function ForwardKeepingHash({ to }) {
+  const { hash } = useLocation()
+  return <Navigate to={{ pathname: to, hash }} replace />
+}
+
 function CoreShell() {
   return (
     <div className="min-h-screen flex flex-col">
@@ -67,7 +73,9 @@ function CoreShell() {
         <Suspense fallback={<LoadingFallback />}>
           <Routes>
             <Route path="/" element={<Home />} />
-            <Route path="/core-labs" element={<CoreLabs />} />
+            <Route path="/core-robotics" element={<CoreLabs />} />
+            {/* CORE Labs was renamed CORE Robotics in 2026-12; old links forward. */}
+            <Route path="/core-labs" element={<ForwardKeepingHash to="/core-robotics" />} />
             <Route path="/demos" element={<Demos />} />
             <Route path="/network" element={<Home />} />
             <Route path="/publications" element={<Publications />} />
