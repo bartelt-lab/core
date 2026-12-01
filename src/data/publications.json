@@ -390,6 +390,44 @@
       ]
     },
     {
+      "id": "kogalniceanu2026underice",
+      "title": "Why 3D Reconstruction Breaks Down on Under-Ice AUV Video, and How to Predict It",
+      "authors": [
+        {
+          "name": "Kogălniceanu, Ana-Ştefania",
+          "memberSlug": null
+        },
+        {
+          "name": "Orbán, Klára",
+          "memberSlug": null
+        },
+        {
+          "name": "Nedungadi, Ashwin",
+          "memberSlug": "nedungadi"
+        },
+        {
+          "name": "Lüdtke, Stefan",
+          "memberSlug": "ludtke"
+        },
+        {
+          "name": "Benta, K.I.",
+          "memberSlug": "benta"
+        }
+      ],
+      "venue": "ECCV 2026 (Marine Vision Workshop)",
+      "year": 2026,
+      "date": "2026-09",
+      "type": "Workshop",
+      "status": "Published",
+      "url": "https://openreview.net/forum?id=6wgkZngDjW",
+      "code": null,
+      "image": null,
+      "abstract": "Runs four kinds of 3D reconstruction on the same Antarctic under-ice AUV video; all four fail, each in its own way, and the paper shows how to predict that from the footage.",
+      "topics": [
+        "robotics"
+      ]
+    },
+    {
       "id": "elgarba2026enhancing",
       "title": "Enhancing Contextual Awareness in (Non)Critical Care Situations - Results from an Exploratory Study to Inform Decision-Making with Smart Glasses and Telepresence Robots in Night Shifts",
       "authors": [
@@ -783,6 +821,56 @@
       ]
     },
     {
+      "id": "orban2026underice",
+      "title": "Benchmarking 3D Reconstruction for Under-Ice Robotic Perception in Arctic Environments",
+      "authors": [
+        {
+          "name": "Orbán, Klára",
+          "memberSlug": null
+        },
+        {
+          "name": "Nedungadi, Ashwin",
+          "memberSlug": "nedungadi"
+        },
+        {
+          "name": "Kogălniceanu, Ana-Ştefania",
+          "memberSlug": null
+        },
+        {
+          "name": "Sava, Bianca-Marcela",
+          "memberSlug": null
+        },
+        {
+          "name": "Cieply, Bastian",
+          "memberSlug": null
+        },
+        {
+          "name": "Simon, Raul-Alexandru",
+          "memberSlug": null
+        },
+        {
+          "name": "Benta, K.I.",
+          "memberSlug": "benta"
+        },
+        {
+          "name": "Lüdtke, Stefan",
+          "memberSlug": "ludtke"
+        }
+      ],
+      "venue": "ICRA 2026 (S2S Workshop)",
+      "year": 2026,
+      "date": "2026-06",
+      "type": "Workshop",
+      "status": "Published",
+      "url": "https://arxiv.org/abs/2610.19097",
+      "code": null,
+      "image": null,
+      "abstract": "A benchmark for camera-based 3D reconstruction of sea ice from below, where sonar gives the large-scale shape but not the fine texture that under-ice habitats and heat-exchange models need.",
+      "topics": [
+        "robotics"
+      ]
+    },
+    {
       "id": "knab2026whats",
       "title": "What’s in the Bottle? A Survey and Roadmap of Concept Bottleneck Models",
       "authors": [
@@ -864,6 +952,36 @@
       "abstract": "Uses TabArena benchmark results to test whether properties of a dataset explain when tabular foundation models beat traditional models, as a guide for choosing a model for a new table.",
       "topics": [
         "tabular"
+      ]
+    },
+    {
+      "id": "benta2026maritimerag",
+      "title": "Dynamic Decision Support Systems: Customizing RAG Knowledge Bases for Specific Maritime Missions",
+      "authors": [
+        {
+          "name": "Benta, K.I.",
+          "memberSlug": "benta"
+        },
+        {
+          "name": "Orbán, Klára",
+          "memberSlug": null
+        },
+        {
+          "name": "Deselnicu, Dana-Corina",
+          "memberSlug": null
+        }
+      ],
+      "venue": "International Maritime Transport and Logistic Journal",
+      "year": 2026,
+      "date": "2026-05",
+      "type": "Journal",
+      "status": "Published",
+      "url": "https://doi.org/10.21622/marlog.2026.15.1.121",
+      "code": null,
+      "image": null,
+      "abstract": "Proposes an offline retrieval-augmented generation system for ship crews on long voyages without internet, built on the vessel’s manuals, cargo safety sheets and the regulations of its route.",
+      "topics": [
+        "llm"
       ]
     },
     {
