@@ -23,6 +23,13 @@ const ROUTE_SECTIONS = {
         { id: 'publications', label: 'Papers' },
         { id: 'cluj', label: 'Humanoid' },
     ],
+    '/core-tab': [
+        { id: 'hero', label: 'Overview' },
+        { id: 'research', label: 'Research' },
+        { id: 'publications', label: 'Papers' },
+        { id: 'people', label: 'People' },
+        { id: 'teaching', label: 'Teaching' },
+    ],
     '/dynamo': [],
     '/network': [
         { id: 'hero', label: 'Network' },

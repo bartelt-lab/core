@@ -28,7 +28,7 @@ A floating pill at the top of every network page.
 - **CORE Labs** is not a page but a group of two labs, drawn as a pill with a
   green gradient rim (`LabsPill`): a "CORE Labs" tag, then **Robotics**
   (`/core-robotics` and its project pages, `ROBOTICS_PATHS`) and **Tab** (CORE Tab,
-  tabular foundation models, `/core-tab`). The tag is not a link. In the menu
+  tabular data, `/core-tab`, `pages/CoreTab.jsx`). The tag is not a link. In the menu
   below 1024px the same two show as a rimmed block with a one-line tagline each.
 - **Join Us:** the outlined button, to `/join-us`.
 - **Group switch:** TUC, MDS, UBB (`labSites`), each with its university's

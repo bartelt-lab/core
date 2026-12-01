@@ -12,7 +12,7 @@ site came from mixing two of them.
 |---|---|---|---|
 | **The network** | CORE: a network of researchers and research groups | everything not under `/tuc` or `/ubb` | floating pill navbar, CORE green |
 | **A group** | the researchers at one place: TU Clausthal, CORE Cluj, MDS Rostock | `/tuc/*`, `/ubb`; Rostock has its own site (mds-lab.de) | the group header (two tiers), the group's accent colour |
-| **The labs** | CORE Labs: the labs the network runs together. Two so far: CORE Robotics (the laboratories in Goslar, Cluj-Napoca and Rostock) and CORE Tab (tabular foundation models). No page of its own; the navbar groups the two | CORE Robotics: `/core-robotics` and the project pages under it; CORE Tab: `/core-tab` (no page yet) | part of the network site |
+| **The labs** | CORE Labs: the labs the network runs together. Two so far: CORE Robotics (the laboratories in Goslar, Cluj-Napoca and Rostock) and CORE Tab (tabular foundation models). No page of its own; the navbar groups the two | CORE Robotics: `/core-robotics` and the project pages under it; CORE Tab: `/core-tab` | part of the network site |
 
 Rules that follow from this:
 
@@ -68,6 +68,7 @@ How the headers work, and how the jump between shells is animated, is in
 | `/publications` | all papers of the network, with filters | `pages/Publications.jsx` |
 | `/industry-projects`, `/industry-projects/medicar` | funded and industry projects | `pages/tuc/IndustryProjects.jsx`, `pages/tuc/industry/MediCar.jsx` |
 | `/core-robotics` | the laboratories: who, projects, papers | `pages/CoreLabs.jsx` |
+| `/core-tab` | CORE Tab, tabular data: three lines of work, papers (topic `tabular`), the members who wrote them, teaching | `pages/CoreTab.jsx` |
 | `/dynamo`, `/vial-sort`, `/leader-following` | lab project pages | `pages/*.jsx` |
 | `/ai-team-projects`, `/ai-team-projects/<project>` | the student project programme | `pages/tuc/AiTeamProjects.jsx`, `pages/tuc/projects/*Project.jsx` |
 | `/compute-cluster` | the GenAI cluster | `pages/ComputeCluster.jsx` |

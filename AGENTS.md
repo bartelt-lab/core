@@ -63,7 +63,7 @@ footer:
 | `UbbShell` | `/ubb` | `components/common/LabHeader.jsx` |
 
 Network pages: `/` and `/network` (same page), `/publications`,
-`/industry-projects` (+ `/medicar`), `/core-robotics`, `/dynamo`,
+`/industry-projects` (+ `/medicar`), `/core-robotics`, `/core-tab`, `/dynamo`,
 `/vial-sort`, `/leader-following`, `/ai-team-projects` (+ 11 project pages),
 `/compute-cluster`, `/join-us`, `/join-us/tuc`, `/news` (+ one page per item),
 `/iclr-2025`, `/impressum`, `/datenschutz`. The full table with files, and the

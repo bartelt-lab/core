@@ -106,6 +106,13 @@ export const routes = [
     description:
       'The laboratories behind the CORE Network: robotics, multi-modal egocentric perception, spatial reasoning, and robot learning across Goslar, Cluj-Napoca, and Rostock.',
   },
+  {
+    path: '/core-tab',
+    source: 'src/pages/CoreTab.jsx',
+    title: 'CORE Tab | CORE',
+    description:
+      'CORE Tab, one of the CORE Labs: machine learning for tabular data. Tabular foundation models, decision trees learned by gradient descent, and how tabular models should be evaluated, with papers and people.',
+  },
   // CORE Labs was renamed CORE Robotics (2026-12); the old URL forwards there
   // (ForwardKeepingHash in App.jsx) and stays prerendered as an alias.
   {
