@@ -106,7 +106,7 @@ neither a figure nor a first page.
 ### Topics
 
 `topics` holds one or two ids from `src/data/publicationTopics.js`: `xai`,
-`llm`, `ml`, `robotics`, `wearables`, `xr`, `health`, `design`. They drive the
+`llm`, `ml`, `tabular`, `robotics`, `wearables`, `xr`, `health`, `design`. They drive the
 topic filter on `/publications`.
 
 **A paper tagged `robotics` also appears on the CORE Labs page.** That is the

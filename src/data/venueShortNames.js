@@ -36,6 +36,7 @@ const RULES = [
   [/Romanian Journal of Information Technology and Automatic Control/, 'RRIA'],
   [/Transactions on Machine Learning Research/, 'TMLR'],
   [/International Journal of Computer Vision/, 'IJCV'],
+  [/NeurIPS.*Datasets and Benchmarks/, 'NeurIPS', 'Datasets and Benchmarks'],
   [/^arXiv/, 'arXiv', 'Preprint'],
 ]
 

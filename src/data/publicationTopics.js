@@ -10,6 +10,9 @@ export const publicationTopics = [
   { id: 'xai', label: ['Erklärbare und interpretierbare KI', 'Explainable and interpretable AI'] },
   { id: 'llm', label: ['Sprachmodelle und Code', 'Language models and code'] },
   { id: 'ml', label: ['Methoden des maschinellen Lernens', 'Machine learning methods'] },
+  // The papers behind CORE Tab (tabular foundation models). Added 2026-12 from
+  // the members' work found on OpenAlex and arXiv, 2024 on.
+  { id: 'tabular', label: ['Tabellarische Daten und Foundation Models', 'Tabular data and foundation models'] },
   { id: 'robotics', label: ['Robotik und autonome Systeme', 'Robotics and autonomous systems'] },
   { id: 'wearables', label: ['Wearables, Haptik und Sensorik', 'Wearables, haptics and sensing'] },
   { id: 'xr', label: ['Augmented Humans und XR', 'Augmented humans and XR'] },

@@ -470,6 +470,40 @@
       ]
     },
     {
+      "id": "tschalzev2026aggregation",
+      "title": "Lost in Aggregation: How Benchmarks Overlook Irreplaceable Model Strengths",
+      "authors": [
+        {
+          "name": "Tschalzev, Andrej",
+          "memberSlug": null
+        },
+        {
+          "name": "Lüdtke, Stefan",
+          "memberSlug": "ludtke"
+        },
+        {
+          "name": "Stuckenschmidt, Heiner",
+          "memberSlug": null
+        },
+        {
+          "name": "Bartelt, Christian",
+          "memberSlug": "bartelt"
+        }
+      ],
+      "venue": "arXiv preprint arXiv:2608.18919",
+      "year": 2026,
+      "date": "2026-08",
+      "type": "Preprint",
+      "status": "Preprint",
+      "url": "https://arxiv.org/abs/2608.18919",
+      "code": null,
+      "image": null,
+      "abstract": "Argues that tabular benchmarks which average scores across datasets hide which models are needed for the best result on a particular dataset, and proposes evaluating against a per-dataset peak performance frontier instead.",
+      "topics": [
+        "tabular"
+      ]
+    },
+    {
       "id": "knab2026barista",
       "title": "BARISTA: A Multi-Task Egocentric Benchmark for Compositional Visual Understanding",
       "authors": [
@@ -703,6 +737,52 @@
       ]
     },
     {
+      "id": "tschalzev2026tabprep",
+      "title": "TabPrep: Closing the Feature Engineering Gap in Tabular Benchmarks",
+      "authors": [
+        {
+          "name": "Tschalzev, Andrej",
+          "memberSlug": null
+        },
+        {
+          "name": "Erickson, Nick",
+          "memberSlug": null
+        },
+        {
+          "name": "Wang, Yuyang",
+          "memberSlug": null
+        },
+        {
+          "name": "Rangwala, Huzefa",
+          "memberSlug": null
+        },
+        {
+          "name": "Lüdtke, Stefan",
+          "memberSlug": "ludtke"
+        },
+        {
+          "name": "Stuckenschmidt, Heiner",
+          "memberSlug": null
+        },
+        {
+          "name": "Bartelt, Christian",
+          "memberSlug": "bartelt"
+        }
+      ],
+      "venue": "arXiv preprint arXiv:2606.02384",
+      "year": 2026,
+      "date": "2026-06",
+      "type": "Preprint",
+      "status": "Preprint",
+      "url": "https://arxiv.org/abs/2606.02384",
+      "code": null,
+      "image": null,
+      "abstract": "Introduces TabPrep, a lightweight feature engineering pipeline, to measure how much modern tabular benchmarks miss by leaving out the feature engineering that real modelling pipelines rely on.",
+      "topics": [
+        "tabular"
+      ]
+    },
+    {
       "id": "knab2026whats",
       "title": "What’s in the Bottle? A Survey and Roadmap of Concept Bottleneck Models",
       "authors": [
@@ -750,6 +830,40 @@
       "abstract": "Surveys the Concept Bottleneck Model literature, identifies core components and challenges, and proposes a unified taxonomy and roadmap for future interpretable concept-based learning systems.",
       "topics": [
         "xai"
+      ]
+    },
+    {
+      "id": "herre2026metafeatures",
+      "title": "Explaining Tabular Foundation Model Differences Through Meta-Features",
+      "authors": [
+        {
+          "name": "Herre, Markus",
+          "memberSlug": "herre"
+        },
+        {
+          "name": "Tschalzev, Andrej",
+          "memberSlug": null
+        },
+        {
+          "name": "Marton, Sascha",
+          "memberSlug": "marton"
+        },
+        {
+          "name": "Bartelt, Christian",
+          "memberSlug": "bartelt"
+        }
+      ],
+      "venue": "arXiv preprint arXiv:2605.28418",
+      "year": 2026,
+      "date": "2026-05",
+      "type": "Preprint",
+      "status": "Preprint",
+      "url": "https://arxiv.org/abs/2605.28418",
+      "code": null,
+      "image": null,
+      "abstract": "Uses TabArena benchmark results to test whether properties of a dataset explain when tabular foundation models beat traditional models, as a guide for choosing a model for a new table.",
+      "topics": [
+        "tabular"
       ]
     },
     {
@@ -1301,6 +1415,29 @@
       "topics": [
         "xr",
         "wearables"
+      ]
+    },
+    {
+      "id": "marton2026thesis",
+      "title": "Learning Tree-Based Models with Gradient Descent",
+      "authors": [
+        {
+          "name": "Marton, Sascha",
+          "memberSlug": "marton"
+        }
+      ],
+      "venue": "PhD thesis, University of Mannheim",
+      "year": 2026,
+      "date": "2026-03",
+      "type": "Thesis",
+      "status": "Published",
+      "url": "https://arxiv.org/abs/2603.11117",
+      "code": null,
+      "image": null,
+      "abstract": "Doctoral thesis on learning decision trees and tree ensembles with gradient descent instead of greedy search, keeping their interpretability while making them as flexible to train as neural networks.",
+      "topics": [
+        "tabular",
+        "xai"
       ]
     },
     {
@@ -3231,6 +3368,48 @@
       ]
     },
     {
+      "id": "tschalzev2025unreflected",
+      "title": "Unreflected Use of Tabular Data Repositories Can Undermine Research Quality",
+      "authors": [
+        {
+          "name": "Tschalzev, Andrej",
+          "memberSlug": null
+        },
+        {
+          "name": "Purucker, Lennart",
+          "memberSlug": null
+        },
+        {
+          "name": "Lüdtke, Stefan",
+          "memberSlug": "ludtke"
+        },
+        {
+          "name": "Hutter, Frank",
+          "memberSlug": null
+        },
+        {
+          "name": "Bartelt, Christian",
+          "memberSlug": "bartelt"
+        },
+        {
+          "name": "Stuckenschmidt, Heiner",
+          "memberSlug": null
+        }
+      ],
+      "venue": "ICLR 2025 (MLDPR Workshop)",
+      "year": 2025,
+      "date": "2025-03",
+      "type": "Workshop",
+      "status": "Published",
+      "url": "https://arxiv.org/abs/2503.09159",
+      "code": null,
+      "image": null,
+      "abstract": "Shows with recent OpenML-based studies how taking datasets and task setups from repositories unchecked leads to weak model selection, missing baselines and unsuitable preprocessing, and suggests how repositories could prevent it.",
+      "topics": [
+        "tabular"
+      ]
+    },
+    {
       "id": "unbehaun2025exploring",
       "title": "Exploring technical implications and design opportunities for interactive and engaging telepresence robots in rehabilitation – results from an ethnographic requirement analysis with patients and health-care professionals",
       "authors": [
@@ -3435,6 +3614,44 @@
       ]
     },
     {
+      "id": "tschalzev2024datacentric",
+      "title": "A Data-Centric Perspective on Evaluating Machine Learning Models for Tabular Data",
+      "authors": [
+        {
+          "name": "Tschalzev, Andrej",
+          "memberSlug": null
+        },
+        {
+          "name": "Marton, Sascha",
+          "memberSlug": "marton"
+        },
+        {
+          "name": "Lüdtke, Stefan",
+          "memberSlug": "ludtke"
+        },
+        {
+          "name": "Bartelt, Christian",
+          "memberSlug": "bartelt"
+        },
+        {
+          "name": "Stuckenschmidt, Heiner",
+          "memberSlug": null
+        }
+      ],
+      "venue": "NeurIPS 2024 (Datasets and Benchmarks Track)",
+      "year": 2024,
+      "date": "2024-12",
+      "type": "Conference",
+      "status": "Published",
+      "url": "https://proceedings.neurips.cc/paper_files/paper/2024/hash/ae00e5ce7142d02e30a8235ede1ec6fc-Abstract.html",
+      "code": null,
+      "image": null,
+      "abstract": "Re-evaluates tabular models on Kaggle datasets with expert, dataset-specific preprocessing and finds that feature engineering changes the model rankings and narrows the gaps that standard benchmarks report.",
+      "topics": [
+        "tabular"
+      ]
+    },
+    {
       "id": "szilagyi2024benchmarking",
       "title": "Benchmarking Autonomous Driving Systems using a Modular and Scalable Simulation Environment",
       "authors": [
@@ -3569,6 +3786,75 @@
       "abstract": null,
       "topics": [
         "ml"
+      ]
+    },
+    {
+      "id": "marton2024grande",
+      "title": "GRANDE: Gradient-Based Decision Tree Ensembles for Tabular Data",
+      "authors": [
+        {
+          "name": "Marton, Sascha",
+          "memberSlug": "marton"
+        },
+        {
+          "name": "Lüdtke, Stefan",
+          "memberSlug": "ludtke"
+        },
+        {
+          "name": "Bartelt, Christian",
+          "memberSlug": "bartelt"
+        },
+        {
+          "name": "Stuckenschmidt, Heiner",
+          "memberSlug": null
+        }
+      ],
+      "venue": "ICLR 2024",
+      "year": 2024,
+      "date": "2024-05",
+      "type": "Conference",
+      "status": "Published",
+      "url": "https://proceedings.iclr.cc/paper_files/paper/2024/hash/109cf25cbc36037deecdbeabfa199956-Abstract-Conference.html",
+      "code": null,
+      "image": null,
+      "abstract": "Proposes GRANDE, tree ensembles for tabular data that are learned end to end with gradient descent and combine the strengths of tree-based models and neural networks.",
+      "topics": [
+        "tabular"
+      ]
+    },
+    {
+      "id": "marton2024gradtree",
+      "title": "GradTree: Learning Axis-Aligned Decision Trees with Gradient Descent",
+      "authors": [
+        {
+          "name": "Marton, Sascha",
+          "memberSlug": "marton"
+        },
+        {
+          "name": "Lüdtke, Stefan",
+          "memberSlug": "ludtke"
+        },
+        {
+          "name": "Bartelt, Christian",
+          "memberSlug": "bartelt"
+        },
+        {
+          "name": "Stuckenschmidt, Heiner",
+          "memberSlug": null
+        }
+      ],
+      "venue": "AAAI 2024",
+      "year": 2024,
+      "date": "2024-02",
+      "type": "Conference",
+      "status": "Published",
+      "url": "https://doi.org/10.1609/aaai.v38i13.29345",
+      "code": null,
+      "image": null,
+      "abstract": "Learns hard, axis-aligned decision trees with gradient descent instead of greedy growth, which avoids locally optimal splits while keeping the tree interpretable.",
+      "topics": [
+        "tabular",
+        "xai"
       ]
     },
     {
