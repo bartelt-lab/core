@@ -6,15 +6,60 @@ import {
   FaBookOpen,
   FaBrain,
   FaExternalLinkAlt,
-  FaFlask,
   FaIndustry,
+  FaRobot,
   FaServer,
+  FaTable,
   FaTimes,
   FaUserPlus,
 } from "react-icons/fa";
 import ThemedLogo from "./ThemedLogo";
 import ShellLink from "./ShellLink";
 import { useLanguage } from "../../i18n/useLanguage";
+
+// Pages that belong to CORE Robotics (the lab formerly called CORE Labs).
+const ROBOTICS_PATHS = ["/core-labs", "/dynamo", "/vial-sort", "/leader-following", "/demos"];
+
+// The CORE Labs group in the bar: a pill with a green gradient rim, a "CORE Labs"
+// tag and its two labs. CORE Labs has no page of its own, so the tag is not a link.
+const LabsPill = ({ labs, pick }) => (
+  <div
+    role="group"
+    aria-label="CORE Labs"
+    className="mx-1 flex h-[74%] shrink-0 rounded-full bg-gradient-to-r from-primary-400/80 via-primary-500/40 to-primary-400/80 p-px shadow-[0_0_22px_-6px_rgba(74,222,128,0.45)] 2xl:mx-2"
+  >
+    <div className="flex h-full items-center gap-1 rounded-full bg-slate-900 p-1">
+      <span className="hidden h-full shrink-0 items-center rounded-full bg-primary-400/15 px-3 text-xs font-bold uppercase tracking-[0.14em] text-primary-200 2xl:flex">
+        CORE Labs
+      </span>
+      {labs.map((lab) => {
+        const Icon = lab.icon;
+        return (
+          <Link
+            key={lab.to}
+            to={lab.to}
+            title={`${lab.label}: ${pick(lab.tagline, lab.taglineDe)}`}
+            aria-label={lab.label}
+            aria-current={lab.isActive ? "page" : undefined}
+            className={`group flex h-full items-center justify-center gap-2 rounded-full px-3 text-xs font-semibold whitespace-nowrap transition lg:text-[12.5px] xl:text-[13px] 2xl:px-4 2xl:text-[15px] ${
+              lab.isActive
+                ? "bg-primary-600 text-white shadow-[0_4px_14px_-6px_rgba(34,197,94,0.8)]"
+                : "text-slate-300 hover:bg-white/[0.06] hover:text-white"
+            }`}
+          >
+            <Icon
+              className={`hidden h-4 w-4 shrink-0 xl:block ${
+                lab.isActive ? "text-white" : "text-slate-300 group-hover:text-primary-300"
+              }`}
+              aria-hidden="true"
+            />
+            {lab.short}
+          </Link>
+        );
+      })}
+    </div>
+  </div>
+);
 
 const Navbar = () => {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -57,6 +102,27 @@ const Navbar = () => {
     { initials: "UBB", to: "/ubb", title: "CORE Cluj, Babeș-Bolyai University", place: "Cluj-Napoca" },
   ];
 
+  const labs = [
+    {
+      to: "/core-labs",
+      label: "CORE Robotics",
+      short: "Robotics",
+      tagline: "Embodied AI and robotics",
+      taglineDe: "Embodied AI und Robotik",
+      icon: FaRobot,
+      isActive: ROBOTICS_PATHS.some((p) => location.pathname.startsWith(p)),
+    },
+    {
+      to: "/core-tab",
+      label: "CORE Tab",
+      short: "Tab",
+      tagline: "Tabular foundation models",
+      taglineDe: "Tabellarische Foundation Models",
+      icon: FaTable,
+      isActive: location.pathname.startsWith("/core-tab"),
+    },
+  ];
+
   const navItems = [
     {
       to: "/publications",
@@ -72,12 +138,7 @@ const Navbar = () => {
       icon: FaIndustry,
       isActive: location.pathname.startsWith("/industry-projects"),
     },
-    {
-      to: "/core-labs",
-      label: "CORE Labs",
-      icon: FaFlask,
-      isActive: location.pathname.startsWith("/core-labs"),
-    },
+    { group: "labs", to: "#core-labs", label: "CORE Labs" },
     {
       to: "/ai-team-projects",
       label: "AI Team Projects",
@@ -87,8 +148,7 @@ const Navbar = () => {
     },
     {
       to: "/compute-cluster",
-      label: "Compute Cluster",
-      labelDe: "Rechencluster",
+      label: "Cluster",
       icon: FaServer,
       isActive: location.pathname === "/compute-cluster",
     },
@@ -140,6 +200,7 @@ const Navbar = () => {
           style={{ viewTransitionName: "shell-nav" }}
         >
           {navItems.map((item) => {
+            if (item.group) return <LabsPill key={item.to} labs={labs} pick={pick} />;
             const Icon = item.icon;
             return (
               <Link
@@ -270,6 +331,52 @@ const Navbar = () => {
             <nav aria-label={pick("Sections", "Bereiche")}>
               <ul>
                 {navItems.map((item) => {
+                  if (item.group) {
+                    return (
+                      <li key={item.to} className="my-1.5">
+                        <div className="rounded-[1.1rem] bg-gradient-to-r from-primary-400/80 via-primary-500/40 to-primary-400/80 p-px shadow-[0_0_22px_-10px_rgba(74,222,128,0.6)]">
+                          <div className="rounded-[calc(1.1rem-1px)] bg-white p-1.5">
+                            <p className="px-2.5 pt-1 pb-1.5 text-xs font-bold uppercase tracking-[0.14em] text-primary-700">
+                              CORE Labs
+                            </p>
+                            <ul role="group" aria-label="CORE Labs">
+                              {labs.map((lab) => {
+                                const Icon = lab.icon;
+                                return (
+                                  <li key={lab.to}>
+                                    <Link
+                                      to={lab.to}
+                                      onClick={closeMenu}
+                                      aria-current={lab.isActive ? "page" : undefined}
+                                      className={`flex items-center gap-3 rounded-2xl px-2.5 py-2 transition-colors ${
+                                        lab.isActive ? "bg-primary-50" : "hover:bg-slate-50"
+                                      }`}
+                                    >
+                                      <span
+                                        className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ${
+                                          lab.isActive ? "bg-primary-600 text-white" : "bg-primary-50 text-primary-700"
+                                        }`}
+                                      >
+                                        <Icon className="h-4 w-4" aria-hidden="true" />
+                                      </span>
+                                      <span className="min-w-0">
+                                        <span className={`block text-[15px] font-semibold ${lab.isActive ? "text-primary-800" : "text-slate-800"}`}>
+                                          {lab.label}
+                                        </span>
+                                        <span className="block text-xs text-slate-600">
+                                          {pick(lab.tagline, lab.taglineDe)}
+                                        </span>
+                                      </span>
+                                    </Link>
+                                  </li>
+                                );
+                              })}
+                            </ul>
+                          </div>
+                        </div>
+                      </li>
+                    );
+                  }
                   const Icon = item.icon;
                   return (
                     <li key={item.to}>
