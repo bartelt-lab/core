@@ -24,7 +24,7 @@ a "Download BibTeX" link on `/publications` is a small addition.
 
 ### Embedded videos contact Google before consent
 
-The YouTube players in the demonstration cards (`/demos`, `/core-robotics`), on
+The YouTube players in the demonstration cards (`/core-robotics`), on
 `/ai-team-projects` and on its project pages start by themselves. They use the
 privacy-enhanced address, but the visitor's browser still contacts Google on
 page load. A click-to-load placeholder would fix it. The Google Drive embeds
@@ -62,7 +62,7 @@ the page lands.
 
 ### Side dots on more pages
 
-`/demos`, the four project pages without an evaluation section, and every page
+The four project pages without an evaluation section, and every page
 under `/tuc` have no side dots. Not broken; add lists to `ROUTE_SECTIONS` if
 they should have them ([navigation.md](navigation.md)).
 

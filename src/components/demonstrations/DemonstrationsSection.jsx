@@ -6,16 +6,16 @@ import assetUrl from '../../utils/assetUrl'
 import ProjectPeople from '../common/ProjectPeople'
 
 // tightTop trims the first section's top padding for pages that already end
-// their previous section close to the fold (/core-robotics). /demos opens with this
-// component, so it keeps the roomier default.
+// their previous section close to the fold (/core-robotics). The default suits a
+// page that opens with this component (there was one, /demos, until 2026-12).
 const DemonstrationsSection = ({ priority = false, tightTop = false }) => {
   return (
-    <div id="demonstrations" className="space-y-20">
+    <div id="demonstrations" className="scroll-mt-24 space-y-20">
       {/* Cognitive Robotics / Dynamo Section - Now First */}
       <Section
         id="dynamo"
         title="Cognitive Robotics"
-        className={`bg-slate-50 ${tightTop ? '!pt-10 md:!pt-14' : ''}`}
+        className={`scroll-mt-24 bg-slate-50 ${tightTop ? '!pt-10 md:!pt-14' : ''}`}
       >
         <div className="max-w-5xl mx-auto space-y-12">
           {cognitiveProjects.map((project) => (
@@ -113,6 +113,7 @@ const DemonstrationsSection = ({ priority = false, tightTop = false }) => {
       <Section
         id="autonomous"
         title="Autonomous Driving"
+        className="scroll-mt-24"
       >
         <p className="text-slate-600 text-lg max-w-3xl mx-auto text-center mb-12">
           Our autonomous driving research combines cutting-edge algorithms with practical

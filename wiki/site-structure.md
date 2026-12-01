@@ -68,7 +68,7 @@ How the headers work, and how the jump between shells is animated, is in
 | `/publications` | all papers of the network, with filters | `pages/Publications.jsx` |
 | `/industry-projects`, `/industry-projects/medicar` | funded and industry projects | `pages/tuc/IndustryProjects.jsx`, `pages/tuc/industry/MediCar.jsx` |
 | `/core-robotics` | the laboratories: who, projects, papers | `pages/CoreLabs.jsx` |
-| `/dynamo`, `/vial-sort`, `/leader-following`, `/demos` | lab project pages | `pages/*.jsx` |
+| `/dynamo`, `/vial-sort`, `/leader-following` | lab project pages | `pages/*.jsx` |
 | `/ai-team-projects`, `/ai-team-projects/<project>` | the student project programme | `pages/tuc/AiTeamProjects.jsx`, `pages/tuc/projects/*Project.jsx` |
 | `/compute-cluster` | the GenAI cluster | `pages/ComputeCluster.jsx` |
 | `/join-us` | joining the network; where to ask for a position | `pages/tuc/JoinUs.jsx` |
@@ -107,6 +107,7 @@ and an alias entry in `src/routes.js` with `canonical` set.
 | `/tuc/iclr-2025` | `/iclr-2025` |
 | `/ai-team-projects/ai4ai` | `/ai-team-projects/ai4bim` |
 | `/core-labs` (keeps its `#section`, via `ForwardKeepingHash` in `App.jsx`) | `/core-robotics` (renamed 2026-12) |
+| `/demos` (only repeated the demo cards) | `/core-robotics#demonstrations` (2026-12) |
 
 There is no `/tuc/publications` and no `/ai-team-projects/dynamo`.
 

@@ -16,7 +16,6 @@ const Home = lazy(() => import('./pages/Home'))
 const News = lazy(() => import('./pages/News'))
 const NewsArticle = lazy(() => import('./pages/NewsArticle'))
 const CoreLabs = lazy(() => import('./pages/CoreLabs'))
-const Demos = lazy(() => import('./pages/Demos'))
 const Dynamo = lazy(() => import('./pages/Dynamo'))
 const LeaderFollowing = lazy(() => import('./pages/LeaderFollowing'))
 const HumanAwarenessDetection = lazy(() => import('./pages/HumanAwarenessDetection'))
@@ -76,7 +75,8 @@ function CoreShell() {
             <Route path="/core-robotics" element={<CoreLabs />} />
             {/* CORE Labs was renamed CORE Robotics in 2026-12; old links forward. */}
             <Route path="/core-labs" element={<ForwardKeepingHash to="/core-robotics" />} />
-            <Route path="/demos" element={<Demos />} />
+            {/* /demos only repeated the demo cards of /core-robotics; retired 2026-12. */}
+            <Route path="/demos" element={<Navigate to="/core-robotics#demonstrations" replace />} />
             <Route path="/network" element={<Home />} />
             <Route path="/publications" element={<Publications />} />
             <Route path="/industry-projects" element={<UnderNavbar><IndustryProjects /></UnderNavbar>} />

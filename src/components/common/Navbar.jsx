@@ -19,7 +19,7 @@ import ShellLink from "./ShellLink";
 import { useLanguage } from "../../i18n/useLanguage";
 
 // Pages that belong to CORE Robotics (the lab formerly called CORE Labs).
-const ROBOTICS_PATHS = ["/core-robotics", "/dynamo", "/vial-sort", "/leader-following", "/demos"];
+const ROBOTICS_PATHS = ["/core-robotics", "/dynamo", "/vial-sort", "/leader-following"];
 
 // The CORE Labs group in the bar: a pill with a green gradient rim, a "CORE Labs"
 // tag and its two labs. CORE Labs has no page of its own, so the tag is not a link.

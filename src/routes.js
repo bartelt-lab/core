@@ -116,12 +116,15 @@ export const routes = [
       'The laboratories behind the CORE Network: robotics, multi-modal egocentric perception, spatial reasoning, and robot learning across Goslar, Cluj-Napoca, and Rostock.',
     canonical: '/core-robotics',
   },
+  // /demos only repeated the demo cards of /core-robotics (2026-12); it
+  // forwards to them and stays prerendered as an alias.
   {
     path: '/demos',
-    source: 'src/pages/Demos.jsx',
+    source: 'src/pages/CoreLabs.jsx',
     title: 'Demonstrations | CORE',
     description:
       'Video demonstrations of CORE research systems, from autonomous navigation and mobile manipulation to laboratory automation.',
+    canonical: '/core-robotics',
   },
   {
     path: '/publications',
