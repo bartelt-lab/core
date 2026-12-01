@@ -21,15 +21,22 @@ For which page belongs to the network, a group or the labs, see
 
 A floating pill at the top of every network page.
 
-- **Sections:** Publications, Industry Projects, CORE Labs, AI Team Projects,
-  Compute Cluster. The list is `navItems` in `Navbar.jsx`; each entry has a
-  path, an English and a German label, an icon and a rule for when it counts
-  as the current page.
+- **Sections:** Publications, Industry, CORE Labs, AI Team Projects, Cluster.
+  The list is `navItems` in `Navbar.jsx`; each entry has a path, an English
+  and a German label, an icon and a rule for when it counts as the current
+  page.
+- **CORE Labs** is not a page but a group of two labs, drawn as a pill with a
+  green gradient rim (`LabsPill`): a "CORE Labs" tag, then **Robotics**
+  (`/core-labs` and its project pages, `ROBOTICS_PATHS`) and **Tab** (CORE Tab,
+  tabular foundation models, `/core-tab`). The tag is not a link. In the menu
+  below 1024px the same two show as a rimmed block with a one-line tagline each.
 - **Join Us:** the outlined button, to `/join-us`.
-- **Group switch:** TUC, MDS, UBB (`labSites`). TUC and UBB lead to the group
-  pages, MDS to the Rostock group's own website. **No pill is highlighted:**
-  this navbar only shows on the network site, where no group is the current
-  one.
+- **Group switch:** TUC, MDS, UBB (`labSites`), each with its university's
+  crest (`GROUP_CRESTS`, files `public/logos/*-crest.webp`). From 1024px it
+  hangs under the right end of the bar as a tab, so the bar keeps its width
+  for the sections. TUC and UBB lead to the group pages, MDS to the Rostock
+  group's own website. **No group is highlighted:** this navbar only shows on
+  the network site, where no group is the current one.
 
 What shows at which width:
 
@@ -37,8 +44,8 @@ What shows at which width:
 |---|---|
 | below 360px | logo, Join Us as an icon, Menu |
 | 360px to 1023px | logo, Join Us, Menu |
-| 1024px to 1279px | logo, the five sections as text, Join Us as an icon, group switch |
-| 1280px and up | logo, the five sections with icons, Join Us, group switch |
+| 1024px to 1279px | logo, the sections as text, Join Us; group tab under the bar |
+| 1280px and up | logo, the sections with icons, Join Us; group tab under the bar |
 
 Below 1024px the sections and the groups are in the menu that drops out of the
 bar. It closes when an item is picked, on Escape, and on a tap beside it. The

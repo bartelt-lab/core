@@ -12,7 +12,7 @@ site came from mixing two of them.
 |---|---|---|---|
 | **The network** | CORE: a network of researchers and research groups | everything not under `/tuc` or `/ubb` | floating pill navbar, CORE green |
 | **A group** | the researchers at one place: TU Clausthal, CORE Cluj, MDS Rostock | `/tuc/*`, `/ubb`; Rostock has its own site (mds-lab.de) | the group header (two tiers), the group's accent colour |
-| **The labs** | CORE Labs: the laboratories the network runs together in Goslar, Cluj-Napoca and Rostock | `/core-labs` and the project pages under it | part of the network site |
+| **The labs** | CORE Labs: the labs the network runs together. Two so far: CORE Robotics (the laboratories in Goslar, Cluj-Napoca and Rostock) and CORE Tab (tabular foundation models). No page of its own; the navbar groups the two | CORE Robotics: `/core-labs` and the project pages under it; CORE Tab: `/core-tab` (no page yet) | part of the network site |
 
 Rules that follow from this:
 

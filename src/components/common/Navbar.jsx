@@ -14,6 +14,7 @@ import {
   FaUserPlus,
 } from "react-icons/fa";
 import ThemedLogo from "./ThemedLogo";
+import assetUrl from "../../utils/assetUrl";
 import ShellLink from "./ShellLink";
 import { useLanguage } from "../../i18n/useLanguage";
 
@@ -29,7 +30,7 @@ const LabsPill = ({ labs, pick }) => (
     className="mx-1 flex h-[74%] shrink-0 rounded-full bg-gradient-to-r from-primary-400/80 via-primary-500/40 to-primary-400/80 p-px shadow-[0_0_22px_-6px_rgba(74,222,128,0.45)] 2xl:mx-2"
   >
     <div className="flex h-full items-center gap-1 rounded-full bg-slate-900 p-1">
-      <span className="hidden h-full shrink-0 items-center rounded-full bg-primary-400/15 px-3 text-xs font-bold uppercase tracking-[0.14em] text-primary-200 2xl:flex">
+      <span className="hidden h-full shrink-0 items-center rounded-full bg-primary-400/15 px-3 text-xs font-bold uppercase tracking-[0.14em] text-primary-200 lg:flex">
         CORE Labs
       </span>
       {labs.map((lab) => {
@@ -60,6 +61,32 @@ const LabsPill = ({ labs, pick }) => (
     </div>
   </div>
 );
+
+// Each group's university mark, cropped to a round crest for the groups tab.
+const GROUP_CRESTS = {
+  TUC: { src: "/logos/tu-clausthal-crest.webp", fit: "object-contain p-[3px]" },
+  MDS: { src: "/logos/rostock-crest.webp", fit: "object-cover" },
+  UBB: { src: "/logos/ubb-crest.webp", fit: "object-cover" },
+};
+
+const Crest = ({ initials, className = "" }) => (
+  <img
+    src={assetUrl(GROUP_CRESTS[initials].src)}
+    alt=""
+    className={`shrink-0 rounded-full bg-[#fff] ring-1 ring-slate-200 ${GROUP_CRESTS[initials].fit} ${className}`}
+  />
+);
+
+const GroupLink = ({ lab, className, children }) =>
+  lab.to ? (
+    <ShellLink to={lab.to} title={lab.title} aria-label={lab.title} className={className}>
+      {children}
+    </ShellLink>
+  ) : (
+    <a href={lab.href} target="_blank" rel="noreferrer" title={lab.title} aria-label={lab.title} className={className}>
+      {children}
+    </a>
+  );
 
 const Navbar = () => {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -133,8 +160,8 @@ const Navbar = () => {
     },
     {
       to: "/industry-projects",
-      label: "Industry Projects",
-      labelDe: "Industrieprojekte",
+      label: "Industry",
+      labelDe: "Industrie",
       icon: FaIndustry,
       isActive: location.pathname.startsWith("/industry-projects"),
     },
@@ -250,12 +277,11 @@ const Navbar = () => {
           style={{ viewTransitionName: "shell-join" }}
           aria-label={pick("Join Us", "Mitmachen")}
           title={pick("Join Us", "Mitmachen")}
-          className="flex h-10 w-10 shrink-0 items-center justify-center gap-2 rounded-full border border-primary-700 text-sm font-semibold whitespace-nowrap text-primary-700 transition hover:bg-primary-700 hover:text-white min-[360px]:w-auto min-[360px]:px-3.5 sm:px-4 lg:w-10 lg:px-0 xl:w-auto xl:px-4"
+          className="flex h-10 w-10 shrink-0 items-center justify-center gap-2 rounded-full border border-primary-700 text-sm font-semibold whitespace-nowrap text-primary-700 transition hover:bg-primary-700 hover:text-white min-[360px]:w-auto min-[360px]:px-3.5 sm:px-4"
         >
           <FaUserPlus className="h-4 w-4 shrink-0" aria-hidden="true" />
-          {/* Icon only from lg to xl, where the nav labels need the room, and
-              on the narrowest phones. */}
-          <span className="hidden min-[360px]:inline lg:hidden xl:inline">{pick("Join Us", "Mitmachen")}</span>
+          {/* Icon only on the narrowest phones. */}
+          <span className="hidden min-[360px]:inline">{pick("Join Us", "Mitmachen")}</span>
         </Link>
 
         <button
@@ -274,47 +300,28 @@ const Navbar = () => {
               would push the bar wider than a phone screen in German. */}
           {pick("Menu", "Menü")}
         </button>
+      </div>
 
+      {/* The groups hang under the right end of the bar as a tab, so the bar
+          itself keeps its width for the sections (lg up; below, the menu). */}
+      <div className="absolute right-6 top-full hidden lg:block">
         <div
-          className="hidden h-10 w-px shrink-0 bg-slate-200 lg:block"
-          aria-hidden="true"
-        />
-
-        <div
-          className="hidden h-10 shrink-0 items-center rounded-full border border-slate-200/80 bg-slate-50/80 p-0.5 px-1 lg:flex"
-          style={{ viewTransitionName: "shell-labs" }}
+          className="flex items-center gap-0.5 rounded-b-2xl border border-t-0 border-white/90 bg-white/90 px-1.5 pt-0.5 pb-1 shadow-[0_14px_30px_-18px_rgba(15,23,42,0.4)] backdrop-blur-xl"
+          role="group"
           aria-label={pick("Groups", "Gruppen")}
+          style={{ viewTransitionName: "shell-labs" }}
         >
-          {labSites.map((lab) => {
-            // No pill is highlighted: this navbar only shows on the network
-            // site, where none of the labs is the current one. (A lab's own
-            // header, LabHeader.jsx, marks that lab.)
-            const cls =
-              "flex h-8 min-w-12 flex-1 items-center justify-center rounded-full px-3 text-xs font-semibold tracking-wide text-slate-600 transition duration-200 hover:bg-white hover:text-slate-900";
-            return lab.to ? (
-              <ShellLink
-                key={lab.initials}
-                to={lab.to}
-                title={lab.title}
-                aria-label={lab.title}
-                className={cls}
-              >
-                {lab.initials}
-              </ShellLink>
-            ) : (
-              <a
-                key={lab.initials}
-                href={lab.href}
-                target="_blank"
-                rel="noreferrer"
-                title={lab.title}
-                aria-label={lab.title}
-                className={cls}
-              >
-                {lab.initials}
-              </a>
-            );
-          })}
+          <span className="px-2 text-xs font-semibold text-slate-500">{pick("Groups", "Gruppen")}</span>
+          {labSites.map((lab) => (
+            <GroupLink
+              key={lab.initials}
+              lab={lab}
+              className="flex h-8 items-center gap-1.5 rounded-full py-1 pr-2.5 pl-1 text-xs font-semibold text-slate-700 transition hover:bg-primary-50 hover:text-primary-700"
+            >
+              <Crest initials={lab.initials} className="h-6 w-6" />
+              {lab.initials}
+            </GroupLink>
+          ))}
         </div>
       </div>
 
@@ -418,6 +425,7 @@ const Navbar = () => {
                   const body = (
                     <>
                       <span className="flex items-center gap-1.5 text-sm font-bold text-slate-900">
+                        <Crest initials={lab.initials} className="h-5 w-5" />
                         {lab.initials}
                         {lab.href && (
                           <FaExternalLinkAlt className="h-2.5 w-2.5 text-slate-500" aria-hidden="true" />

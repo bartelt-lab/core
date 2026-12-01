@@ -33,10 +33,12 @@ import { useLanguage } from '../../i18n/useLanguage';
 const NETWORK_HOME = { to: '/network', label: ['CORE Network', 'CORE Network'] };
 const networkNav = (lab) => [
     { to: `/publications?institution=${lab}`, label: ['Publikationen', 'Publications'] },
-    { to: '/industry-projects', label: ['Industrieprojekte', 'Industry Projects'] },
-    { to: '/core-labs', label: ['CORE Labs', 'CORE Labs'] },
+    { to: '/industry-projects', label: ['Industrie', 'Industry'] },
+    // The two CORE Labs, grouped in the top row as in the network navbar.
+    { to: '/core-labs', label: ['CORE Robotics', 'CORE Robotics'], short: 'Robotics', coreLab: true },
+    { to: '/core-tab', label: ['CORE Tab', 'CORE Tab'], short: 'Tab', coreLab: true },
     { to: '/ai-team-projects', label: ['AI-Team-Projekte', 'AI Team Projects'] },
-    { to: '/compute-cluster', label: ['Rechencluster', 'Compute Cluster'] },
+    { to: '/compute-cluster', label: ['Cluster', 'Cluster'] },
 ];
 
 // The lab switch, in the order of the one in the network navbar.
@@ -191,9 +193,21 @@ const LabHeader = ({ lab, home, logo, logoLabel, nav, sections = [], join }) => 
                             <FiArrowLeft size={13} aria-hidden="true" />
                             {label(NETWORK_HOME)}
                         </ShellLink>
-                        {network.map((item) => (
-                            <ShellLink key={item.to} to={item.to} className="whitespace-nowrap transition-colors hover:text-white">{label(item)}</ShellLink>
-                        ))}
+                        {network.map((item) => {
+                            if (!item.coreLab) {
+                                return <ShellLink key={item.to} to={item.to} className="whitespace-nowrap transition-colors hover:text-white">{label(item)}</ShellLink>;
+                            }
+                            // The first CORE lab opens the group; the rest render inside it.
+                            if (item !== network.find((n) => n.coreLab)) return null;
+                            return (
+                                <span key="core-labs" role="group" aria-label="CORE Labs" className="flex h-5 items-center gap-2.5 rounded-full px-2.5 ring-1 ring-primary-400/50">
+                                    <span className="font-bold uppercase tracking-[0.12em] text-primary-300">CORE Labs</span>
+                                    {network.filter((n) => n.coreLab).map((lab) => (
+                                        <ShellLink key={lab.to} to={lab.to} title={label(lab)} aria-label={label(lab)} className="whitespace-nowrap transition-colors hover:text-white">{lab.short}</ShellLink>
+                                    ))}
+                                </span>
+                            );
+                        })}
                     </nav>
                     <div
                         className="flex h-7 items-center rounded-full border border-slate-200/80 bg-slate-50/80 p-0.5"
