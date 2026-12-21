@@ -1,0 +1,35 @@
+{
+  "id": "zenkner2026weightspace",
+  "title": "Neural Engineering with Weight-Space Programming: Efficient Tabular Predictors Built by LLMs",
+  "authors": [
+    {
+      "name": "Zenkner, Janis",
+      "memberSlug": "zenkner"
+    },
+    {
+      "name": "Bartelt, Christian",
+      "memberSlug": "bartelt"
+    },
+    {
+      "name": "Herre, Markus",
+      "memberSlug": "herre"
+    },
+    {
+      "name": "Birsan, Mihail",
+      "memberSlug": "birsan"
+    }
+  ],
+  "venue": "arXiv preprint arXiv:2612.01168",
+  "year": 2026,
+  "date": "2026-12",
+  "type": "Preprint",
+  "status": "Preprint",
+  "url": "https://arxiv.org/abs/2612.01168",
+  "code": null,
+  "image": null,
+  "abstract": "Proposes CoreTab, a weight-space programming framework in which an LLM agent sets every weight of a small sparse ReLU network from the training data without any fitting, giving tabular predictors that sit on the Pareto front of accuracy and inference time on TabArena.",
+  "topics": [
+    "tabular",
+    "llm"
+  ]
+}
