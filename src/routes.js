@@ -24,6 +24,7 @@
  *   image        optional — og:image override, as a /public path
  */
 
+import { blogPosts } from './data/blogPosts.js'
 import { news } from './data/news.js'
 import { people } from './data/people/index.js'
 
@@ -124,6 +125,15 @@ export const routes = [
     description:
       'CORE Tab, one of the CORE Labs: machine learning for tabular data. Tabular foundation models, decision trees learned by gradient descent, and how tabular models should be evaluated, with papers and people.',
   },
+  // One page per post in src/data/blogPosts.js. Unlike news, each post has its own
+  // page file and its own <Route> in App.jsx.
+  ...blogPosts.map((post) => ({
+    path: post.path,
+    source: post.source,
+    title: `${post.title[1]} | CORE`,
+    description: post.description,
+    image: post.image,
+  })),
   // CORE Labs was renamed CORE Robotics (2026-12); the old URL forwards there
   // (ForwardKeepingHash in App.jsx) and stays prerendered as an alias.
   {

@@ -227,6 +227,20 @@ the network home page shows four: the newest, then any `featured` ones.
   `imageFocus`, `imageCredit`, `logo`, `cta`, `people` (slugs from `src/data/people`).
   The comment at the top of the file explains each.
 
+## Blog posts
+
+A blog post is a page of its own, for an article with figures or interactive
+parts that a news item cannot hold. A new one needs three things:
+
+1. the page, in `src/pages/blog/<Name>.jsx`, with its text in both languages;
+2. an entry in `src/data/blogPosts.js`: it makes the card on the lab's page
+   and the entry in `routes.js`. The comment at the top of the file explains
+   the fields;
+3. a `<Route>` for its address in `src/App.jsx`.
+
+Parts used by one post only go in `src/components/blog/<post>/`, its pictures
+in `public/images/blog/<post>/`.
+
 ## Contacts and positions
 
 | What | Where |

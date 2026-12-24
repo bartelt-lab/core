@@ -26,6 +26,7 @@ const ROUTE_SECTIONS = {
     '/core-tab': [
         { id: 'hero', label: 'Overview' },
         { id: 'research', label: 'Research' },
+        { id: 'blog', label: 'Blog' },
         { id: 'publications', label: 'Papers' },
         { id: 'people', label: 'People' },
         { id: 'teaching', label: 'Teaching' },

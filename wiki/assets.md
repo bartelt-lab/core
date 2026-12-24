@@ -92,6 +92,7 @@ rules — prefer the `ffmpeg` invocations in the workflow doc, which run anywher
 | `papers/` | figures shown beside publications |
 | `papers/pages/` | first pages of papers, written by `scripts/paper-pages.mjs` |
 | `images/projects/<project>/` | one folder per project page; `industry/` for the industry tiles |
+| `images/blog/<post>/` | figures and the link preview of a blog post |
 | `images/news/`, `images/ubb/`, `images/tuc/`, `images/hero/`, `images/iclr-2025/` | pictures for those pages |
 | `videos/` | every clip, each with a `-poster.webp` beside it ([video.md](video.md)) |
 | `documents/project-descriptions/` | PDFs linked from the AI Team Project pages |

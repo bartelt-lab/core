@@ -1,6 +1,8 @@
 import { Link } from 'react-router-dom'
 import { FaArrowRight, FaExternalLinkAlt } from 'react-icons/fa'
 import PublicationsSection from '../components/publications/PublicationsSection'
+import { formatNewsDate } from '../components/news/newsText'
+import { postsOfLab } from '../data/blogPosts'
 import { publications } from '../data/publications'
 import { getMemberBySlug } from '../data/team'
 import assetUrl from '../utils/assetUrl'
@@ -12,6 +14,7 @@ import MemberLink from '../components/team/MemberLink'
 // site already holds: the papers are the ones tagged `tabular` in
 // the paper files in src/data/papers, and the people are the members who wrote them. To add a
 // paper, give it the topic; to put it under a thread below, add its id there.
+// Blog posts are the ones for this lab in data/blogPosts.js.
 // Text pairs are [German, English].
 
 const TOPIC = 'tabular'
@@ -19,6 +22,7 @@ const TOPIC = 'tabular'
 // Where the hero sends people.
 const JUMPS = [
   { href: '#research', label: ['Forschung', 'Research'] },
+  { href: '#blog', label: ['Blog', 'Blog'] },
   { href: '#publications', label: ['Publikationen', 'Publications'] },
   { href: '#people', label: ['Beteiligte', 'People'] },
 ]
@@ -178,8 +182,9 @@ const PaperLine = ({ paper }) => (
 )
 
 const CoreTab = () => {
-  const { pick } = useLanguage()
+  const { pick, language } = useLanguage()
   const txt = (pair) => pick(pair[1], pair[0])
+  const posts = postsOfLab('core-tab')
   const labPapers = publications.filter((paper) => paper.topics?.includes(TOPIC))
   const people = authorsOf(labPapers)
 
@@ -257,6 +262,39 @@ const CoreTab = () => {
               )
             })}
           </div>
+        </div>
+      </section>
+
+      {/* Blog posts of the lab. Each card opens the post on its own page. */}
+      <section id="blog" className="scroll-mt-24 border-t border-slate-100 bg-white py-16 md:py-20">
+        <div className="mx-auto max-w-6xl px-6 md:px-12 lg:px-20">
+          <p className="text-xs font-bold uppercase tracking-[0.22em] text-primary-700">Blog</p>
+          <h2 className="mt-3 text-3xl font-heading font-bold leading-tight tracking-tight text-slate-950 md:text-4xl">
+            {pick('Blog posts', 'Blogbeiträge')}
+          </h2>
+          <ul className="mt-8 space-y-5">
+            {posts.map((post) => (
+              <li key={post.path}>
+                <Link
+                  to={post.path}
+                  className="group grid overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition hover:border-primary-300 hover:shadow-md sm:grid-cols-[11rem_minmax(0,1fr)]"
+                >
+                  <span className="flex items-center justify-center bg-primary-50 p-6">
+                    <img src={assetUrl(post.mark)} alt="" width="136" height="170" loading="lazy" decoding="async" className="h-28 w-auto sm:h-32" />
+                  </span>
+                  <span className="block p-6 md:p-8">
+                    <time dateTime={post.date} className="block text-xs font-semibold text-slate-500">{formatNewsDate(post.date, language)}</time>
+                    <span className="mt-2 block font-heading text-xl font-bold leading-snug tracking-tight text-slate-950 transition group-hover:text-primary-700 md:text-2xl">{txt(post.title)}</span>
+                    <span className="mt-3 block max-w-2xl text-base leading-7 text-slate-600">{txt(post.teaser)}</span>
+                    <span className="mt-4 inline-flex items-center gap-2 text-sm font-bold text-primary-700">
+                      {pick('Read the post', 'Beitrag lesen')}
+                      <FaArrowRight className="h-3 w-3 transition group-hover:translate-x-0.5" aria-hidden="true" />
+                    </span>
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 

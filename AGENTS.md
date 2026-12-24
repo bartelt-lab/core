@@ -63,7 +63,8 @@ footer:
 | `UbbShell` | `/ubb` | `components/common/LabHeader.jsx` |
 
 Network pages: `/` and `/network` (same page), `/publications`,
-`/industry-projects` (+ `/medicar`), `/core-robotics`, `/core-tab`, `/dynamo`,
+`/industry-projects` (+ `/medicar`), `/core-robotics`, `/core-tab`
+(+ `/blog/<post>`), `/dynamo`,
 `/vial-sort`, `/leader-following`, `/ai-team-projects` (+ 11 project pages),
 `/compute-cluster`, `/join-us`, `/join-us/tuc`, `/news` (+ one page per item),
 `/network/member/<slug>` (one business card per person), `/iclr-2025`, `/impressum`, `/datenschutz`. The full table with files, and the
@@ -175,6 +176,7 @@ src/
     publicationTopics.js  topic ids and labels for the filter
     venueShortNames.js    "CHI", "UbiComp": covers for papers without a picture
     news.js            news items, one prerendered page each
+    blogPosts.js       blog posts: card, address, link preview; pages in pages/blog/
     videos.js          video registry (enforced by the build)
     demonstrations.js  lab demo cards        projects.js  lab project metadata
     industryProjects.js  /industry-projects  legal.js     Impressum operator

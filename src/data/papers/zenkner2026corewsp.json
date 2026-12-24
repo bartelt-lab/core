@@ -1,0 +1,35 @@
+{
+  "id": "zenkner2026corewsp",
+  "title": "Neural Engineering with Weight-Space Programming: Efficient Tabular Predictors Built by LLMs",
+  "authors": [
+    {
+      "name": "Zenkner, Janis",
+      "memberSlug": "zenkner"
+    },
+    {
+      "name": "Bartelt, Christian",
+      "memberSlug": "bartelt"
+    },
+    {
+      "name": "Herre, Markus",
+      "memberSlug": "herre"
+    },
+    {
+      "name": "Birsan, Mihail",
+      "memberSlug": "birsan"
+    }
+  ],
+  "venue": "arXiv preprint arXiv:2612.01168",
+  "year": 2026,
+  "date": "2026-12",
+  "type": "Preprint",
+  "status": "Preprint",
+  "url": "https://arxiv.org/abs/2612.01168",
+  "code": "https://github.com/CORE-COgnitive-softwaRE-Labs/corewsp",
+  "image": null,
+  "abstract": null,
+  "topics": [
+    "tabular",
+    "llm"
+  ]
+}

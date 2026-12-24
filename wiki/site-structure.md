@@ -68,7 +68,8 @@ How the headers work, and how the jump between shells is animated, is in
 | `/publications` | all papers of the network, with filters | `pages/Publications.jsx` |
 | `/industry-projects`, `/industry-projects/medicar` | funded and industry projects | `pages/tuc/IndustryProjects.jsx`, `pages/tuc/industry/MediCar.jsx` |
 | `/core-robotics` | the laboratories: who, projects, papers | `pages/CoreLabs.jsx` |
-| `/core-tab` | CORE Tab, tabular data: three lines of work, papers (topic `tabular`), the members who wrote them, teaching | `pages/CoreTab.jsx` |
+| `/core-tab` | CORE Tab, tabular data: three lines of work, blog posts, papers (topic `tabular`), the members who wrote them, teaching | `pages/CoreTab.jsx` |
+| `/core-tab/blog/<post>` | a blog post of CORE Tab; listed in `data/blogPosts.js` | `pages/blog/*.jsx` |
 | `/dynamo`, `/vial-sort`, `/leader-following` | lab project pages | `pages/*.jsx` |
 | `/ai-team-projects`, `/ai-team-projects/<project>` | the student project programme | `pages/tuc/AiTeamProjects.jsx`, `pages/tuc/projects/*Project.jsx` |
 | `/compute-cluster` | the GenAI cluster | `pages/ComputeCluster.jsx` |
@@ -123,5 +124,6 @@ There is no `/tuc/publications` and no `/ai-team-projects/dynamo`.
 | something a group offers (a club, a course, a position) | that group's page |
 | a position | the group's own Join Us page if it has one (`/join-us/tuc`), else its card on `/join-us` |
 | an announcement | a news item in `news.js` |
+| a longer article on a lab's paper | a blog post: a page in `src/pages/blog` and an entry in `src/data/blogPosts.js` |
 
 How to make each of these edits is in [editing-content.md](editing-content.md).
