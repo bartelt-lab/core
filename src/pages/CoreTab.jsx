@@ -303,7 +303,7 @@ const CoreTab = () => {
         <div className="container mx-auto grid max-w-6xl gap-8 px-6 md:grid-cols-[1fr_0.82fr] md:items-center md:px-12 lg:px-20">
           <div>
             <p className="mb-3 text-xs font-bold uppercase tracking-[0.22em] text-primary-700">CORE Tab</p>
-            <h2 className="mb-4 text-3xl font-heading font-bold leading-tight tracking-tight text-slate-950 md:text-4xl">{pick('Research publications', 'Forschungspublikationen')}</h2>
+            <h2 className="mb-4 text-3xl font-heading font-bold leading-tight tracking-tight text-slate-950 md:text-4xl">{pick('Research publications', 'Forschungs\u00adpublikationen')}</h2>
             <p className="text-sm leading-6 text-slate-600">
               {pick(
                 `${labPapers.length} papers by members of the network on tabular data, from 2024 on. The publication list has every paper of the CORE Network, on all topics.`,
