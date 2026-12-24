@@ -27,7 +27,7 @@
   "url": "https://arxiv.org/abs/2612.01168",
   "code": "https://github.com/CORE-COgnitive-softwaRE-Labs/corewsp",
   "image": null,
-  "abstract": null,
+  "abstract": "Proposes CoreWSP, a weight-space programming framework in which an LLM agent sets every weight of a small sparse ReLU network from the training data without any fitting, giving tabular predictors that sit on the Pareto front of accuracy and inference time on TabArena.",
   "topics": [
     "tabular",
     "llm"
