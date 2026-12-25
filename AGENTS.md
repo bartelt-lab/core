@@ -79,7 +79,7 @@ footer:
 Network pages: `/` and `/network` (same page), `/publications`,
 `/industry-projects` (+ `/medicar`), `/core-robotics`, `/core-tab`
 (+ `/blog/<post>`), `/dynamo`,
-`/vial-sort`, `/leader-following`, `/ai-team-projects` (+ 11 project pages),
+`/vial-sort`, `/leader-following`, `/ai-team-projects` (+ 12 project pages),
 `/compute-cluster`, `/join-us`, `/join-us/tuc`, `/news` (+ one page per item),
 `/network/member/<slug>` (one business card per person), `/iclr-2025`, `/impressum`, `/datenschutz`. The full table with files, and the
 old addresses that forward, is in `wiki/site-structure.md`.

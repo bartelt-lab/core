@@ -82,6 +82,21 @@ const upcomingProjects = [
     link: "/ai-team-projects/human-awareness-detection",
     placeholder: false,
   },
+  {
+    id: "wrong-way-driving-detection",
+    title: "Wrong-Way Driving Detection at the Edge",
+    titleDe: "Falschfahrererkennung an der Edge",
+    tag: "Edge Computing / Traffic Simulation",
+    tagDe: "Edge Computing / Verkehrssimulation",
+    image: assetUrl("/images/projects/wrong-way-driving-detection/motorway-at-night.webp"),
+    description:
+      "Can wrong-way drivers be detected before they reach the motorway? A planned testbed with traffic simulated in SUMO and a detection chain on physical edge devices.",
+    descriptionDe:
+      "Lassen sich Falschfahrer erkennen, bevor sie die Autobahn erreichen? Eine geplante Testumgebung mit simuliertem Verkehr in SUMO und einer Erkennungskette auf physischen Edge-Geräten.",
+    pdfUrl: assetUrl("/documents/project-descriptions/wrong-way-driving-detection-project-pitch.pdf"),
+    link: "/ai-team-projects/wrong-way-driving-detection",
+    placeholder: false,
+  },
 ];
 
 const archiveProjects = [

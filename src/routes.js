@@ -270,6 +270,14 @@ export const routes = [
       'A vision-based system combining person tracking, gaze, head and body orientation, motion, and gestures to estimate whether nearby people appear aware of a mobile robot.',
   },
   {
+    path: '/ai-team-projects/wrong-way-driving-detection',
+    source: 'src/pages/tuc/projects/WrongWayDrivingProject.jsx',
+    title: 'Wrong-Way Driving Detection | AI Team Projects',
+    description:
+      'A planned testbed for detecting wrong-way drivers before they reach the motorway: traffic simulated in SUMO and a detection chain on physical edge devices.',
+    image: '/images/projects/wrong-way-driving-detection/motorway-at-night.webp',
+  },
+  {
     path: '/ai-team-projects/ai4bim',
     source: 'src/pages/tuc/projects/AI4AIProject.jsx',
     title: 'AI4BIM | AI Team Projects',
