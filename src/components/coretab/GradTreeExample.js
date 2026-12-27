@@ -1,5 +1,5 @@
 // Example behind GradTreeVisual: 90 made-up points and the two trees computed
-// for them, all with three cuts. Recorded once by a script; nothing is placed
+// for them, all with three cuts. Written by scripts/gradtree-example.py; nothing is placed
 // by hand. Positions are in thousandths of the square, the origin is bottom left.
 // Cuts are ordered root, child at or above the root's threshold, child below.
 

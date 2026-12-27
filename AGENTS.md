@@ -218,6 +218,7 @@ scripts/
   check-cards.mjs      business cards link Scholar and ORCID (npm run check-cards)
   dark-logos.mjs       dark-mode versions of logos
   optimize-images.mjs  large PNG/JPEG to WebP
+  gradtree-example.py  example data of the GradTree visual on /core-tab (needs numpy)
   replace-video.mjs compress-videos.ps1   video tooling
   brand-guide.mjs brand-kit.mjs palette-figures.mjs print-figures.mjs   print
 
