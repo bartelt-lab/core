@@ -181,6 +181,25 @@ it off, remove the topic.
 The topic list and most assignments were drafted from the titles in November
 2026 and have not been checked by the authors. Fix wrong ones as you find them.
 
+### Visuals that explain a paper on CORE Tab
+
+On `/core-tab` a paper can open a picture of its main idea in its card: a short
+animation, then one control to try it. The visuals are in
+`src/components/coretab`: `visuals.js` lists them by paper id, `VisualFrame.jsx`
+is the shared frame, `useStory.js` the playback. The first paper of a card that
+has a visual starts open.
+
+To add one, write a component beside the others that renders a `VisualFrame`,
+and list it in `visuals.js`; the paper must be in a thread in
+`pages/CoreTab.jsx`. Derive every movement from `story.progress`, so pause,
+replay and reduced motion work, and call `story.finish()` when the visitor uses
+the control.
+
+A visual speaks for the authors. Read the whole paper first, not the abstract;
+have a second person who has also read it check every sentence, number and
+movement; and ask an author before it goes live. Say in `note` what comes from
+the paper and what is a made-up example.
+
 ### Which group a paper belongs to
 
 The "TUC" / "UBB" / "Rostock" badge and the institution filter come from the
