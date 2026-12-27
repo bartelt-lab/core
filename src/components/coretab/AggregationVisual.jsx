@@ -22,7 +22,8 @@ const MODELS = [
   { place: 17, name: 'SAP-RPT-OSS', alone: 1, shared: 3 },
   { place: 23, name: 'TabSTAR', mark: '*', alone: 2, shared: 3 },
 ]
-const CHOICES = ['TabPFN-2.6', 'TabICLv2', 'RealMLP', 'CatBoost', 'ModernNCA']
+// What the control offers; null keeps every model.
+const OPTIONS = [null, ...['TabPFN-2.6', 'TabICLv2', 'RealMLP', 'CatBoost', 'ModernNCA'].map((name) => MODELS.find((model) => model.name === name))]
 const COMPARED = ['RealMLP', 'CatBoost']
 
 // One mark per dataset. The figure gives counts, not which dataset is which,
@@ -265,7 +266,7 @@ const AggregationVisual = ({ paper }) => {
         <fieldset>
           <legend className="text-sm font-semibold text-slate-800">{pick('Remove one model', 'Ein Modell herausnehmen')}</legend>
           <div className="mt-2 flex flex-wrap gap-2">
-            {[null, ...CHOICES.map((name) => MODELS.find((model) => model.name === name))].map((model) => (
+            {OPTIONS.map((model) => (
               <label
                 key={model?.name ?? 'all'}
                 className={`relative inline-flex min-h-[2.5rem] cursor-pointer items-center rounded-full border px-3.5 text-sm font-semibold transition-colors has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-primary-600 ${gone === model ? 'border-primary-700 bg-primary-700 text-white' : 'border-slate-300 bg-white text-slate-700 hover:border-primary-600 hover:text-primary-700'}`}
@@ -277,7 +278,16 @@ const AggregationVisual = ({ paper }) => {
           </div>
         </fieldset>
       )}
-      result={<div className="min-h-[9rem] lg:min-h-[7.5rem]"><Result model={gone} /></div>}
+      result={(
+        // Every answer in one grid cell, so the panel keeps its height.
+        <div className="grid">
+          {OPTIONS.map((model) => (
+            <div key={model?.name ?? 'all'} className={`col-start-1 row-start-1 ${gone === model ? '' : 'invisible'}`}>
+              <Result model={model} />
+            </div>
+          ))}
+        </div>
+      )}
       note={[
         'Echte Zahlen aus Abbildung 4 des Papers (Benchmark TabArena, 27 Einzelmodelle). Gezeigt sind die neun Modelle mit Stern und RealMLP; die übrigen 17 stehen nirgends allein vorn. Vorn liegt, wer das beste mittlere Ergebnis hat oder nicht signifikant schlechter ist. Elo ist eine Wertung aus paarweisen Vergleichen. Kommen weitere Modelle hinzu, können sich die Zahlen ändern. Um ein robustes Standardmodell zu wählen, bleibt die Rangliste nützlich. * TabSTAR wurde mit einem Teil dieser Datensätze vortrainiert; seine Stärke kann laut Paper daher kommen.',
         'Real counts from Figure 4 of the paper (TabArena benchmark, 27 single models). Shown are the nine models with a star, and RealMLP; the other 17 are never alone at the top. At the top: the best average result, or not significantly worse. Elo is a rating built from pairwise comparisons. The counts can change when models are added. The ranking stays useful for choosing a robust default model. * TabSTAR was pretrained on some of these datasets; according to the paper, its strength may come from that.',
