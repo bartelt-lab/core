@@ -56,7 +56,7 @@ const THREADS = [
   {
     id: 'trees',
     kicker: ['Modelle', 'Models'],
-    title: ['Entscheidungsbäume mit Gradientenabstieg', 'Decision trees learned by gradient descent'],
+    title: ['Entscheidungs\u00adbäume mit Gradientenabstieg', 'Decision trees learned by gradient descent'],
     text: [
       'Baumbasierte Modelle sind auf Tabellen oft noch am stärksten und bleiben lesbar. Wir lernen sie mit Gradientenabstieg statt gieriger Suche, einzeln und als Ensemble.',
       'Tree-based models are often still the strongest on tables, and they stay readable. We learn them with gradient descent instead of greedy search, as single trees and as ensembles.',
