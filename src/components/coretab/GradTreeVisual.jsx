@@ -227,21 +227,21 @@ const GradTreeVisual = ({ paper }) => {
     ],
   }]
   const number = trial.start + 1
-  const best = Math.min(...tried.map((start) => RUN_WRONG[start]))
-  const outcome = (start, count, bestCount) => (count < GREEDY_WRONG
+  // The first start is always tried and none does better, so it stays the best.
+  const outcome = (start, count) => (count < GREEDY_WRONG
     ? pick(
-      `Start ${start}: ${count} ${count === 1 ? 'dot' : 'dots'} wrong, step by step it was ${GREEDY_WRONG}. Best start so far: ${bestCount}.`,
-      `Start ${start}: ${count} ${count === 1 ? 'Punkt' : 'Punkte'} falsch, Schritt für Schritt waren es ${GREEDY_WRONG}. Bester Start bisher: ${bestCount}.`,
+      `Start ${start}: ${count} ${count === 1 ? 'dot' : 'dots'} wrong, step by step it was ${GREEDY_WRONG}. Best result so far: ${first} dot wrong.`,
+      `Start ${start}: ${count} ${count === 1 ? 'Punkt' : 'Punkte'} falsch, Schritt für Schritt waren es ${GREEDY_WRONG}. Bisher bestes Ergebnis: ${first} Punkt falsch.`,
     )
     : pick(
-      `Start ${start} ends with ${count} wrong dots, more than the ${GREEDY_WRONG} of the step-by-step tree. That is why GradTree, in the paper, makes several starts and keeps the best. Best start so far: ${bestCount}.`,
-      `Start ${start} endet mit ${count} falschen Punkten, mehr als die ${GREEDY_WRONG} des schrittweisen Baums. Darum macht GradTree im Paper mehrere Starts und behält den besten. Bester Start bisher: ${bestCount}.`,
+      `Start ${start} ends with ${count} wrong dots, more than the ${GREEDY_WRONG} of the step-by-step tree. That is why GradTree, in the paper, makes several starts and keeps the best. Best result so far: ${first} dot wrong.`,
+      `Start ${start} endet mit ${count} falschen Punkten, mehr als die ${GREEDY_WRONG} des schrittweisen Baums. Darum macht GradTree im Paper mehrere Starts und behält den besten. Bisher bestes Ergebnis: ${first} Punkt falsch.`,
     ))
   const result = !done || (trial.start === 0 && tried.length === 1)
     ? pick('Three new random cuts, the same dots: where do they end up?', 'Drei neue Zufallsschnitte, dieselben Punkte: Wo landen sie?')
     : training
       ? pick(`Start ${number}: all three cuts are learning.`, `Start ${number}: Alle drei Schnitte lernen.`)
-      : outcome(number, wrong, best)
+      : outcome(number, wrong)
 
   return (
     <VisualFrame
@@ -281,13 +281,13 @@ const GradTreeVisual = ({ paper }) => {
       result={(
         // The longest answer holds the space, so the panel keeps its height.
         <div className="grid">
-          <p aria-hidden="true" className="invisible col-start-1 row-start-1">{outcome(RUNS.length, Math.max(...RUN_WRONG), best)}</p>
+          <p aria-hidden="true" className="invisible col-start-1 row-start-1">{outcome(RUNS.length, Math.max(...RUN_WRONG))}</p>
           <p className="col-start-1 row-start-1">{result}</p>
         </div>
       )}
       note={[
-        'Erfundene Punkte, so gewählt, dass der Unterschied groß ist. Rechts zwölf aufgezeichnete Läufe eines vereinfachten Trainings, jeder bis zu seinem besten Moment; gezählt wird auf den Punkten, aus denen beide Bäume lernen. Im Paper, auf neuen Daten: GradTree auf 13 von 22 Datensätzen mit zwei Klassen vorn, CART auf 6; bei mehr Klassen lag CART insgesamt vorn.',
-        'Made-up dots, chosen so that the difference is large. Right: twelve recorded runs of a simplified training, each shown up to its best moment; mistakes are counted on the dots both trees learn from. In the paper, on new data: GradTree came first on 13 of 22 two-class datasets, CART on 6; with more classes CART was ahead overall.',
+        'Erfundene Punkte, so gewählt, dass der Unterschied groß ist. Rechts zwölf aufgezeichnete Läufe eines vereinfachten Trainings, jeder bis zu dem Moment, den das Training selbst am besten bewertet; gezählt wird auf den Punkten, aus denen beide Bäume lernen. Im Paper, auf neuen Daten: GradTree auf 13 von 22 Datensätzen mit zwei Klassen vorn, CART auf 6; bei mehr Klassen lag CART insgesamt vorn.',
+        'Made-up dots, chosen so that the difference is large. Right: twelve recorded runs of a simplified training, each shown up to the moment the training itself scores best; mistakes are counted on the dots both trees learn from. In the paper, on new data: GradTree came first on 13 of 22 two-class datasets, CART on 6; with more classes CART was ahead overall.',
       ]}
     >
       <div ref={box} className={`grid gap-5 ${beside ? 'grid-cols-2' : ''}`}>
