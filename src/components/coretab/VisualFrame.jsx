@@ -67,7 +67,7 @@ const VisualFrame = ({ paper, story, title, captions, control, result, note, chi
           </div>
         </div>
       </div>
-      <div className="mt-5 flex flex-col gap-4 border-t border-slate-200 pt-4 sm:flex-row sm:items-center sm:justify-between">
+      <div className="mt-5 flex flex-col-reverse gap-4 border-t border-slate-200 pt-4 sm:flex-row sm:items-center sm:justify-between">
         <p className="max-w-xl text-xs leading-5 text-slate-600">{txt(note)}</p>
         <a
           href={paper.url}
