@@ -24,9 +24,9 @@ const VisualFrame = ({ paper, story, title, captions, control, result, note, chi
   return (
     <div className="rounded-xl border border-slate-200 bg-slate-50 p-4 sm:p-6">
       <h4 className="max-w-3xl text-xl font-bold leading-snug tracking-tight text-slate-950 md:text-2xl">{txt(title)}</h4>
-      <div className="mt-5 grid gap-6 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)] lg:gap-8">
-        <div ref={ref} className="min-w-0">{children}</div>
-        <div className="flex min-w-0 flex-col gap-5">
+      {/* Captions come first, so on a phone they are read before the picture. */}
+      <div className="mt-5 grid gap-5 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)] lg:grid-rows-[auto_1fr] lg:gap-x-8">
+        <div className="min-w-0 lg:col-start-2">
           {still ? (
             <ol className="list-decimal space-y-1.5 pl-5 text-base leading-6 text-slate-700">
               {captions.map((caption) => <li key={caption.at}>{txt(caption.text)}</li>)}
@@ -60,11 +60,12 @@ const VisualFrame = ({ paper, story, title, captions, control, result, note, chi
               </div>
             </div>
           )}
-          <div className="border-t border-slate-200 pt-4">
-            <p className="text-xs font-bold uppercase tracking-[0.18em] text-primary-700">{pick('Try it', 'Ausprobieren')}</p>
-            <div className="mt-3">{control}</div>
-            {result && <div aria-live="polite" className="mt-3 text-sm leading-6 text-slate-700">{result}</div>}
-          </div>
+        </div>
+        <div ref={ref} className="min-w-0 lg:col-start-1 lg:row-span-2 lg:row-start-1">{children}</div>
+        <div className="min-w-0 border-t border-slate-200 pt-4 lg:col-start-2">
+          <p className="text-xs font-bold uppercase tracking-[0.18em] text-primary-700">{pick('Try it', 'Ausprobieren')}</p>
+          <div className="mt-3">{control}</div>
+          {result && <div aria-live="polite" className="mt-3 text-sm leading-6 text-slate-700">{result}</div>}
         </div>
       </div>
       <div className="mt-5 flex flex-col-reverse gap-4 border-t border-slate-200 pt-4 sm:flex-row sm:items-center sm:justify-between">

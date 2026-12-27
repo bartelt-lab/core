@@ -7,9 +7,10 @@ import useStory from './useStory'
 
 // Two trees with three cuts each on the same points: on the left the greedy one,
 // cut by cut, on the right one whose cuts all move together under gradient
-// descent. Both are replays of recorded computations (GradTreeExample.js); the
+// descent. Both are replays of recorded computations (GradTreeExample.js), a
+// training run up to its lowest loss on these points; the
 // regions and the wrong points are worked out from the lines on screen.
-const STORY_MS = 11500
+const STORY_MS = 14000
 const TRIAL_MS = 4200
 const MARGIN = 11
 const INK = 'rgb(var(--tx-slate-800))'
@@ -17,14 +18,14 @@ const HALO = 'rgb(var(--bg-white))'
 const SQUARE = { x0: 0, x1: 1000, y0: 0, y1: 1000 }
 
 // When each greedy cut is drawn, and when the right side appears and trains.
-const GREEDY_AT = [0.13, 0.25, 0.35]
-const CUT_TIME = 0.07
-const LINES_AT = 0.49
-const TRAINING = [0.55, 0.88]
+const GREEDY_AT = [0.23, 0.33, 0.42]
+const CUT_TIME = 0.06
+const LINES_AT = 0.54
+const TRAINING = [0.61, 0.91]
 const CAPTIONS = [
   { at: 0, text: ['Drei gerade Schnitte sollen Kreise von Rauten trennen: ein kleiner Entscheidungsbaum.', 'Three straight cuts should separate circles from diamonds: a small decision tree.'] },
-  { at: 0.12, text: ['Üblich ist es Schritt für Schritt: Jeder Schnitt ist im Moment der beste und bleibt dann fest.', 'The usual way goes step by step: each cut is the best one at that moment, then it stays put.'] },
-  { at: 0.48, text: ['GradTree beginnt mit zufälligen Schnitten und verschiebt alle gemeinsam, um den Fehler zu senken.', 'GradTree starts with random cuts and shifts them all together to reduce the error.'] },
+  { at: 0.22, text: ['Üblich ist ein Schnitt nach dem anderen: Jeder ist im Moment der beste und bleibt dann fest.', 'The usual way goes step by step: each cut is the best one at that moment, then it stays put.'] },
+  { at: 0.52, text: ['GradTree beginnt mit zufälligen Schnitten und verbessert alle gemeinsam in vielen kleinen Schritten, wie beim Training neuronaler Netze (Gradientenabstieg).', 'GradTree starts with random cuts and improves them all together in many small steps, the way neural networks are trained (gradient descent).'] },
 ]
 
 const clamp = (value) => Math.min(1, Math.max(0, value))
@@ -219,32 +220,34 @@ const GradTreeVisual = ({ paper }) => {
   const first = RUN_WRONG[0]
   const wrong = RUN_WRONG[trial.start]
   const captions = [...CAPTIONS, {
-    at: 0.9,
+    at: 0.92,
     text: [
-      `Beim ersten Start liegt am Ende ${first} Punkt auf der falschen Seite statt ${GREEDY_WRONG}, bei gleich vielen Schnitten.`,
-      `From the first start, ${first} dot ends up on the wrong side instead of ${GREEDY_WRONG}, with the same number of cuts.`,
+      `Bester Stand des ersten Starts: ${first} Punkt falsch statt ${GREEDY_WRONG}, bei gleich vielen Schnitten.`,
+      `Best state of the first start: ${first} dot wrong instead of ${GREEDY_WRONG}, with the same number of cuts.`,
     ],
   }]
   const number = trial.start + 1
+  const best = Math.min(...tried.map((start) => RUN_WRONG[start]))
+  const outcome = (start, count, bestCount) => (count < GREEDY_WRONG
+    ? pick(
+      `Start ${start}: ${count} ${count === 1 ? 'dot' : 'dots'} wrong, step by step it was ${GREEDY_WRONG}. Best start so far: ${bestCount}.`,
+      `Start ${start}: ${count} ${count === 1 ? 'Punkt' : 'Punkte'} falsch, Schritt für Schritt waren es ${GREEDY_WRONG}. Bester Start bisher: ${bestCount}.`,
+    )
+    : pick(
+      `Start ${start} ends with ${count} wrong dots, more than the ${GREEDY_WRONG} of the step-by-step tree. That is why GradTree, in the paper, makes several starts and keeps the best. Best start so far: ${bestCount}.`,
+      `Start ${start} endet mit ${count} falschen Punkten, mehr als die ${GREEDY_WRONG} des schrittweisen Baums. Darum macht GradTree im Paper mehrere Starts und behält den besten. Bester Start bisher: ${bestCount}.`,
+    ))
   const result = !done || (trial.start === 0 && tried.length === 1)
     ? pick('Three new random cuts, the same dots: where do they end up?', 'Drei neue Zufallsschnitte, dieselben Punkte: Wo landen sie?')
     : training
-      ? pick(`Start ${number}: all three cuts are moving.`, `Start ${number}: Alle drei Schnitte bewegen sich.`)
-      : wrong < GREEDY_WRONG
-        ? pick(
-          `Start ${number}: ${wrong} ${wrong === 1 ? 'dot' : 'dots'} wrong, step by step it was ${GREEDY_WRONG}.`,
-          `Start ${number}: ${wrong} ${wrong === 1 ? 'Punkt' : 'Punkte'} falsch, Schritt für Schritt waren es ${GREEDY_WRONG}.`,
-        )
-        : pick(
-          `Start ${number} gets stuck at ${wrong} wrong dots; step by step it was ${GREEDY_WRONG}. That is why the paper tries several starts and keeps the best.`,
-          `Start ${number} bleibt bei ${wrong} falschen Punkten hängen; Schritt für Schritt waren es ${GREEDY_WRONG}. Darum nutzt das Paper mehrere Starts und behält den besten.`,
-        )
+      ? pick(`Start ${number}: all three cuts are learning.`, `Start ${number}: Alle drei Schnitte lernen.`)
+      : outcome(number, wrong, best)
 
   return (
     <VisualFrame
       paper={paper}
       story={story}
-      title={['Ein Entscheidungsbaum kann besser werden, wenn er alle Schnitte gemeinsam lernt', 'A decision tree can get better when it learns all its cuts together']}
+      title={['GradTree lernt alle Schnitte eines Entscheidungsbaums gemeinsam, so wie man neuronale Netze trainiert', 'GradTree learns all cuts of a decision tree together, the way neural networks are trained']}
       captions={captions}
       control={(
         <div>
@@ -254,7 +257,7 @@ const GradTreeVisual = ({ paper }) => {
             className="inline-flex min-h-[2.75rem] items-center gap-2 rounded-full bg-primary-700 px-5 text-sm font-bold text-white transition hover:bg-primary-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600"
           >
             <FaDice className="h-4 w-4" aria-hidden="true" />
-            {pick('New random start', 'Neuer Zufallsstart')}
+            {pick('Next random start', 'Nächster Zufallsstart')}
           </button>
           <p className="mt-4 text-xs leading-4 text-slate-600">{pick('Wrong dots per start', 'Falsche Punkte je Start')}</p>
           <ol className="mt-1.5 grid max-w-xs grid-cols-6 gap-1.5">
@@ -275,10 +278,16 @@ const GradTreeVisual = ({ paper }) => {
           </ol>
         </div>
       )}
-      result={<p className="min-h-[7.5rem] sm:min-h-[6rem] xl:min-h-[4.5rem]">{result}</p>}
+      result={(
+        // The longest answer holds the space, so the panel keeps its height.
+        <div className="grid">
+          <p aria-hidden="true" className="invisible col-start-1 row-start-1">{outcome(RUNS.length, Math.max(...RUN_WRONG), best)}</p>
+          <p className="col-start-1 row-start-1">{result}</p>
+        </div>
+      )}
       note={[
-        'Erfundene Punkte, so gewählt, dass der Unterschied sichtbar wird; beide Bäume sind wirklich berechnet, das Training vereinfacht. Mit einer Ebene mehr liegen beim schrittweisen Baum nur noch 6 falsch. Im Paper war GradTree auf 13 von 22 Datensätzen mit zwei Klassen am besten, das schrittweise CART auf 6; bei mehr als zwei Klassen lag CART insgesamt vorn (Tabellen 1 und 2).',
-        'Made-up points, chosen so that the difference shows; both trees are really computed, the training is simplified. With one more level the step-by-step tree gets only 6 wrong. In the paper GradTree was best on 13 of 22 two-class datasets, the step-by-step method CART on 6; with more than two classes CART was ahead overall (Tables 1 and 2).',
+        'Erfundene Punkte, so gewählt, dass der Unterschied groß ist. Rechts zwölf aufgezeichnete Läufe eines vereinfachten Trainings, jeder bis zu seinem besten Moment; gezählt wird auf den Punkten, aus denen beide Bäume lernen. Im Paper, auf neuen Daten: GradTree auf 13 von 22 Datensätzen mit zwei Klassen vorn, CART auf 6; bei mehr Klassen lag CART insgesamt vorn.',
+        'Made-up dots, chosen so that the difference is large. Right: twelve recorded runs of a simplified training, each shown up to its best moment; mistakes are counted on the dots both trees learn from. In the paper, on new data: GradTree came first on 13 of 22 two-class datasets, CART on 6; with more classes CART was ahead overall.',
       ]}
     >
       <div ref={box} className={`grid gap-5 ${beside ? 'grid-cols-2' : ''}`}>
@@ -289,8 +298,8 @@ const GradTreeVisual = ({ paper }) => {
           width={plotWidth}
           height={plotHeight}
           label={pick(
-            `Greedy decision tree with three cuts on ${POINTS.length} dots. Its first cut sits far to the left and stays there; ${GREEDY_WRONG} dots end up on the wrong side.`,
-            `Greedy gelernter Entscheidungsbaum mit drei Schnitten auf ${POINTS.length} Punkten. Der erste Schnitt sitzt weit links und bleibt dort; ${GREEDY_WRONG} Punkte liegen am Ende auf der falschen Seite.`,
+            `Greedy decision tree with three cuts on ${POINTS.length} dots. Its first cut sits far to the left and stays there. Wrong dots at the end: ${GREEDY_WRONG}.`,
+            `Greedy gelernter Entscheidungsbaum mit drei Schnitten auf ${POINTS.length} Punkten. Der erste Schnitt sitzt weit links und bleibt dort. Falsche Punkte am Ende: ${GREEDY_WRONG}.`,
           )}
         />
         <Panel
@@ -301,10 +310,13 @@ const GradTreeVisual = ({ paper }) => {
           height={plotHeight}
           dimmed={progress < LINES_AT - 0.01}
           label={pick(
-            `Decision tree with three cuts on the same dots, all moved together by gradient descent from random start ${number}; ${wrong} dots end up on the wrong side.`,
-            `Entscheidungsbaum mit drei Schnitten auf denselben Punkten, alle gemeinsam per Gradientenabstieg verschoben, Zufallsstart ${number}; ${wrong} Punkte liegen am Ende auf der falschen Seite.`,
+            `Decision tree with three cuts on the same dots, all moved together by gradient descent from random start ${number}. Wrong dots at the end: ${wrong}.`,
+            `Entscheidungsbaum mit drei Schnitten auf denselben Punkten, alle gemeinsam per Gradientenabstieg verschoben, Zufallsstart ${number}. Falsche Punkte am Ende: ${wrong}.`,
           )}
         />
+        <p className={`text-xs leading-4 text-slate-600 ${beside ? 'col-span-2' : ''}`}>
+          {pick('Ringed dots are on the wrong side.', 'Umrandete Punkte liegen auf der falschen Seite.')}
+        </p>
       </div>
     </VisualFrame>
   )
