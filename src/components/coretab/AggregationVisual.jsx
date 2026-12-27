@@ -7,7 +7,8 @@ import useStory from './useStory'
 // Elo. `alone` counts the datasets where the model is the only one at the top
 // (irreplaceable), `shared` those where others are level with it (sufficient).
 // Listed are the nine models with `alone` above zero, and RealMLP.
-// Figures 5 and 8 count TabPFN-2.5 as 5, Figure 8 and the text TabICLv2 as 9;
+// Figure 5 (at alpha 0.05) and Figure 8 count TabPFN-2.5 as 5, Figure 8 and
+// the text TabICLv2 as 9;
 // Figure 4 is used throughout.
 const DATASETS = 51
 const MODELS = [
@@ -257,7 +258,7 @@ const AggregationVisual = ({ paper }) => {
         'Overall rankings can hide which models are irreplaceable on particular datasets.',
       ]}
       captions={[
-        { at: 0, text: ['27 Modelle, getestet auf 51 Datensätzen. Die Gesamtrangliste belohnt vor allem, wer selten schlecht abschneidet.', '27 models, tested on 51 datasets. The overall ranking mainly rewards models that rarely do badly.'] },
+        { at: 0, text: ['27 Modelle, getestet auf 51 Datensätzen. Die Gesamtrangliste belohnt vor allem Modelle, die selten schlecht abschneiden.', '27 models, tested on 51 datasets. The overall ranking mainly rewards models that rarely do badly.'] },
         { at: 0.27, text: ['Auf rund der Hälfte der Datensätze liegen mehrere Modelle gleichauf vorn. Auf den übrigen steht eines allein vorn: ein Stern.', 'On about half the datasets, several models are level at the top. On the rest, one stands alone: a star.'] },
         { at: 0.5, text: ['Wer allein vorn steht, ist dort unersetzlich. Das gilt für neun der 27 Modelle, jeweils auf mindestens einem Datensatz.', 'A model alone at the top is irreplaceable there. That holds for nine of the 27 models, each on at least one dataset.'] },
         { at: 0.83, text: ['CatBoost liegt nur auf Platz 9, ist aber auf drei Datensätzen unersetzlich. RealMLP liegt auf Platz 4 und ist es auf keinem.', 'CatBoost, only in place 9, is irreplaceable on three datasets. RealMLP, in place 4, on none.'] },
@@ -289,8 +290,8 @@ const AggregationVisual = ({ paper }) => {
         </div>
       )}
       note={[
-        'Echte Zahlen aus Abbildung 4 des Papers (Benchmark TabArena, 27 Einzelmodelle). Gezeigt sind die neun Modelle mit Stern und RealMLP; die übrigen 17 stehen nirgends allein vorn. Vorn liegt, wer das beste mittlere Ergebnis hat oder nicht signifikant schlechter ist. Elo ist eine Wertung aus paarweisen Vergleichen. Kommen weitere Modelle hinzu, können sich die Zahlen ändern. Um ein robustes Standardmodell zu wählen, bleibt die Rangliste nützlich. * TabSTAR wurde mit einem Teil dieser Datensätze vortrainiert; seine Stärke kann laut Paper daher kommen.',
-        'Real counts from Figure 4 of the paper (TabArena benchmark, 27 single models). Shown are the nine models with a star, and RealMLP; the other 17 are never alone at the top. At the top: the best average result, or not significantly worse. Elo is a rating built from pairwise comparisons. The counts can change when models are added. The ranking stays useful for choosing a robust default model. * TabSTAR was pretrained on some of these datasets; according to the paper, its strength may come from that.',
+        'Echte Zahlen aus Abbildung 4 des Papers (Benchmark TabArena, 27 Einzelmodelle). Gezeigt sind die neun Modelle mit Stern und RealMLP; die übrigen 17 stehen nirgends allein vorn. Vorn liegt, wer das beste mittlere Ergebnis hat oder im statistischen Test nicht signifikant schlechter ist. Elo ist eine Wertung aus paarweisen Vergleichen. Kommen weitere Modelle hinzu, können sich die Zahlen ändern. Um ein robustes Standardmodell zu wählen, bleibt die Rangliste nützlich. * TabSTAR wurde mit einem Teil dieser Datensätze vortrainiert; seine Stärke kann laut Paper daher kommen.',
+        'Real counts from Figure 4 of the paper (TabArena benchmark, 27 individual models). Shown are the nine models with a star, and RealMLP; the other 17 are never alone at the top. At the top: the best average result, or not significantly worse in a statistical test. Elo is a rating built from pairwise comparisons. The counts can change when models are added. The ranking stays useful for choosing a robust default model. * TabSTAR was pretrained on some of these datasets; according to the paper, its strength may come from that.',
       ]}
     >
       <Stage progress={story.progress} gone={gone} />
