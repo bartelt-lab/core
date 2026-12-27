@@ -7,6 +7,8 @@ import useStory from './useStory'
 // Elo. `alone` counts the datasets where the model is the only one at the top
 // (irreplaceable), `shared` those where others are level with it (sufficient).
 // Listed are the nine models with `alone` above zero, and RealMLP.
+// Figures 5 and 8 count TabPFN-2.5 as 5, Figure 8 and the text TabICLv2 as 9;
+// Figure 4 is used throughout.
 const DATASETS = 51
 const MODELS = [
   { place: 1, name: 'TabPFN-2.6', alone: 1, shared: 10 },
@@ -99,8 +101,8 @@ const Stage = ({ progress, gone }) => {
       ref={box}
       role="img"
       aria-label={pick(
-        'The overall ranking next to the datasets on which a model is alone at the top. TabPFN-2.6, place 1: one dataset. TabICLv2, place 2: eight. TabPFN-2.5, place 3: six. RealMLP, place 4: none. CatBoost, place 9: three. On 26 of the 51 datasets several models share the top.',
-        'Die Gesamtrangliste neben den Datensätzen, auf denen ein Modell allein an der Spitze steht. TabPFN-2.6, Platz 1: ein Datensatz. TabICLv2, Platz 2: acht. TabPFN-2.5, Platz 3: sechs. RealMLP, Platz 4: keiner. CatBoost, Platz 9: drei. Auf 26 der 51 Datensätze teilen sich mehrere Modelle die Spitze.',
+        'The overall ranking next to the datasets on which a model is alone at the top. TabPFN-2.6, place 1: one dataset. TabICLv2, place 2: eight. TabPFN-2.5, place 3: six. RealMLP, place 4: none. TabDPT, place 5: two. TabM, place 6: one. CatBoost, place 9: three. ModernNCA, place 10: one. SAP-RPT-OSS, place 17: one. TabSTAR, place 23: two. On 26 of the 51 datasets several models share the top.',
+        'Die Gesamtrangliste neben den Datensätzen, auf denen ein Modell allein an der Spitze steht. TabPFN-2.6, Platz 1: ein Datensatz. TabICLv2, Platz 2: acht. TabPFN-2.5, Platz 3: sechs. RealMLP, Platz 4: keiner. TabDPT, Platz 5: zwei. TabM, Platz 6: einer. CatBoost, Platz 9: drei. ModernNCA, Platz 10: einer. SAP-RPT-OSS, Platz 17: einer. TabSTAR, Platz 23: zwei. Auf 26 der 51 Datensätze teilen sich mehrere Modelle die Spitze.',
       )}
       className="relative w-full"
       style={{ height: at.height }}
@@ -207,7 +209,7 @@ const Stage = ({ progress, gone }) => {
 // top, another model that is level remains.
 const Result = ({ model }) => {
   const { pick } = useLanguage()
-  if (!model) return pick('Take out one model and see where the best result is lost.', 'Nehmen Sie ein Modell heraus und sehen Sie, wo das beste Ergebnis verloren geht.')
+  if (!model) return pick('Take out one model and see on how many datasets the best result is lost.', 'Nehmen Sie ein Modell heraus und sehen Sie, auf wie vielen Datensätzen das beste Ergebnis verloren geht.')
   const { name, place, alone, shared } = model
   return (
     <>
@@ -219,7 +221,7 @@ const Result = ({ model }) => {
             `Ohne ${name} (Platz ${place}) geht auf ${alone} von ${DATASETS} Datensätzen das beste Ergebnis verloren.`,
           )}
       </strong>
-      {alone > 0 && pick('No other model matches it there. ', 'Kein anderes Modell kommt dort an seine Leistung heran. ')}
+      {alone > 0 && pick('None of the other models tested matches it there. ', 'Keines der anderen getesteten Modelle erreicht dort seine Leistung. ')}
       {shared > 0 && pick(
         `On ${shared} ${alone ? 'more ' : ''}datasets it shares the top, so another model can step in.`,
         `Auf ${shared} ${alone ? 'weiteren ' : ''}Datensätzen teilt es sich die Spitze, dort kann ein anderes Modell einspringen.`,
@@ -254,10 +256,10 @@ const AggregationVisual = ({ paper }) => {
         'Overall rankings can hide which models are irreplaceable on particular datasets.',
       ]}
       captions={[
-        { at: 0, text: ['27 Modelle, getestet auf 51 Datensätzen. Eine Gesamtrangliste fasst alles zusammen.', '27 models, tested on 51 datasets. One overall ranking sums it all up.'] },
+        { at: 0, text: ['27 Modelle, getestet auf 51 Datensätzen. Die Gesamtrangliste belohnt vor allem, wer selten schlecht abschneidet.', '27 models, tested on 51 datasets. The overall ranking mainly rewards models that rarely do badly.'] },
         { at: 0.27, text: ['Auf rund der Hälfte der Datensätze liegen mehrere Modelle gleichauf vorn. Auf den übrigen steht eines allein vorn: ein Stern.', 'On about half the datasets, several models are level at the top. On the rest, one stands alone: a star.'] },
-        { at: 0.5, text: ['Dort ist es unersetzlich. Das gilt für neun der 27 Modelle, jeweils auf mindestens einem Datensatz.', 'There it is irreplaceable. That holds for nine of the 27 models, each on at least one dataset.'] },
-        { at: 0.83, text: ['CatBoost, nur auf Platz 9, ist auf drei Datensätzen unersetzlich. RealMLP auf Platz 4 auf keinem.', 'CatBoost, only in place 9, is irreplaceable on three datasets. RealMLP, in place 4, on none.'] },
+        { at: 0.5, text: ['Wer allein vorn steht, ist dort unersetzlich. Das gilt für neun der 27 Modelle, jeweils auf mindestens einem Datensatz.', 'A model alone at the top is irreplaceable there. That holds for nine of the 27 models, each on at least one dataset.'] },
+        { at: 0.83, text: ['CatBoost liegt nur auf Platz 9, ist aber auf drei Datensätzen unersetzlich. RealMLP liegt auf Platz 4 und ist es auf keinem.', 'CatBoost, only in place 9, is irreplaceable on three datasets. RealMLP, in place 4, on none.'] },
       ]}
       control={(
         <fieldset>
@@ -275,10 +277,10 @@ const AggregationVisual = ({ paper }) => {
           </div>
         </fieldset>
       )}
-      result={<div className="min-h-[7.5rem]"><Result model={gone} /></div>}
+      result={<div className="min-h-[9rem] lg:min-h-[7.5rem]"><Result model={gone} /></div>}
       note={[
-        'Echte Zahlen aus Abbildung 4 des Papers (Benchmark TabArena, 10 der 27 Modelle gezeigt). Vorn liegt, wer das beste mittlere Ergebnis hat oder nicht signifikant schlechter ist (Wilcoxon-Test, α = 0,05). Um ein robustes Standardmodell zu wählen, bleibt die Rangliste nützlich. * Die Stärke von TabSTAR kann laut Paper auf Datenlecks beruhen.',
-        'Real counts from Figure 4 of the paper (TabArena benchmark, 10 of 27 models shown). At the top: the best average result, or not significantly worse (Wilcoxon test, α = 0.05). The ranking stays useful for choosing a robust default model. * According to the paper, TabSTAR’s strength may come from data leaks.',
+        'Echte Zahlen aus Abbildung 4 des Papers (Benchmark TabArena, 27 Einzelmodelle). Gezeigt sind die neun Modelle mit Stern und RealMLP; die übrigen 17 stehen nirgends allein vorn. Vorn liegt, wer das beste mittlere Ergebnis hat oder nicht signifikant schlechter ist. Elo ist eine Wertung aus paarweisen Vergleichen. Kommen weitere Modelle hinzu, können sich die Zahlen ändern. Um ein robustes Standardmodell zu wählen, bleibt die Rangliste nützlich. * TabSTAR wurde mit einem Teil dieser Datensätze vortrainiert; seine Stärke kann laut Paper daher kommen.',
+        'Real counts from Figure 4 of the paper (TabArena benchmark, 27 single models). Shown are the nine models with a star, and RealMLP; the other 17 are never alone at the top. At the top: the best average result, or not significantly worse. Elo is a rating built from pairwise comparisons. The counts can change when models are added. The ranking stays useful for choosing a robust default model. * TabSTAR was pretrained on some of these datasets; according to the paper, its strength may come from that.',
       ]}
     >
       <Stage progress={story.progress} gone={gone} />
