@@ -247,7 +247,7 @@ const GradTreeVisual = ({ paper }) => {
     <VisualFrame
       paper={paper}
       story={story}
-      title={['GradTree lernt alle Schnitte eines Entscheidungsbaums gemeinsam, so wie man neuronale Netze trainiert', 'GradTree learns all cuts of a decision tree together, the way neural networks are trained']}
+      title={['GradTree lernt alle Schnitte eines Entscheidungs\u00adbaums gemeinsam, so wie man neuronale Netze trainiert', 'GradTree learns all cuts of a decision tree together, the way neural networks are trained']}
       captions={captions}
       control={(
         <div>
