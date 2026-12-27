@@ -17,7 +17,11 @@ const useStory = (duration) => {
   const running = visible && !paused && !done
 
   useEffect(() => {
-    const observer = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting), { threshold: 0.6 })
+    // Most of the stage, or most of the window where the window is shorter.
+    const observer = new IntersectionObserver(
+      ([entry]) => setVisible(entry.intersectionRect.height >= 0.6 * Math.min(entry.boundingClientRect.height, window.innerHeight)),
+      { threshold: Array.from({ length: 21 }, (_, step) => step / 20) },
+    )
     observer.observe(ref.current)
     return () => observer.disconnect()
   }, [])
