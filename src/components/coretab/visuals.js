@@ -39,4 +39,24 @@ export const PAPER_VISUALS = {
     height: 'min-h-[92rem] sm:min-h-[72rem] lg:min-h-[min(44rem,calc(100vh-5.75rem))]',
     Visual: lazy(() => import('./MetaFeaturesVisual')),
   },
+  marton2024grande: {
+    idea: ['Platzhalter', 'Placeholder'],
+    height: 'min-h-[80rem] sm:min-h-[60rem] lg:min-h-[min(40rem,calc(100vh-6rem))]',
+    Visual: lazy(() => import('./GrandeVisual')),
+  },
+  marton2026thesis: {
+    idea: ['Platzhalter', 'Placeholder'],
+    height: 'min-h-[80rem] sm:min-h-[60rem] lg:min-h-[min(40rem,calc(100vh-6rem))]',
+    Visual: lazy(() => import('./ThesisVisual')),
+  },
+  tschalzev2024datacentric: {
+    idea: ['Platzhalter', 'Placeholder'],
+    height: 'min-h-[80rem] sm:min-h-[60rem] lg:min-h-[min(40rem,calc(100vh-6rem))]',
+    Visual: lazy(() => import('./DataCentricVisual')),
+  },
+  tschalzev2025unreflected: {
+    idea: ['Platzhalter', 'Placeholder'],
+    height: 'min-h-[80rem] sm:min-h-[60rem] lg:min-h-[min(40rem,calc(100vh-6rem))]',
+    Visual: lazy(() => import('./UnreflectedVisual')),
+  },
 }
