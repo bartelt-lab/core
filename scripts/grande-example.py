@@ -9,7 +9,8 @@ component replays; prints the numbers its texts quote.
 
     python3 scripts/grande-example.py src/components/coretab/GrandeExample.js
 
-With --seeds it also trains 20 pairs of forests, to compare the two kinds.
+With --seeds it also trains 20 pairs of forests, to compare the two kinds and to
+tell how usual a tree is that decides almost alone.
 """
 import json
 import sys
@@ -21,7 +22,7 @@ normal = NormalDist()
 probit = np.vectorize(normal.inv_cdf)
 TREES, NODES, LEAVES, FEATURES = 24, 3, 4, 5
 KM, KG, CUSTOMS, SNOW, EXPRESS = range(FEATURES)
-SEED, STEPS = 1, 2000                      # the first of the four looked at
+SEED, STEPS = 1, 2000                      # the first of the four looked at; see --seeds
 MOMENTS = [0, 10, 20, 35, 50, 70, 95, 125, 165, 220, 300, 420, 700, 2000]   # denser while more changes
 # Places in the list of new parcels, picked to show different situations: one
 # strong tree; an express parcel again, but with customs; a strong tree that is
@@ -164,6 +165,7 @@ def main():
     new, truth, chance = parcels(1000, 999)
     scaled = scale(new)
     print('late among the new parcels', truth.sum(), '| best possible, expected mistakes', round(1000 * np.minimum(chance, 1 - chance).mean()))
+    print('the rule itself is wrong about', int(((chance >= 0.5) != truth).sum()), 'of the new parcels')
     kept = {per_leaf: train(SEED, per_leaf) for per_leaf in (True, False)}
     wrong = lambda params, per_leaf: int(((forward(params, scaled, per_leaf)['p'] >= 0.5) != truth).sum())
     mille = lambda shares: [int(round(1000 * v)) for v in shares]
@@ -195,7 +197,15 @@ def main():
     print('different strongest trees', len(set(shares.argmax(1))), '| above 80%:', int((top > 0.8).sum()), 'parcels')
     print('wrong of 1,000 new parcels: weight per leaf', wrong(own, True), '| weight per tree', wrong(fixed, False))
     if '--seeds' in sys.argv:
-        pairs = np.array([[wrong(train(seed, k)[-1], k) for k in (True, False)] for seed in range(1, 21)])
+        pairs, heavy = [], []
+        for seed in range(1, 21):
+            both = [train(seed, k)[-1] for k in (True, False)]
+            pairs.append([wrong(both[0], True), wrong(both[1], False)])
+            heavy.append(forward(both[0], scaled, True)['share'].max(1))
+        pairs, heavy = np.array(pairs), np.array(heavy)
+        many = (heavy > 0.8).sum(1)
+        print('20 random starts, strongest tree above 80%: parcels per start', many.tolist(), 'mean', many.mean(), '| starts without any', int((many == 0).sum()))
+        print('20 random starts, median share of the strongest tree', np.median(heavy, 1).round(2).tolist())
         print('20 random starts, mean wrong per leaf / per tree', pairs.mean(0), 'fewer with leaf weights in', int((pairs[:, 0] < pairs[:, 1]).sum()), 'ties', int((pairs[:, 0] == pairs[:, 1]).sum()))
 
     dump = lambda v: json.dumps(v, separators=(',', ':'))
@@ -204,10 +214,7 @@ def main():
 // 2,000 made-up parcels. Written by scripts/grande-example.py; nothing is placed by
 // hand. Shares are in thousandths and add up to 1,000 (rounded) over a forest.
 
-// The training steps at which the forests were recorded.
-export const STEPS = {dump(MOMENTS)}
-
-// One entry per step: [parcels decided wrongly out of 1,000 new ones,
+// One entry per recorded training step ({', '.join(map(str, MOMENTS))}): [parcels decided wrongly out of 1,000 new ones,
 // thresholds of the three cuts of every tree (tenths, -30 to 30),
 // then for the first parcel below, one digit per tree: the leaf it lands in, plus 4 if
 // that leaf says late; the tree's share; and for the forest with one weight

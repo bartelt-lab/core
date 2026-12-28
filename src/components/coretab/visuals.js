@@ -41,8 +41,8 @@ export const PAPER_VISUALS = {
   },
   marton2024grande: {
     idea: [
-      'GRANDE trainiert viele Entscheidungsbäume gemeinsam; welche davon am meisten zählen, hängt vom Fall ab.',
-      'GRANDE trains many decision trees together; which of them count most depends on the case.',
+      'GRANDE trainiert viele Entscheidungsbäume gemeinsam statt nacheinander; welche am meisten zählen, hängt vom Fall ab.',
+      'GRANDE trains many decision trees together, not one after another; which ones count most depends on the case.',
     ],
     height: 'min-h-[84rem] sm:min-h-[67rem] lg:min-h-[min(48rem,calc(100vh-4.4rem))]',
     Visual: lazy(() => import('./GrandeVisual')),

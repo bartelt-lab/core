@@ -1,7 +1,7 @@
 import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { FaCheck, FaTimes } from 'react-icons/fa'
 import { useLanguage } from '../../i18n/useLanguage'
-import { PARCELS, STEPS, TRAINING } from './GrandeExample'
+import { PARCELS, TRAINING } from './GrandeExample'
 import { Captions, DataNote, PaperAuthors, PaperLink, PaperMeta, Playback } from './parts'
 import useRoom from './useRoom'
 import useStory from './useStory'
@@ -10,12 +10,12 @@ import useStory from './useStory'
 // parcel climbs each of them to one leaf, and the light there is as large as
 // the tree's share of the decision for this parcel. First the forest learns, then four parcels
 // pass. All of it is recorded from real training runs (GrandeExample.js).
-const LEARNT = 6100
+const LEARNT = 7700
 const CLIMB = 1300
 // When each parcel comes, in milliseconds. The last one stays for the end.
-const COMES = [6600, 10700, 14400, 18200]
-const CLOSING = 22200
-const STORY_MS = 26000
+const COMES = [8200, 12800, 16500, 20300]
+const CLOSING = 24600
+const STORY_MS = 29400
 const LAST = TRAINING.length - 1
 // Room for the parcel's card left of the trees on a wide screen.
 const CARD = 212
@@ -24,22 +24,21 @@ const BACK_TO_FRONT = [...TREES].reverse()
 
 const CAPTIONS = [
   { from: 0, text: ['24 Bäume lernen an 2.000 erfundenen Paketen: Kommt eines zu spät?', '24 trees learn from 2,000 made-up parcels: will one arrive late?'] },
-  { from: 3200, text: ['Alle ändern sich gemeinsam in kleinen Schritten (Gradientenabstieg).', 'They all change together, in many small steps (gradient descent).'] },
-  { from: COMES[0], text: ['Das Paket steigt in jedem Baum zu einem Blatt. Dessen Gewicht ist das Licht.', 'The parcel climbs every tree to one leaf. That leaf’s weight is the light.'] },
+  { from: 3200, text: ['XGBoost baut Baum für Baum. Hier lernen alle gemeinsam, Schritt für Schritt (Gradientenabstieg).', 'XGBoost builds tree after tree. Here all learn together, step by step (gradient descent).'] },
+  { from: COMES[0], text: ['In jedem Baum erreicht das Paket ein Blatt. Das größte Licht trägt 89 % der Entscheidung.', 'In every tree the parcel reaches one leaf. The largest light carries 89% of the decision.'] },
   { from: COMES[1], text: ['Wieder Express, nun mit Zoll: Andere Bäume teilen sich die Entscheidung.', 'Express again, but with customs: now other trees share the decision.'] },
-  { from: COMES[2], text: ['Viel Gewicht heißt nicht recht haben: Dieses Paket kommt doch zu spät.', 'Much weight does not mean right: this parcel arrives late after all.'] },
-  { from: COMES[3], text: ['Schnee, weit: Ein anderer Baum führt. Unten bleibt jedes Licht gleich groß.', 'Snow, a long way: another tree leads. Below, each light keeps its size.'] },
-  { from: CLOSING, text: ['Ausgewählter Phishing-Fall im Paper: Einer von 1.024 Bäumen trägt 94 %.', 'A phishing case picked in the paper: one of 1,024 trees carries 94%.'] },
+  { from: COMES[2], text: ['Viel Gewicht ist keine Garantie: Dieses Paket kommt doch zu spät.', 'Much weight is no guarantee: this parcel arrives late after all.'] },
+  { from: COMES[3], text: ['Schnee, weiter Weg: Nun führt ein anderer Baum. Unten bleibt jedes Licht gleich groß.', 'Snow, a long way: now another tree leads. Below, each light keeps its size.'] },
+  { from: CLOSING, text: ['Mal entscheidet fast ein Baum allein, mal entscheiden viele. Wer wann zählt, lernt GRANDE mit.', 'Sometimes one tree nearly decides alone, sometimes many do. GRANDE learns which count when.'] },
 ].map(({ from, text }) => ({ at: from / STORY_MS, text }))
 
 // What the paper measured, [number, meaning], each [German, English].
 const FACTS = [
-  [['10 von 19', '10 of 19'], ['Mal vorn unter vier Verfahren, feinabgestimmt: 7 der 8 kleinsten, 3 der 11 größeren', 'times first of four methods, tuned: 7 of the 8 smallest, 3 of the 11 larger tables']],
-  [['14 von 19', '14 of 19'], ['besser mit einem Gewicht je Blatt als je Baum, 2 gleich, 3 schlechter', 'better with one weight per leaf than per tree, 2 equal, 3 worse']],
-  [['47 s', '47 s'], ['Training im Mittel. Die gängigen Verfahren XGBoost: 0,2 s, CatBoost: 3,7 s', 'mean training time. The widely used XGBoost: 0.2 s, CatBoost: 3.7 s']],
+  [['10 von 19', '10 of 19'], ['Mal vorn unter vier Verfahren: 7 der 9 Tabellen unter 3.000 Zeilen, 3 der 10 größeren', 'times first of four methods: 7 of the 9 tables under 3,000 rows, 3 of the 10 larger ones']],
+  [['47 s', '47 s'], ['Rechenzeit im Mittel; NODE 131 s, CatBoost 3,7 s, XGBoost 0,2 s', 'mean runtime; NODE 131 s, CatBoost 3.7 s, XGBoost 0.2 s']],
 ]
 
-const NAMES = [['Express', 'Express'], ['Express, Zoll', 'Express, customs'], ['Express', 'Express'], ['Schnee, weit', 'Snow, far']]
+const NAMES = [['Express, nah', 'Express, near'], ['Express, Zoll', 'Express, customs'], ['Express, leicht', 'Express, light'], ['Schnee, weit', 'Snow, far']]
 
 const SENTENCE = 'min-h-[4.5rem] items-center px-4 text-center text-base font-semibold leading-6 text-slate-950 sm:min-h-[3rem] sm:px-6 lg:min-h-[1.5rem]'
 
@@ -80,7 +79,7 @@ const plant = (left, width, height) => {
 // Forks and leaves of a tree. A fork leans by the threshold of its cut; at or
 // above the threshold the way goes right.
 const shape = ({ x, y, tall }, leans) => {
-  const lean = leans.map((value) => (value / 30) * tall * 0.1)
+  const lean = leans.map((value) => (value / 30) * tall * 0.17)
   const root = [x + lean[0], y - tall * 0.4]
   const forks = [1, -1].map((side, index) => [root[0] + side * tall * 0.25 + lean[index + 1], root[1] - tall * 0.24])
   const leaves = [0, 1, 2, 3].map((leaf) => {
@@ -219,9 +218,9 @@ const FixedRow = memo(({ votes, shares }) => {
   const { pick } = useLanguage()
   return (
     <div className="flex flex-col gap-x-5 gap-y-1 border-t border-slate-200 px-4 py-1.5 sm:px-6 lg:h-[2.6rem] lg:flex-row lg:items-center">
-      <p className="text-xs leading-4 text-slate-700 lg:w-[19rem] lg:shrink-0">
-        <span className="font-bold text-slate-900">{pick('For comparison: one weight per tree.', 'Zum Vergleich: ein Gewicht je Baum.')}</span>{' '}
-        {pick('A tree’s share does not change from parcel to parcel.', 'Sein Anteil ändert sich nicht von Paket zu Paket.')}
+      <p className="text-xs leading-4 text-slate-700 lg:w-[23rem] lg:shrink-0">
+        <span className="font-bold text-slate-900">{pick('For comparison: one weight per tree, the same for every parcel.', 'Zum Vergleich: ein Gewicht je Baum, für alle Pakete gleich.')}</span>{' '}
+        {pick('In the paper worse on 14 of 19 tables, better on 3.', 'Im Paper auf 14 von 19 Tabellen schlechter, auf 3 besser.')}
       </p>
       <svg viewBox="0 0 720 34" className="block w-full min-w-0 lg:h-[2.1rem] lg:flex-1" aria-hidden="true">
         {TREES.map((tree) => {
@@ -314,7 +313,6 @@ const GrandeVisual = ({ paper, idea }) => {
   const position = Math.min(LAST, (now / LEARNT) * LAST)
   const trained = position === LAST
   const { wrong, fixedVotes, fixedShares } = trained ? FINAL : learning(position)
-  const step = Math.round(mix(STEPS[Math.floor(position)], STEPS[Math.ceil(position)], position % 1))
 
   const send = useCallback((next) => {
     finish()
@@ -354,8 +352,8 @@ const GrandeVisual = ({ paper, idea }) => {
         </div>
         <p className="mt-2 font-heading text-base font-bold leading-snug text-slate-950 lg:order-last lg:col-span-2 lg:mt-1 lg:text-center lg:text-[1.05rem] lg:leading-6">{pick(idea[1], idea[0])}</p>
         <div className="mt-3 lg:mt-0">
-          <p className="text-xs font-bold leading-5 text-primary-700">{pick('Measured in the paper, on 19 real tables', 'Im Paper gemessen, an 19 echten Tabellen')}</p>
-          <Facts from={0} to={3} className="mt-0.5 hidden grid-cols-3 gap-4 lg:grid" />
+          <p className="text-xs font-bold leading-5 text-primary-700">{pick('Measured in the paper, on 19 public tables', 'Im Paper gemessen, an 19 öffentlichen Tabellen')}</p>
+          <Facts from={0} to={2} className="mt-0.5 hidden grid-cols-2 gap-6 lg:grid" />
           <Facts from={0} to={1} className="lg:hidden" />
         </div>
       </div>
@@ -375,16 +373,15 @@ const GrandeVisual = ({ paper, idea }) => {
               <p className="text-slate-700">
                 {[pick('Customs', 'Zoll'), pick('Snow', 'Schnee'), pick('Express', 'Express')].filter((_, index) => traits[index]).join(' · ')}
               </p>
-              <p className="mt-0.5 text-slate-700">{pick('Forest:', 'Wald:')} <span className={`font-bold text-slate-950 transition-opacity ${told ? '' : 'opacity-0'}`}>{outcome(says)}</span></p>
+              <p className="mt-0.5 text-slate-700">{pick('Forest:', 'Wald:')} <span aria-hidden={!told} className={`font-bold text-slate-950 transition-opacity ${told ? '' : 'opacity-0'}`}>{outcome(says)}</span></p>
               <p className="text-slate-700">
                 {pick('Arrived:', 'Ankunft:')}{' '}
-                <span className={`whitespace-nowrap font-bold transition-opacity ${told ? '' : 'opacity-0'} ${right ? 'text-primary-700' : 'text-red-700'}`}>
+                <span aria-hidden={!told} className={`whitespace-nowrap font-bold transition-opacity ${told ? '' : 'opacity-0'} ${right ? 'text-primary-700' : 'text-red-700'}`}>
                   {outcome(late)} <Verdict right={right} className="-mt-0.5" />
                 </span>
               </p>
             </div>
             <div className="tabular-nums text-slate-700">
-              <p>{pick('Training step', 'Trainingsschritt')} <span className="font-bold text-slate-950">{number(step)}</span></p>
               <p>{pick('Wrong:', 'Falsch:')} <span data-count className="font-bold text-slate-950">{wrong}</span> {pick('of 1,000 new', 'von 1.000 neuen')}</p>
               <Legend />
             </div>
@@ -426,6 +423,7 @@ const GrandeVisual = ({ paper, idea }) => {
                   className={`flex h-10 items-center justify-center gap-1.5 whitespace-nowrap rounded-full border px-3.5 text-[13px] font-semibold transition-colors hover:border-primary-600 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-400 lg:h-9 ${current ? 'border-primary-600 bg-primary-50 text-slate-950' : 'border-slate-300 text-slate-800'}`}
                 >
                   {index + 1} · {pick(NAMES[index][1], NAMES[index][0])}
+                  {seen && <span className="sr-only">{good ? pick('forest right', 'Wald richtig') : pick('forest wrong', 'Wald falsch')}</span>}
                   <Verdict right={good} className={`${seen ? '' : 'opacity-0'} ${good ? 'text-primary-700' : 'text-red-700'}`} />
                 </button>
               )
@@ -433,17 +431,17 @@ const GrandeVisual = ({ paper, idea }) => {
           </div>
           <Playback story={story} className="lg:flex-1" />
         </div>
-        <Facts from={1} to={3} className="mt-4 space-y-2 lg:hidden" />
+        <Facts from={1} to={2} className="mt-4 space-y-2 lg:hidden" />
         <div className="mt-3 flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between sm:gap-8 lg:mt-2">
           <PaperLink paper={paper} className="shrink-0 sm:order-last" />
           <DataNote
             short={[
-              'Je größer das Licht, desto mehr zählt der Baum. Erfundene, ausgewählte Pakete, beide Wälder wirklich trainiert. In diesem leichten Beispiel bringt das Gewicht je Blatt keinen Vorteil: 97 von 1.000 falsch, mit einem Gewicht je Baum 94.',
-              'The larger the light, the more the tree counts. Made-up, hand-picked parcels; both forests really trained. In this easy example the weight per leaf brings no gain: 97 of 1,000 wrong, against 94 with one weight per tree.',
+              'Erfundene, ausgewählte Pakete; beide Wälder wirklich trainiert. Das Beispiel zeigt, was die Gewichte tun, nicht, was sie nützen: Beide Wälder irren sich hier etwa gleich oft. Dass ein Baum fast allein entscheidet, ist selten.',
+              'Made-up, hand-picked parcels; both forests really trained. The example shows what the weights do, not how much they help: here both forests are wrong about equally often. One tree deciding almost alone is rare.',
             ]}
             more={[
-              'Der Anteil des stärksten Baums schwankt stark: Bei der Hälfte der 1.000 neuen Pakete sind es höchstens 34 %, bei einem Fünftel über 80 %. Das Paper nennt nur den einen Fall mit 94 %, nicht was üblich ist; im Mittel führt bei einem Drittel der Fälle eines Datensatzes derselbe Baum, und ob solche örtlichen Fachleute helfen, hängt vom Datensatz ab. Im Beispiel: 24 Bäume mit je drei Schnitten, im Paper 512 bis 2.048 größere. Die Neigung einer Gabel zeigt ihren Schwellenwert; zwischen 14 aufgezeichneten Trainingsschritten gleitet das Bild. Über 20 Zufallsstarts sind im Mittel 94 Pakete falsch, mit einem Gewicht je Baum 92. Ergebnisse des Papers: Macro-F1 auf Testdaten, Tabellen 2, 9 und 11, 19 Datensätze mit zwei Klassen und 500 bis 96.320 Zeilen, vier Verfahren (GRANDE, XGBoost, CatBoost, NODE); die Unterschiede sind oft kleiner als die Streuung. Mit Standardeinstellungen ist GRANDE 9-mal vorn. Bei GRANDE wurden 11 Einstellungen abgestimmt, bei XGBoost 4 und bei CatBoost 3. Mehr als zwei Klassen wurden nicht geprüft.',
-              'The share of the strongest tree varies a lot: at most 34% for half of the 1,000 new parcels, above 80% for a fifth of them. The paper gives only the one case with 94%, not what is usual; on average the same tree leads for a third of a dataset’s cases, and whether such local experts help depends on the dataset. The example has 24 trees with three cuts each, the paper’s forests 512 to 2,048 larger ones. The lean of a fork shows its threshold; the picture glides between 14 recorded training steps. Over 20 random starts 94 parcels are wrong on average, with one weight per tree 92. The paper’s results: macro F1 on test data, Tables 2, 9 and 11, 19 datasets with two classes and 500 to 96,320 rows, four methods (GRANDE, XGBoost, CatBoost, NODE); the differences are often smaller than the spread. With default settings GRANDE comes first 9 times. For GRANDE 11 settings were tuned, for XGBoost 4 and for CatBoost 3. More than two classes were not tested.',
+              'GRANDE baut auf GradTree auf, das einen einzelnen Baum so trainiert. Dieser Wald hat 24 Bäume mit je drei Schnitten, die Wälder im Paper 512 bis 2.048 größere. Zwischen 14 aufgezeichneten Trainingsschritten gleitet das Bild. Der stärkste Baum trägt hier bei der Hälfte der 1.000 neuen Pakete höchstens 34 %, bei einem Fünftel über 80 %. Das ist ungewöhnlich viel: Über 20 Zufallsstarts gilt Letzteres im Mittel für 6 % der Pakete, bei 11 der Starts für keines. Falsch sind 97 Pakete, mit einem Gewicht je Baum 94; das liegt im Zufallsbereich, und selbst die Regel, nach der die Pakete erfunden sind, läge 88-mal daneben. Das Paper zeigt einen ausgewählten Phishing-Fall, in dem einer von 1.024 Bäumen 94 % trägt; was üblich ist, nennt es nicht. Ob solche spezialisierten Bäume helfen, hängt vom Datensatz ab. Ergebnisse des Papers: Macro-F1, Tabellen 2, 8, 9, 11 und 24, 19 Datensätze mit zwei Klassen und 500 bis 96.320 Zeilen, feinabgestimmte Verfahren. Bei allen zehn ersten Plätzen ist der Vorsprung kleiner als die Streuung, einer ist auf drei Stellen ein Gleichstand mit CatBoost. Mit Standardeinstellungen ist GRANDE 9-mal vorn. Abgestimmt wurden bei GRANDE 11 Einstellungen, bei XGBoost 4, bei CatBoost 3; mit nur 4 ist GRANDE 7-mal vorn, CatBoost 6-mal.',
+              'GRANDE builds on GradTree, which trains a single tree this way. This forest has 24 trees with three cuts each, the paper’s forests 512 to 2,048 larger ones. The picture glides between 14 recorded training steps. Here the strongest tree carries at most 34% for half of the 1,000 new parcels and above 80% for a fifth. That is unusually much: over 20 random starts the latter holds for 6% of the parcels on average, and for none in 11 of the starts. 97 parcels are wrong, with one weight per tree 94; that is within chance, and even the rule the parcels were made with would miss 88. The paper shows one picked phishing case in which one of 1,024 trees carries 94%; it does not say what is usual. Whether such specialised trees help depends on the dataset. The paper’s results: macro F1, Tables 2, 8, 9, 11 and 24, 19 datasets with two classes and 500 to 96,320 rows, tuned methods. In all ten first places the lead is smaller than the spread, and one is a tie with CatBoost on three decimals. With default settings GRANDE comes first 9 times. For GRANDE 11 settings were tuned, for XGBoost 4, for CatBoost 3; with only 4, GRANDE is first 7 times and CatBoost 6.',
             ]}
           />
         </div>

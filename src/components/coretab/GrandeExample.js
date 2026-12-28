@@ -2,10 +2,7 @@
 // 2,000 made-up parcels. Written by scripts/grande-example.py; nothing is placed by
 // hand. Shares are in thousandths and add up to 1,000 (rounded) over a forest.
 
-// The training steps at which the forests were recorded.
-export const STEPS = [0,10,20,35,50,70,95,125,165,220,300,420,700,2000]
-
-// One entry per step: [parcels decided wrongly out of 1,000 new ones,
+// One entry per recorded training step (0, 10, 20, 35, 50, 70, 95, 125, 165, 220, 300, 420, 700, 2000): [parcels decided wrongly out of 1,000 new ones,
 // thresholds of the three cuts of every tree (tenths, -30 to 30),
 // then for the first parcel below, one digit per tree: the leaf it lands in, plus 4 if
 // that leaf says late; the tree's share; and for the forest with one weight
