@@ -24,8 +24,11 @@ export const PAPER_VISUALS = {
     Visual: lazy(() => import('./AggregationVisual')),
   },
   tschalzev2026tabprep: {
-    idea: ['Platzhalter', 'Placeholder'],
-    height: 'min-h-[80rem] sm:min-h-[60rem] lg:min-h-[min(40rem,calc(100vh-6rem))]',
+    idea: [
+      'Benchmarks lassen Feature Engineering aus, also das Berechnen neuer Spalten. TabPrep zeigt, was dadurch fehlt.',
+      'Benchmarks skip feature engineering, computing new columns from old ones. TabPrep shows what they miss.',
+    ],
+    height: 'min-h-[108rem] sm:min-h-[79rem] lg:min-h-[min(42rem,calc(100vh-5.25rem))]',
     Visual: lazy(() => import('./TabPrepVisual')),
   },
   herre2026metafeatures: {
