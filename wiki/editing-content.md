@@ -181,10 +181,26 @@ it off, remove the topic.
 The topic list and most assignments were drafted from the titles in November
 2026 and have not been checked by the authors. Fix wrong ones as you find them.
 
+### The paper list on CORE Tab
+
+`/core-tab` lists every paper with the topic `tabular`, newest first. What its
+row says (the question it answers, its short name, its line of work) is in
+`src/data/coreTabPapers.js`; a paper without an entry is listed by its title.
+The small drawing beside it is in `components/coretab-hub/PaperThumb.jsx`.
+
+Resting the mouse on a paper for a moment, or clicking it, opens a window over
+the page with its preview (next section), or with its abstract if it has none.
+Leaving the window closes it, unless it was clicked. On a phone only a tap
+opens it. `usePaperWindow.js` holds these rules.
+
+The paper that the newest blog post is about (`paper` in `blogPosts.js`) leads
+to the post instead. Where it is the first of the list, its row and the post
+are drawn as one dark piece.
+
 ### Previews that explain a paper on CORE Tab
 
-On `/core-tab` a paper can have a preview: a short animation of its main idea,
-then one control to try it. `components/coretab/PaperPreview.jsx` shows the
+On `/core-tab` a paper can have a preview, shown in the window of that paper: a
+short animation of its main idea, then one control to try it. `components/coretab/PaperPreview.jsx` shows the
 preview of any paper listed in `visuals.js`; it is complete in itself (title,
 authors, type, venue, year, link) and fits the width it gets.
 
@@ -211,6 +227,19 @@ A preview speaks for the authors. Read the whole paper first, not the abstract;
 have a second person who has also read it check every sentence, number and
 movement; and ask an author before it goes live. Say in a note what comes from
 the paper and what is a made-up example.
+
+### The survey on CORE Tab
+
+The family tree of tabular foundation models comes from the records of
+tfm-survey.org. When the survey has new models, run
+
+```
+node scripts/survey-tree.mjs
+```
+
+and look at the page. It writes `src/data/tfmFamily.json`; the headline ("49 of
+53 …") is counted from that file. The companies to pick from are in
+`components/coretab-hub/SurveyTree.jsx`.
 
 ### Which group a paper belongs to
 

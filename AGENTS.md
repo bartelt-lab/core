@@ -176,6 +176,8 @@ src/
     publicationTopics.js  topic ids and labels for the filter
     venueShortNames.js    "CHI", "UbiComp": covers for papers without a picture
     news.js            news items, one prerendered page each
+    coreTabPapers.js   question, short name and line of work per paper on /core-tab
+    tfmFamily.json     written by scripts/survey-tree.mjs, not by hand
     blogPosts.js       blog posts: card, address, link preview; pages in pages/blog/
     videos.js          video registry (enforced by the build)
     demonstrations.js  lab demo cards        projects.js  lab project metadata
@@ -188,6 +190,7 @@ src/
     publications/      PublicationsSection (list, filters, carousel),
                        PublicationRow (one paper), the carousels
     coretab/           previews that explain a paper on /core-tab (wiki/editing-content.md)
+    coretab-hub/       the page around them: table to try, paper list and window, survey tree
     demonstrations/ hero/ news/ team/
     tuc/               Layout (TucShell), ui.jsx (PageShell, Section, Card,
                        Callout, ButtonLink: the blocks the tuc-built pages use),
@@ -218,6 +221,7 @@ scripts/
   check-cards.mjs      business cards link Scholar and ORCID (npm run check-cards)
   dark-logos.mjs       dark-mode versions of logos
   optimize-images.mjs  large PNG/JPEG to WebP
+  survey-tree.mjs      the survey's family tree on /core-tab, from tfm-survey.org
   gradtree-example.py  example data of the GradTree visual on /core-tab (needs numpy)
   replace-video.mjs compress-videos.ps1   video tooling
   brand-guide.mjs brand-kit.mjs palette-figures.mjs print-figures.mjs   print
