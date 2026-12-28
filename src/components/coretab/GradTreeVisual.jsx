@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from 'react'
-import { FaDice } from 'react-icons/fa'
 import { useLanguage } from '../../i18n/useLanguage'
 import { GREEDY, POINTS, RUNS } from './GradTreeExample'
 import VisualFrame from './VisualFrame'
@@ -10,24 +9,20 @@ import useStory from './useStory'
 // descent. Both are replays of recorded computations (GradTreeExample.js), a
 // training run up to its lowest loss on these points; the
 // regions and the wrong points are worked out from the lines on screen.
-const STORY_MS = 14000
+const STORY_MS = 17000
 const TRIAL_MS = 4200
 const MARGIN = 11
 const INK = 'rgb(var(--tx-slate-800))'
 const HALO = 'rgb(var(--bg-white))'
 const SQUARE = { x0: 0, x1: 1000, y0: 0, y1: 1000 }
 
-// When each greedy cut is drawn, and when the right side appears and trains.
-const GREEDY_AT = [0.23, 0.33, 0.42]
-const CUT_TIME = 0.06
-const LINES_AT = 0.54
-const TRAINING = [0.61, 0.91]
-const CAPTIONS = [
-  { at: 0, text: ['Drei gerade Schnitte sollen Kreise von Rauten trennen: ein kleiner Entscheidungsbaum.', 'Three straight cuts should separate circles from diamonds: a small decision tree.'] },
-  { at: 0.22, text: ['Üblich ist ein Schnitt nach dem anderen: Jeder ist im Moment der beste und bleibt dann fest.', 'The usual way goes step by step: each cut is the best one at that moment, then it stays put.'] },
-  { at: 0.52, text: ['GradTree beginnt mit zufälligen Schnitten und verbessert alle gemeinsam in vielen kleinen Schritten, wie beim Training neuronaler Netze (Gradientenabstieg).', 'GradTree starts with random cuts and improves them all together in many small steps, the way neural networks are trained (gradient descent).'] },
-]
-
+// When each greedy cut is drawn, when the right side appears and trains, and
+// when the results of the other starts come in.
+const GREEDY_AT = [0.2, 0.28, 0.36]
+const CUT_TIME = 0.05
+const LINES_AT = 0.45
+const TRAINING = [0.5, 0.71]
+const RESULTS = [0.84, 0.94]
 const clamp = (value) => Math.min(1, Math.max(0, value))
 const ease = (t) => t * t * (3 - 2 * t)
 
@@ -75,13 +70,29 @@ const trainedTree = (run, progress) => {
   }
 }
 const RUN_WRONG = RUNS.map((run) => countWrong(trainedTree(run, 1).regions))
+const FAILED = RUN_WRONG.filter((count) => count > GREEDY_WRONG).length
+
+// The first start does the talking, but the story ends with how all of them went.
+const CAPTIONS = [
+  { at: 0, text: ['Drei gerade Schnitte sollen Kreise von Rauten trennen: ein kleiner Entscheidungsbaum.', 'Three straight cuts should separate circles from diamonds: a small decision tree.'] },
+  { at: 0.19, text: ['Üblich ist ein Schnitt nach dem anderen: Jeder ist im Moment der beste und bleibt dann fest.', 'The usual way goes step by step: each cut is the best one at that moment, then it stays put.'] },
+  { at: 0.44, text: ['GradTree beginnt mit zufälligen Schnitten und verbessert alle gemeinsam in vielen kleinen Schritten, wie beim Training neuronaler Netze (Gradientenabstieg).', 'GradTree starts with random cuts and improves them all together in many small steps, the way neural networks are trained (gradient descent).'] },
+  { at: 0.72, text: [
+    `Bester Stand des ersten Starts: ${RUN_WRONG[0]} Punkt falsch statt ${GREEDY_WRONG}, bei gleich vielen Schnitten.`,
+    `Best state of the first start: ${RUN_WRONG[0]} dot wrong instead of ${GREEDY_WRONG}, with the same number of cuts.`,
+  ] },
+  { at: 0.84, text: [
+    `Nicht jeder Start gelingt: ${FAILED} von ${RUNS.length} enden schlechter als Schritt für Schritt. Darum macht GradTree im Paper mehrere Starts und behält den besten.`,
+    `Not every start works out: ${FAILED} of ${RUNS.length} end worse than step by step. That is why GradTree, in the paper, makes several starts and keeps the best.`,
+  ] },
+]
 
 const KIND_FILL = ['fill-blue-600 dark:fill-blue-400', 'fill-orange-600 dark:fill-orange-400']
 
 const Plot = ({ width, height, regions, lines, label }) => {
   const x = (value) => MARGIN + (value / 1000) * (width - 2 * MARGIN)
   const y = (value) => height - MARGIN - (value / 1000) * (height - 2 * MARGIN)
-  const size = width < 240 ? 3.2 : 3.8
+  const size = width < 160 ? 2.4 : width < 240 ? 3.2 : 3.8
 
   return (
     <svg width={width} height={height} viewBox={`0 0 ${width} ${height}`} className="block max-w-full" role="img" aria-label={label}>
@@ -140,14 +151,17 @@ const Plot = ({ width, height, regions, lines, label }) => {
 
 const Panel = ({ name, method, tree, height, width, dimmed, label }) => {
   const { pick } = useLanguage()
+  const narrow = width < 160
   const started = tree.regions.length > 0
   return (
     <div className={`min-w-0 transition-opacity duration-500 motion-reduce:transition-none ${dimmed ? 'opacity-40' : ''}`}>
       <p className="text-sm font-bold leading-5 text-slate-900">{name}</p>
-      <p className="text-xs leading-4 text-slate-600">{method}</p>
+      <p className={`text-xs leading-4 text-slate-600 ${narrow ? 'min-h-[2rem]' : ''}`}>{method}</p>
       <p className="mb-1 mt-1 text-sm leading-8 text-slate-700">
         <span className="mr-1.5 text-2xl font-bold tabular-nums text-slate-950">{started ? countWrong(tree.regions) : '–'}</span>
-        {pick(`of ${POINTS.length} dots wrong`, `von ${POINTS.length} Punkten falsch`)}
+        {narrow
+          ? pick(`of ${POINTS.length} wrong`, `von ${POINTS.length} falsch`)
+          : pick(`of ${POINTS.length} dots wrong`, `von ${POINTS.length} Punkten falsch`)}
       </p>
       <Plot width={width} height={height} regions={tree.regions} lines={tree.lines} label={label} />
     </div>
@@ -162,7 +176,6 @@ const GradTreeVisual = ({ paper }) => {
   const [width, setWidth] = useState(520)
   // The start on the right after the story, and how far its replay is (0..1).
   const [trial, setTrial] = useState({ start: 0, time: 1 })
-  const [tried, setTried] = useState([0])
   const training = trial.time < 1
 
   useEffect(() => {
@@ -186,16 +199,18 @@ const GradTreeVisual = ({ paper }) => {
   // Played again, the story is about the first start.
   if (!done && trial.start !== 0) setTrial({ start: 0, time: 1 })
 
-  const nextStart = () => {
-    const start = (trial.start + 1) % RUNS.length
+  const play = (start) => {
     finish()
     setTrial({ start, time: still ? 1 : 0 })
-    setTried((current) => (current.includes(start) ? current : [...current, start]))
   }
 
-  const beside = width >= 440
-  const plotWidth = beside ? Math.floor((width - 20) / 2) : width
-  const plotHeight = beside ? Math.round(Math.min(plotWidth * 1.2, 330)) : Math.min(width, 200)
+  // Side by side also on most phones, so captions, trees and results fit on one
+  // screen; only the narrowest ones stack them.
+  const wide = width >= 440
+  const beside = width >= 240
+  const gap = wide ? 20 : 10
+  const plotWidth = beside ? Math.floor((width - gap) / 2) : width
+  const plotHeight = beside ? Math.round(Math.min(plotWidth * (wide ? 1.2 : 1.35), 330)) : 180
 
   const cutsMade = GREEDY_AT.filter((at) => progress >= at + CUT_TIME).length
   const greedy = GREEDY_TREES[cutsMade]
@@ -217,75 +232,48 @@ const GradTreeVisual = ({ paper }) => {
     lines: trained.lines.map((line) => ({ ...line, drawn: appeared })),
   }
 
-  const first = RUN_WRONG[0]
   const wrong = RUN_WRONG[trial.start]
-  const captions = [...CAPTIONS, {
-    at: 0.92,
-    text: [
-      `Bester Stand des ersten Starts: ${first} Punkt falsch statt ${GREEDY_WRONG}, bei gleich vielen Schnitten.`,
-      `Best state of the first start: ${first} dot wrong instead of ${GREEDY_WRONG}, with the same number of cuts.`,
-    ],
-  }]
   const number = trial.start + 1
-  // The first start is always tried and none does better, so it stays the best.
-  const outcome = (start, count) => (count < GREEDY_WRONG
-    ? pick(
-      `Start ${start}: ${count} ${count === 1 ? 'dot' : 'dots'} wrong, step by step it was ${GREEDY_WRONG}. Best result so far: ${first} dot wrong.`,
-      `Start ${start}: ${count} ${count === 1 ? 'Punkt' : 'Punkte'} falsch, Schritt für Schritt waren es ${GREEDY_WRONG}. Bisher bestes Ergebnis: ${first} Punkt falsch.`,
-    )
-    : pick(
-      `Start ${start} ends with ${count} wrong dots, more than the ${GREEDY_WRONG} of the step-by-step tree. That is why GradTree, in the paper, makes several starts and keeps the best. Best result so far: ${first} dot wrong.`,
-      `Start ${start} endet mit ${count} falschen Punkten, mehr als die ${GREEDY_WRONG} des schrittweisen Baums. Darum macht GradTree im Paper mehrere Starts und behält den besten. Bisher bestes Ergebnis: ${first} Punkt falsch.`,
-    ))
-  const result = !done || (trial.start === 0 && tried.length === 1)
-    ? pick('Three new random cuts, the same dots: where do they end up?', 'Drei neue Zufallsschnitte, dieselben Punkte: Wo landen sie?')
+  const arrived = RUNS.map((_, start) => progress >= (start === 0
+    ? TRAINING[1]
+    : RESULTS[0] + ((RESULTS[1] - RESULTS[0]) * start) / (RUNS.length - 1)))
+  const learning = pick(
+    `Start ${number}: all three cuts are learning. The step-by-step tree has no random start, so it stays the same.`,
+    `Start ${number}: Alle drei Schnitte lernen. Der schrittweise Baum hat keinen Zufallsstart und bleibt deshalb gleich.`,
+  )
+  const result = !done
+    ? ''
     : training
-      ? pick(
-        `Start ${number}: all three cuts are learning. The step-by-step tree has no random start, so it stays the same.`,
-        `Start ${number}: Alle drei Schnitte lernen. Der schrittweise Baum hat keinen Zufallsstart und bleibt deshalb gleich.`,
-      )
-      : outcome(number, wrong)
+      ? learning
+      : wrong < GREEDY_WRONG
+        ? pick(
+          `Start ${number}: ${wrong} ${wrong === 1 ? 'dot' : 'dots'} wrong, step by step it was ${GREEDY_WRONG}.`,
+          `Start ${number}: ${wrong} ${wrong === 1 ? 'Punkt' : 'Punkte'} falsch, Schritt für Schritt waren es ${GREEDY_WRONG}.`,
+        )
+        : pick(
+          `Start ${number} ends with ${wrong} wrong dots, more than the ${GREEDY_WRONG} of the step-by-step tree.`,
+          `Start ${number} endet mit ${wrong} falschen Punkten, mehr als die ${GREEDY_WRONG} des schrittweisen Baums.`,
+        )
 
   return (
     <VisualFrame
       paper={paper}
       story={story}
       title={['GradTree lernt alle Schnitte eines Entscheidungs\u00adbaums gemeinsam, so wie man neuronale Netze trainiert', 'GradTree learns all cuts of a decision tree together, the way neural networks are trained']}
-      captions={captions}
+      captions={CAPTIONS}
       control={(
-        <div>
-          <button
-            type="button"
-            onClick={nextStart}
-            className="inline-flex min-h-[2.75rem] items-center gap-2 rounded-full bg-primary-700 px-5 text-sm font-bold text-white transition hover:bg-primary-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600"
-          >
-            <FaDice className="h-4 w-4" aria-hidden="true" />
-            {pick('Next random start', 'Nächster Zufallsstart')}
-          </button>
-          <p className="mt-4 text-xs leading-4 text-slate-600">{pick('Wrong dots per start', 'Falsche Punkte je Start')}</p>
-          <ol className="mt-1.5 grid max-w-xs grid-cols-6 gap-1.5">
-            {RUN_WRONG.map((count, index) => {
-              const current = done && index === trial.start
-              const known = done && tried.includes(index) && !(current && training)
-              return (
-                <li
-                  key={index}
-                  className={`flex h-8 items-center justify-center rounded-md border text-sm font-semibold tabular-nums ${
-                    current ? 'border-primary-600 ring-1 ring-primary-600' : known ? 'border-slate-300' : 'border-dashed border-slate-300'
-                  } ${known && count < GREEDY_WRONG ? 'bg-primary-100 text-primary-800' : 'bg-white text-slate-700'}`}
-                >
-                  {known ? count : <span className="sr-only">{pick('not tried yet', 'noch nicht probiert')}</span>}
-                </li>
-              )
-            })}
-          </ol>
-        </div>
+        <p className="text-sm leading-6 text-slate-700">
+          {pick(
+            'Choose one of the twelve results under the picture and watch how that start learns.',
+            'Wählen Sie eines der zwölf Ergebnisse unter dem Bild und sehen Sie zu, wie dieser Start lernt.',
+          )}
+        </p>
       )}
       result={(
         // The longest answer holds the space, so the panel keeps its height.
         <div className="grid">
-          <p aria-hidden="true" className="invisible col-start-1 row-start-1">{outcome(RUNS.length, Math.max(...RUN_WRONG))}</p>
-          <p className="col-start-1 row-start-1">{result}</p>
+          <p aria-hidden="true" className="invisible col-start-1 row-start-1">{learning}</p>
+          <p className="col-start-1 row-start-1 font-semibold text-slate-900">{result}</p>
         </div>
       )}
       note={[
@@ -293,7 +281,7 @@ const GradTreeVisual = ({ paper }) => {
         'Made-up dots, chosen so that the difference is large. Right: twelve recorded runs of a simplified training, each shown up to the moment the training itself scores best; mistakes are counted on the dots both trees learn from. In the paper, on new data: GradTree came first on 13 of 22 two-class datasets, CART on 6; with more classes CART was ahead overall.',
       ]}
     >
-      <div ref={box} className={`grid gap-5 ${beside ? 'grid-cols-2' : ''}`}>
+      <div ref={box} className={`grid gap-y-3 ${beside ? 'grid-cols-2' : ''}`} style={{ columnGap: gap }}>
         <Panel
           name={pick('Step by step', 'Schritt für Schritt')}
           method={pick('greedy, as in CART: always the same', 'greedy, wie bei CART: immer gleich')}
@@ -320,6 +308,44 @@ const GradTreeVisual = ({ paper }) => {
         <p className={`text-xs leading-4 text-slate-600 ${beside ? 'col-span-2' : ''}`}>
           {pick('Ringed dots are on the wrong side.', 'Umrandete Punkte liegen auf der falschen Seite.')}
         </p>
+        <div className={beside ? 'col-span-2' : ''}>
+          <p className="text-sm font-bold leading-5 text-slate-900">
+            {pick(`GradTree from ${RUNS.length} random starts: wrong dots`, `GradTree mit ${RUNS.length} Zufallsstarts: falsche Punkte`)}
+          </p>
+          <ol className={`mt-2 grid gap-1.5 ${wide ? 'grid-cols-12' : beside ? 'grid-cols-6' : 'grid-cols-4'}`}>
+            {RUN_WRONG.map((count, start) => {
+              const failed = count > GREEDY_WRONG
+              const known = arrived[start]
+              return (
+                <li key={start}>
+                  <button
+                    type="button"
+                    aria-pressed={done && start === trial.start}
+                    aria-label={pick(
+                      `Start ${start + 1}: ${count} wrong${failed ? ', worse than step by step' : ''}. Watch it learn.`,
+                      `Start ${start + 1}: ${count} falsch${failed ? ', schlechter als Schritt für Schritt' : ''}. Beim Lernen zusehen.`,
+                    )}
+                    onClick={() => play(start)}
+                    className={`flex h-11 w-full items-center justify-center rounded-lg border-2 text-base font-bold tabular-nums transition hover:border-primary-600 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600 ${
+                      !known
+                        ? 'border-dashed border-slate-300 bg-white'
+                        : failed
+                          ? 'border-red-700 bg-red-50 text-red-700 dark:border-red-400'
+                          : 'border-primary-200 bg-primary-50 text-primary-800'
+                    } ${done && start === trial.start ? 'ring-2 ring-slate-900 ring-offset-2 ring-offset-slate-50 dark:ring-white dark:ring-offset-slate-950' : ''}`}
+                  >
+                    <span className={`transition-opacity duration-300 motion-reduce:transition-none ${known ? '' : 'opacity-0'}`}>
+                      {failed && <span aria-hidden="true" className="mr-0.5 text-xs">✕</span>}{count}
+                    </span>
+                  </button>
+                </li>
+              )
+            })}
+          </ol>
+          <p className={`mt-2 text-xs leading-4 text-slate-600 transition-opacity duration-300 motion-reduce:transition-none ${progress >= RESULTS[1] ? '' : 'opacity-0'}`}>
+            {pick(`✕ worse than step by step (${GREEDY_WRONG})`, `✕ schlechter als Schritt für Schritt (${GREEDY_WRONG})`)}
+          </p>
+        </div>
       </div>
     </VisualFrame>
   )
