@@ -82,7 +82,7 @@ const layoutFor = (width, room) => {
 
 const CAPTIONS = [
   { at: 0, text: ['27 Modelle, getestet auf 51 Datensätzen. Die Gesamtrangliste belohnt vor allem Modelle, die selten schlecht abschneiden.', '27 models, tested on 51 datasets. The overall ranking mainly rewards models that rarely do badly.'] },
-  { at: 0.21, text: ['Auf rund der Hälfte der Datensätze liegen mehrere Modelle gleichauf vorn. Auf den übrigen steht eines allein vorn: ein Stern.', 'On about half the datasets, several models are level at the top. On the rest, one stands alone: a star.'] },
+  { at: 0.21, text: ['Auf rund der Hälfte der Datensätze liegen mehrere Modelle statistisch gleichauf vorn. Auf den übrigen steht eines allein vorn: ein Stern.', 'On about half the datasets, several models are statistically level at the top. On the rest, one stands alone: a star.'] },
   { at: 0.47, text: ['Wer allein vorn steht, ist dort unersetzlich. Das gilt für neun der 27 Modelle, jeweils auf mindestens einem Datensatz.', 'A model alone at the top is irreplaceable there. That holds for nine of the 27 models, each on at least one dataset.'] },
   { at: 0.81, text: ['CatBoost liegt nur auf Platz 9, ist aber auf drei Datensätzen unersetzlich. RealMLP liegt auf Platz 4 und ist es auf keinem.', 'CatBoost, only in place 9, is irreplaceable on three datasets. RealMLP, in place 4, on none.'] },
 ]
@@ -123,8 +123,8 @@ const Row = memo(({ row, top, height, starsLeft, wide, small, shown, landed, mar
         type="button"
         aria-pressed={removed}
         aria-label={pick(
-          `${model.name}, place ${model.place}, alone at the top on ${model.alone} of ${DATASETS} datasets. Take out`,
-          `${model.name}, Platz ${model.place}, auf ${model.alone} von ${DATASETS} Datensätzen allein vorn. Herausnehmen`,
+          `${model.name}, place ${model.place}, alone at the top on ${model.alone} of ${DATASETS} datasets.${model.mark ? ' See the note on the data.' : ''} Take out`,
+          `${model.name}, Platz ${model.place}, auf ${model.alone} von ${DATASETS} Datensätzen allein vorn.${model.mark ? ' Siehe Hinweis zu den Daten.' : ''} Herausnehmen`,
         )}
         onClick={() => onToggle(row)}
         className={`absolute inset-0 rounded-lg border-2 bg-slate-50 transition-colors hover:border-primary-600 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-primary-600 ${marked ? 'border-slate-400' : 'border-transparent'}`}
@@ -273,12 +273,12 @@ const Note = ({ className }) => (
   <DataNote
     className={className}
     short={[
-      'Echte Zahlen aus Abbildung 4 des Papers (Benchmark TabArena). Gezeigt sind die neun Modelle mit Stern und RealMLP; die übrigen 17 von 27 stehen nirgends allein vorn.',
-      'Real counts from Figure 4 of the paper (TabArena benchmark). Shown are the nine models with a star, and RealMLP; the other 17 of 27 are never alone at the top.',
+      'Echte Zahlen aus Abbildung 4 des Papers (Benchmark TabArena). Gezeigt sind die neun Modelle mit Stern und RealMLP; die übrigen 17 von 27 stehen nirgends allein vorn. * TabSTAR wurde mit einem Teil dieser Datensätze vortrainiert; seine Stärke kann laut Paper daher kommen.',
+      'Real counts from Figure 4 of the paper (TabArena benchmark). Shown are the nine models with a star, and RealMLP; the other 17 of 27 are never alone at the top. * TabSTAR was pretrained on some of these datasets; according to the paper, its strength may come from that.',
     ]}
     more={[
-      'Vorn liegt, wer das beste mittlere Ergebnis hat oder im statistischen Test nicht signifikant schlechter ist. Elo ist eine Wertung aus paarweisen Vergleichen. Kommen weitere Modelle hinzu, können sich die Zahlen ändern. Um ein robustes Standardmodell zu wählen, bleibt die Rangliste nützlich. * TabSTAR wurde mit einem Teil dieser Datensätze vortrainiert; seine Stärke kann laut Paper daher kommen.',
-      'At the top: the best average result, or not significantly worse in a statistical test. Elo is a rating built from pairwise comparisons. The counts can change when models are added. The ranking stays useful for choosing a robust default model. * TabSTAR was pretrained on some of these datasets; according to the paper, its strength may come from that.',
+      'Vorn liegt, wer das beste mittlere Ergebnis hat oder im statistischen Test nicht signifikant schlechter ist. Elo ist eine Wertung aus paarweisen Vergleichen. Kommen weitere Modelle hinzu, können sich die Zahlen ändern. Um ein robustes Standardmodell zu wählen, bleibt die Rangliste nützlich. Andere Abbildungen des Papers zählen etwas anders: TabPFN-2.5 auf 5, TabICLv2 auf 9 Datensätzen.',
+      'At the top: the best average result, or not significantly worse in a statistical test. Elo is a rating built from pairwise comparisons. The counts can change when models are added. The ranking stays useful for choosing a robust default model. Other figures in the paper count slightly differently: TabPFN-2.5 on 5 datasets, TabICLv2 on 9.',
     ]}
   />
 )
