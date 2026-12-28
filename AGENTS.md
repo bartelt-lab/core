@@ -38,6 +38,7 @@ never of universities. "Cognitive Software" is not translated. Code names
 | add, move or remove a page | `wiki/routing-and-seo.md`, `wiki/site-structure.md` |
 | touch a header, a menu, a nav item, the side dots | `wiki/navigation.md` |
 | add or change a person, a paper, a news item, a contact | `wiki/editing-content.md` |
+| build or change the animation of a paper on `/core-tab` | `wiki/paper-animations.md`, and `wiki/paper-animations/<paper id>.md` for why it says what it says |
 | add, re-encode or delete a video | `PROJECT_CONTEXT.md`, `wiki/video.md`, `wiki/video-workflow.md` |
 | add a colour, a surface, a logo | `wiki/dark-mode.md`, `wiki/visual-identity.md` |
 | add an image | `wiki/assets.md` |
@@ -189,7 +190,7 @@ src/
                        Section, ...
     publications/      PublicationsSection (list, filters, carousel),
                        PublicationRow (one paper), the carousels
-    coretab/           previews that explain a paper on /core-tab (wiki/editing-content.md)
+    coretab/           animations that explain a paper on /core-tab (wiki/paper-animations.md)
     coretab-hub/       the page around them: table to try, paper list and window, survey tree
     demonstrations/ hero/ news/ team/
     tuc/               Layout (TucShell), ui.jsx (PageShell, Section, Card,
@@ -222,6 +223,7 @@ scripts/
   dark-logos.mjs       dark-mode versions of logos
   optimize-images.mjs  large PNG/JPEG to WebP
   survey-tree.mjs      the survey's family tree on /core-tab, from tfm-survey.org
+  check-paper-animation.mjs  size, movement and reading time of an animation on /core-tab
   gradtree-example.py  example data of the GradTree visual on /core-tab (needs numpy)
   grande-example.py    example data of the GRANDE visual on /core-tab (needs numpy)
   tabprep-example.mjs  checks that the example of the TabPrep visual is a typical one

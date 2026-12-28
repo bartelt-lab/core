@@ -203,37 +203,9 @@ there and lights it up.
 
 ### Previews that explain a paper on CORE Tab
 
-On `/core-tab` a paper can have a preview, shown in the window of that paper: a
-short animation of its main idea, then one control to try it. `components/coretab/PaperPreview.jsx` shows the
-preview of any paper listed in `visuals.js`; it is complete in itself (title,
-authors, type, venue, year, link) and fits the width it gets.
-
-The PhD thesis (`marton2026thesis`) has none on purpose: GradTree and GRANDE
-already show its idea. Decided 2026-12.
-
-To add one, write a component in its own file beside the others and list it in
-`visuals.js` with its idea in one sentence and its rough height.
-
-- **Give it a layout of its own.** With many on one page a shared layout gets
-  dull. Take what every preview needs from `parts.jsx` (which paper it is,
-  playback and speed, captions) and arrange it freely.
-- **It fits one screen on a laptop,** from 1280 x 600 px of window upwards and
-  in both languages. Take the height there is from `useRoom.js` and size the
-  picture by it. Long explanations go behind "More about the data"
-  (`DataNote`). Nothing sticks or moves along while the visitor scrolls.
-- **Derive every movement from `story.progress`** (`useStory.js`), so that
-  pause, speed, replay and reduced motion work, and call `story.finish()` when
-  the visitor uses the control. Something must move from the first moment.
-- **Keep it light.** The file is fetched only when the visitor comes near it,
-  and only one preview plays at a time. Put parts that rest in `memo`, so that
-  they are not drawn again with every frame. The static page holds the text only.
-- **A first page of the PDF** can stand in the preview; see above for how to
-  make it.
-
-A preview speaks for the authors. Read the whole paper first, not the abstract;
-have a second person who has also read it check every sentence, number and
-movement; and ask an author before it goes live. Say in a note what comes from
-the paper and what is a made-up example.
+A paper on `/core-tab` can have a preview: a short animation of its main idea in
+its window. How to build one, which rules it must keep and how it is checked is in
+[paper-animations.md](paper-animations.md).
 
 ### The survey on CORE Tab
 
