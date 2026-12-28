@@ -53,19 +53,36 @@ const DRAWINGS = {
       ))}
     </>
   ),
+  // A sheet taken as it is, until two cells turn out to be off.
   tschalzev2025unreflected: () => grid(4, 3).map(([column, row]) => {
     const odd = (column === 1 && row === 1) || (column === 3 && row === 2)
-    return <Box key={`${column}${row}`} x={8 + column * 14} y={6 + row * 13} w={12} h={11} fill={odd ? PAPER : '#cbd5e1'} line={odd ? '#c2410c' : 'none'} />
+    const cell = { x: 8 + column * 14, y: 6 + row * 13, w: 12, h: 11 }
+    return (
+      <g key={`${column}${row}`}>
+        <Box {...cell} fill="#cbd5e1" />
+        {odd && <g className="thumb-show" style={{ '--after': `${0.5 + row * 0.5}s` }}><Box {...cell} fill={PAPER} line="#c2410c" /></g>}
+      </g>
+    )
   }),
+  // Two models change places.
   tschalzev2024datacentric: () => (
     <>
-      <path d="M10 10C34 10 38 38 62 38M10 24H62" stroke={GREY} />
-      <path d="M10 38C34 38 38 10 62 10" stroke={GREEN} strokeWidth="3" />
+      <path d="M10 24H62" stroke={GREY} />
+      <g className="thumb-cut" style={{ transformOrigin: '0 24px', '--from': 'scaleY(-1)' }}>
+        <path d="M10 10C34 10 38 38 62 38" stroke={GREY} vectorEffect="non-scaling-stroke" />
+        <path d="M10 38C34 38 38 10 62 10" stroke={GREEN} strokeWidth="3" vectorEffect="non-scaling-stroke" />
+      </g>
     </>
   ),
+  // One small tree after the other.
   marton2024grande: () => [[7, 22], [12, 26], [9, 19]].map(([cut, height], index) => {
     const left = 6 + index * 22
-    return <g key={cut}><Box x={left} y={14} w={18} h={20} fill={PAPER} line={LINE} /><path d={`M${left + cut} 14V34M${left} ${height}H${left + cut}`} /></g>
+    return (
+      <g key={cut} className={index ? 'thumb-arrive' : ''} style={{ '--after': `${index * 0.6 - 0.2}s` }}>
+        <Box x={left} y={14} w={18} h={20} fill={PAPER} line={LINE} />
+        <path d={`M${left + cut} 14V34M${left} ${height}H${left + cut}`} />
+      </g>
+    )
   }),
   // Two columns, each cut across; all three cuts slide into place together.
   marton2024gradtree: () => (

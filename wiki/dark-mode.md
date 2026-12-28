@@ -80,7 +80,7 @@ keeps the intentionally dark parts working: `bg-slate-950` sections,
   stored and `matchMedia('(prefers-color-scheme: dark)')` matches.
 - **Checked by eye:** home, publications, industry projects, CORE Labs, AI Team
   Projects, compute cluster, both Join Us pages, `/tuc`, `/tuc/teaching`,
-  `/ubb`, `/dynamo`, TEMPO, and both headers with their phone menus. An
+  `/ubb`, `/dynamo`, TEMPO, `/core-tab`, and both headers with their phone menus. An
   automated contrast sweep also covered news, MediCar, vial-sort,
   leader-following and demos. The other student project pages and most hover
   and focus states have not been looked at.
