@@ -1,6 +1,7 @@
 // The cases of the preview for "Unreflected Use of Tabular Data Repositories
-// Can Undermine Research Quality". All scores come from the paper. The rows of
-// the tables are made up, except the leaderboard, which is Table 1.
+// Can Undermine Research Quality". All scores come from the paper; those of `cv`
+// are averages worked out from its Table 7 (scripts/unreflected-scores.py). The
+// rows of the tables are made up, except the leaderboard, which is Table 1.
 
 export const MODELS = [
   { name: 'LightGBM', tree: true },
@@ -16,7 +17,7 @@ const R2 = {
   digits: 3,
   ticks: [0, 0.25, 0.5, 0.75, 1],
   title: ['Wie gut schätzen die Modelle?', 'How well do the models predict?'],
-  hint: ['R²: 1 = perfekt, 0 = nicht besser als immer der Durchschnitt', 'R²: 1 = perfect, 0 = no better than always guessing the average'],
+  hint: ['R²: 1 = perfekt, 0 = nicht besser, als stets den Durchschnitt zu raten', 'R²: 1 = perfect, 0 = no better than always guessing the average'],
 }
 const ERROR = {
   low: 0.42,
@@ -24,7 +25,7 @@ const ERROR = {
   digits: 3,
   ticks: [0.42, 0.38, 0.34, 0.3],
   title: ['Wie stark irren die Modelle?', 'How wrong are the models?'],
-  hint: ['Mittlerer Fehler (Log Loss) auf 31 Datensätzen, oben ist besser', 'Average error (log loss) on 31 datasets, higher up is better'],
+  hint: ['Mittlerer Fehler (Log Loss) auf 31 Datensätzen; Ausschnitt, oben ist besser', 'Average error (log loss) on 31 datasets; part of the scale, higher is better'],
 }
 const PLACE = {
   low: 12,
@@ -101,11 +102,11 @@ export const CASES = {
     columns: [
       { ...MORE, width: 0.8 },
       { head: ['Falsche Frage', 'Wrong question'], cells: [1, 2, 2, 1, 2], before: 'answer', after: undefined, tells: true },
-      { head: ['Richtige Frage', 'Right question'], cells: [34.1, 12.7, 28.4, 51.9, 40.3], digits: 1, before: 'absent', after: 'answer' },
+      { head: ['Richtige Frage', 'Right question'], cells: [34.1, 12.7, 28.4, 51.9, 40.3], digits: 1, after: 'answer' },
     ],
     scale: R2,
     scores: [[1, 0.9998, 0.9998, 0.9999], [0.9683, 0.9675, 0.8951, 0.9222]],
-    front: [[0], [0, 1]],
+    front: [[], [0, 1]],
     button: ['Boden', 'Soil'],
     answer: [
       'Gefragt war die falsche, leichte Spalte. Mit der richtigen führen Baum-Modelle; die Autoren vermuten weitere Fehler.',
@@ -113,14 +114,14 @@ export const CASES = {
     ],
   },
   houses: {
-    title: ['Häuser in Brasilien: Welcher Gesamtwert?', 'Houses in Brazil: what total value?'],
+    title: ['Mietshäuser in Brasilien: Wie hoch ist der Gesamtbetrag?', 'Houses to rent in Brazil: what is the total amount?'],
     origin: MADE_UP,
     columns: [
       MORE,
       { head: ['Miete', 'Rent'], cells: [2400, 950, 3800, 1600, 5200], before: 'tells', after: 'gone' },
       { head: ['Grund\u00adsteuer', 'Property tax'], cells: [210, 40, 390, 95, 640], before: 'tells', after: 'gone' },
       { head: ['Feuer\u00advers.', 'Fire ins.'], cells: [31, 14, 52, 21, 68], before: 'tells', after: 'gone' },
-      { head: ['Gesamt\u00adwert', 'Total value'], cells: [3120, 1290, 4890, 2210, 7050], before: 'answer', after: 'answer' },
+      { head: ['Gesamt\u00adbetrag', 'Total amount'], cells: [3120, 1290, 4890, 2210, 7050], before: 'answer', after: 'answer' },
     ],
     scale: R2,
     scores: [[0.9927, 0.9937, 0.9971, 0.9973], [0.8306, 0.8359, 0.8327, 0.8346]],
@@ -160,7 +161,7 @@ export const CASES = {
     ],
     scale: R2,
     scores: [[0.9997, 0.9997, 0.9994, 0.9996], [0.012, 0.0121, 0.012, 0.0121]],
-    front: [[1], [0, 1, 2, 3]],
+    front: [[], [0, 1, 2, 3]],
     button: ['Grafikchips', 'Graphics chips'],
     answer: [
       'Drei von vier Antworten standen in der Tabelle. Ohne sie ist kein Modell nennenswert besser als Raten.',
@@ -169,14 +170,14 @@ export const CASES = {
   },
   cv: {
     title: ['Eine Tabelle, zum Prüfen in fünf Teilen', 'One table, in five parts for checking'],
-    origin: ['Skizze, Modellwerte echt', 'Sketch, scores real'],
+    origin: ['Skizze; Werte: eigene Mittel aus Tab. 7', 'Sketch; scores: our averages from Table 7'],
     columns: [{ head: ['Teil', 'Part'], width: 0.7, cells: [1, 2, 3, 4, 5] }, ...[1, 2, 3, 4, 5].map(round)],
     scale: ERROR,
     scores: [[0.3895, 0.3667, 0.4053, 0.3349], [0.3619, 0.3448, 0.3423, 0.32]],
     front: [[3], [3]],
     answer: [
-      'Eine Prüfung unterschätzt oft, das MLP am stärksten. Mit fünf Prüfungen waren 118 von 124 Werten besser.',
-      'One check often underestimates, the MLP most. With five checks, 118 of 124 scores were better.',
+      'Eine Prüfung unterschätzt oft, im Mittel das MLP am stärksten. Eigene Rechnung aus Tabelle 7, ohne Test.',
+      'One check often underestimates, on average the MLP most. Our own calculation from Table 7, no test.',
     ],
   },
   tuned: {
@@ -184,15 +185,15 @@ export const CASES = {
     origin: ['Echte Werte aus Tabelle 1', 'Real values from Table 1'],
     columns: [
       { head: ['Modell', 'Model'], width: 1.3, cells: ['XGBoost', 'CatBoost', 'LightGBM', 'ResNet', 'MLP'] },
-      { head: ['Platz, wie veröffentlicht', 'Place as published'], width: 1.3, cells: [5.56, 5.84, 6.85, 8.12, 10.79], digits: 2 },
+      { head: ['Platz, Einstellung wie veröffentlicht', 'Place, settings as published'], width: 1.3, cells: [5.56, 5.84, 6.85, 8.12, 10.79], digits: 2 },
       { head: ['Platz, besser eingestellt', 'Place, better tuned'], width: 1.5, cells: [1.77, '–', '–', '–', 2.1], digits: 2, before: 'absent', after: 'new', marked: 4 },
     ],
     scale: PLACE,
     scores: [[6.85, 5.56, 10.79, null], [6.85, 1.77, 2.1, null]],
     front: [[1], [1]],
     answer: [
-      'Das MLP ist gleich, nur besser eingestellt. LightGBM blieb wie veröffentlicht. XGBoost liegt weiter vorn.',
-      'The MLP is the same, only better tuned. LightGBM was left as published. XGBoost stays ahead.',
+      'Das MLP ist dasselbe, nur gründlicher eingestellt und fünfmal geprüft. XGBoost liegt weiter vorn.',
+      'The MLP is the same, only tuned more thoroughly and checked five times. XGBoost stays ahead.',
     ],
   },
 }

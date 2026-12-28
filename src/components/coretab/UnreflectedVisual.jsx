@@ -13,16 +13,16 @@ import useStory from './useStory'
 
 // The story in milliseconds. In each scene the scores come from the scene
 // before (until `enter`), the glass moves over the columns (`look`) and down the
-// last of them until the table is put right (`change`).
+// last of them until the table is put right (`change`). Soil and sulfur are not
+// played, only offered below: the authors doubt the soil data themselves, and
+// for sulfur the paper's table and figure disagree on the best model.
 const SCENES = [
   { id: 'taxi', begin: 0, enter: 1900, look: [250, 4900], change: [7000, 9000] },
   { id: 'duration', begin: 10700, enter: 10900, look: null, change: [11000, 13200] },
-  { id: 'soil', begin: 14300, enter: 14650, look: [14300, 14750], change: [14750, 15400] },
-  { id: 'houses', begin: 15500, enter: 15850, look: [15500, 16050], change: [16050, 16700] },
-  { id: 'sulfur', begin: 16800, enter: 17150, look: [16800, 17250], change: [17250, 17900] },
-  { id: 'gpu', begin: 18000, enter: 18350, look: [18000, 18550], change: [18550, 19500] },
-  { id: 'cv', begin: 20000, enter: 20500, look: null, change: [20900, 23000] },
-  { id: 'tuned', begin: 24200, enter: 24700, look: null, change: [25000, 26800] },
+  { id: 'houses', begin: 14300, enter: 14700, look: [14300, 15000], change: [15000, 15900] },
+  { id: 'gpu', begin: 16400, enter: 16800, look: [16400, 17100], change: [17100, 18100] },
+  { id: 'cv', begin: 18700, enter: 19200, look: null, change: [19600, 21700] },
+  { id: 'tuned', begin: 23200, enter: 23700, look: null, change: [24000, 25800] },
   { id: 'taxi', begin: 28000, enter: 28400, look: [28000, 28500], change: [28500, 29400] },
 ]
 const STORY_MS = 29500
@@ -35,9 +35,9 @@ const CAPTIONS = [
   { from: 3400, text: ['Doch in der Spalte „Gesamt“ steckt das Trinkgeld schon drin.', 'But the “Total” column already includes the tip.'] },
   { from: 7000, text: ['Ohne sie fallen alle, und LightGBM wird vom Ersten zum Letzten.', 'Without it all fall, and LightGBM goes from first to last.'] },
   { from: 10700, text: ['Mit der Fahrtdauer als neuer Spalte führt LightGBM wieder.', 'With the trip duration as a new column, LightGBM leads again.'] },
-  { from: 14300, text: ['Andere Datensätze: Manche Werte fallen wenig, manche fast auf null.', 'Other datasets: some scores fall a little, some almost to zero.'] },
-  { from: 20000, text: ['Fünfmal geprüft rückt das neuronale Netz MLP von Platz vier auf zwei.', 'Checked five times, the neural network MLP moves from fourth to second.'] },
-  { from: 24200, text: ['Besser eingestellt schlägt das MLP im Mittel alle 18 veröffentlichten.', 'Better tuned, the MLP beats all 18 published models on average.'] },
+  { from: 14300, text: ['Zwei weitere Datensätze: fast perfekt, solange verräterische Spalten dabei sind.', 'Two more datasets: almost perfect as long as telltale columns stay in.'] },
+  { from: 18700, text: ['Fünfmal statt einmal geprüft: 118 von 124 Werten werden besser.', 'Checked five times, not once: 118 of 124 scores improve.'] },
+  { from: 23200, text: ['Besser eingestellt schlägt das neuronale Netz MLP im Mittel alle 18 Modelle der Studie.', 'Better tuned, the neural network MLP beats all 18 models of the study on average.'] },
   { from: 28000, text: ['Vorschlag: Datenportale bieten je Datensatz eine geprüfte Standardaufgabe an.', 'The proposal: repositories offer a reviewed default task for each dataset.'] },
 ].map(({ from, text }) => ({ at: from / STORY_MS, text }))
 
@@ -73,11 +73,11 @@ const Glass = ({ x, y, opacity }) => (
 
 const TRAPS = [
   { name: ['Nur einmal geprüft', 'Checked only once'], cases: ['cv'] },
-  { name: ['Starke Gegner übersehen', 'Strong rivals overlooked'], cases: ['tuned'] },
+  { name: ['Zu schwacher Vergleich', 'Too weak a comparison'], cases: ['tuned'] },
   { name: ['Daten unpassend aufbereitet: bester Wert vorher → nachher', 'Data poorly prepared: best score before → after'], cases: ['taxi', 'duration', 'soil', 'houses', 'sulfur', 'gpu'] },
 ]
 const RESULTS = {
-  cv: ['Einstellungen fünfmal geprüft: MLP von Platz 4 auf 2', 'Settings checked five times: MLP from 4th to 2nd'],
+  cv: ['Fünfmal statt einmal geprüft: 118 von 124 Werten besser', 'Checked five times, not once: 118 of 124 scores better'],
   tuned: ['MLP besser eingestellt: von Platz 10,8 auf 2,1', 'MLP better tuned: from place 10.8 to 2.1'],
 }
 
@@ -182,7 +182,7 @@ const UnreflectedVisual = ({ paper, idea }) => {
   const row = wide ? Math.min(30, 20 + Math.floor(spare / 9)) : 22
   const head = wide ? 34 : 48
   const inner = width - (width >= 640 ? 48 : 32)
-  const side = 348
+  const side = 356
   const sheetWidth = wide ? width - side - 44 : inner
 
   // The glass stops at every column on its way to the last telling one.
@@ -254,12 +254,12 @@ const UnreflectedVisual = ({ paper, idea }) => {
         <DataNote
           className="flex-1"
           short={[
-            'Werte auf neuen Daten: Tab. 1, 7–9. „Vorn“ und „gleichauf“ nach statistischem Test, außer bei den ersten zwei Fallen. Die Autoren würdigen Datenportale und untersuchte Studien.',
-            'Scores on new data: Tables 1, 7–9. “First” and “level” follow a statistical test, except for the first two traps. The authors credit repositories and the studies they examine.',
+            'Werte auf neuen Daten: Tab. 1, 7–9. „Vorn“ und „gleichauf“ nach statistischem Test, außer bei den ersten zwei Fallen; „Letzter“ nach dem Mittelwert. Die Autoren würdigen Datenportale und untersuchte Studien.',
+            'Scores on new data: Tables 1, 7–9. “First” and “level” follow a statistical test, except for the first two traps; “last” goes by the mean. The authors credit repositories and the studies they examine.',
           ]}
           more={[
-            'Jeder Wert ist ein Mittel über mehrere Aufteilungen in Lern- und Testdaten, in Tab. 8 über 15. Die Knöpfe zeigen den besten der vier Werte. Taxi, Häuser und einen Datensatz zu Krankenhauskosten, bei dem gar keine Spalte übrig blieb, fanden die Autoren selbst; Schwefel, Boden und Grafikchips stammen aus Rubachev et al. (2024). Fahrtdauer: Tab. 9, mit vier weiteren Datensätzen. Fünf Prüfungen: Mittel über alle 31 Datensätze mit beiden Verfahren, von uns aus Tab. 7 berechnet. Dabei werden fünf Modelle gemittelt; auch fünf Prüfungen lösen das Problem nicht immer. TabZilla: XGBoost und MLP neu eingestellt mit 100 Versuchen, die übrigen wie veröffentlicht mit höchstens 30; TabPFN fehlt in diesem Vergleich. Abb. 3 zeigt für Schwefel leicht andere Werte als Tab. 8. Die Standardaufgabe soll ein Bezugspunkt sein, keine Pflicht. Für Fehler in Studien machen die Autoren die Datenportale nicht letztlich verantwortlich.',
-            'Each score is an average over several splits into training and test data, 15 in Table 8. The buttons show the best of the four scores. The authors found taxi, houses and a dataset on hospital costs, where no column was left at all; sulfur, soil and graphics chips come from Rubachev et al. (2024). Trip duration: Table 9, with four further datasets. Five checks: average over all 31 datasets with both procedures, worked out by us from Table 7. It averages five models, and even five checks do not always solve the problem. TabZilla: XGBoost and MLP tuned anew with 100 trials, the others as published with at most 30; TabPFN is left out of this comparison. For sulfur, Figure 3 shows slightly different values than Table 8. The default task is meant as a reference, not as an obligation. The authors do not hold repositories ultimately responsible for flaws in studies.',
+            'Die sechs Datenfälle stammen aus der Vergleichsstudie von Grinsztajn et al. (2022); beim Taxi riet schon die Beschreibung auf OpenML, den Gesamtbetrag wegzulassen. Jeder Wert ist ein Mittel über mehrere Aufteilungen in Lern- und Testdaten, in Tab. 8 über 15. Die Knöpfe zeigen den besten der vier Werte. Taxi, Häuser und einen Datensatz zu Krankenhauskosten, bei dem gar keine Spalte übrig blieb, fanden die Autoren selbst; Schwefel, Boden und Grafikchips stammen aus Rubachev et al. (2024). Fahrtdauer: Tab. 9, mit vier weiteren Datensätzen. Fünf Prüfungen: Mittel über alle 31 Datensätze mit beiden Verfahren, von uns aus Tab. 7 berechnet. Nach dem Durchschnittsplatz bleibt das MLP Vierter von vier; wenige Datensätze mit großen Fehlern prägen das Mittel. Die Skizze hält ein Fünftel zurück; wie viel die Studie zurückhielt, steht nicht im Paper. Bei fünf Prüfungen werden fünf Modelle gemittelt; auch fünf Prüfungen lösen das Problem nicht immer. TabZilla (McElfresh et al., 2023): XGBoost und MLP neu eingestellt mit 100 Versuchen, die übrigen wie veröffentlicht mit höchstens 30; TabPFN fehlt in diesem Vergleich. Neu eingestellt, aber nur einmal geprüft, liegt das MLP bei 6,09. Spätere Studien, die sich nur mit den TabZilla-Werten verglichen, hatten einen zu schwachen Maßstab. Abb. 3 zeigt für Schwefel leicht andere Werte als Tab. 8. Die Standardaufgabe soll ein Bezugspunkt sein, keine Pflicht. Für Fehler in Studien machen die Autoren die Datenportale nicht letztlich verantwortlich.',
+            'The six data cases come from the benchmark by Grinsztajn et al. (2022); for the taxi, the description on OpenML already advised leaving out the total. Each score is an average over several splits into training and test data, 15 in Table 8. The buttons show the best of the four scores. The authors found taxi, houses and a dataset on hospital costs, where no column was left at all; sulfur, soil and graphics chips come from Rubachev et al. (2024). Trip duration: Table 9, with four further datasets. Five checks: average over all 31 datasets with both procedures, worked out by us from Table 7. By average place the MLP stays fourth of four; a few datasets with large errors shape the average. The sketch holds back one fifth; the paper does not say how much the study held back. Five checks average five models, and even five checks do not always solve the problem. TabZilla (McElfresh et al., 2023): XGBoost and MLP tuned anew with 100 trials, the others as published with at most 30; TabPFN is left out of this comparison. Tuned anew but checked only once, the MLP is at 6.09. Later studies that compared only with the TabZilla results had too weak a yardstick. For sulfur, Figure 3 shows slightly different values than Table 8. The default task is meant as a reference, not as an obligation. The authors do not hold repositories ultimately responsible for flaws in studies.',
           ]}
         />
         <PaperLink paper={paper} className="shrink-0" />

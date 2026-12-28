@@ -60,6 +60,10 @@ once, five = np.array(once), np.array(five)
 both = ~np.isnan(five).any(axis=0)
 once, five = once[:, both], five[:, both]
 print(f'     {both.sum()} datasets, five checks better in {(five < once).sum()} of {five.size}')
+# Average places tell another story than average errors, so no place is claimed.
+for how, side in (('one check', once), ('five checks', five)):
+    places = np.array([[(row < value).sum() + ((row == value).sum() + 1) / 2 for value in row] for row in side.T])
+    print(f'     average place with {how}:', dict(zip(MODELS, places.mean(axis=0).round(2).tolist())))
 results.append(check('cv', [np.round(side.mean(axis=1), 4).tolist() for side in (once, five)]))
 
 # Table 1: average places.

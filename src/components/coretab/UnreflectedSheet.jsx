@@ -6,7 +6,7 @@ const clamp = (value) => Math.min(1, Math.max(0, value))
 
 const ROLES = {
   answer: ['gesucht', 'to predict'],
-  tells: ['verrät es', 'tells it'],
+  tells: ['verrät es', 'giveaway'],
   gone: ['entfernt', 'taken out'],
   new: ['neu', 'new'],
 }
