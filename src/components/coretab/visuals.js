@@ -33,8 +33,8 @@ export const PAPER_VISUALS = {
   },
   herre2026metafeatures: {
     idea: [
-      'Auf 51 Datensätzen hängen nur 2 von 544 Eigenschaften robust mit Modellunterschieden zusammen.',
-      'On 51 datasets, only 2 of 544 properties are robustly linked to model differences.',
+      'Von 544 Eigenschaften halten auf 51 Datensätzen nur 2 einer strengen Prüfung stand, und nur eine davon hilft bei der Modellwahl.',
+      'Of 544 properties, only 2 hold up under strict testing on 51 datasets, and only one of them helps to choose a model.',
     ],
     height: 'min-h-[92rem] sm:min-h-[72rem] lg:min-h-[min(44rem,calc(100vh-5.75rem))]',
     Visual: lazy(() => import('./MetaFeaturesVisual')),

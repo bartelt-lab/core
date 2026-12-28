@@ -30,7 +30,7 @@ export const coreTabPapers = {
   herre2026metafeatures: {
     name: 'Meta-Features',
     line: 'foundation',
-    question: ['Wann schlagen Foundation Models klassische Modelle?', 'When do foundation models beat classical ones?'],
+    question: ['Verraten Eigenschaften eines Datensatzes, welches Modell gewinnt?', 'Do a dataset’s properties reveal which model wins?'],
   },
   marton2026thesis: {
     name: 'Learning Tree-Based Models',

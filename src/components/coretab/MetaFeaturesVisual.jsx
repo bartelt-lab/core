@@ -17,26 +17,26 @@ const TESTED = 282
 const COMPARISONS = [
   {
     name: ['Foundation-Modelle (vortrainiert) vs. andere', 'Foundation models (pretrained) vs. others'],
-    left: ['Übrig: wie ungleich die Vielfalt der Werte auf die Spalten verteilt ist', 'Remains: how unevenly the variety of values is spread over the columns'],
+    left: ['Übrig: ob wenige Spalten viel eintöniger oder vielfältiger sind als die anderen', 'Remains: whether a few columns are far more uniform or more varied than the rest'],
     picks: [[40, 34, 45], [38, 32, 44], [39, 33, 45]],
     verdict: ['Hilft hier nicht bei der Wahl', 'Does not help to pick here'],
   },
   {
     name: ['TabICLv2 vs. TabPFN-2.6', 'TabICLv2 vs. TabPFN-2.6'],
-    left: ['Übrig: wie gut sich Spalten typischerweise auseinander vorhersagen lassen', 'Remains: how well columns can typically be predicted from each other'],
+    left: ['Übrig: wie viel eine Spalte typischerweise über eine andere verrät', 'Remains: how much one column typically tells about another'],
     picks: [[26, 19, 33], [23, 16, 30], [39, 33, 45]],
-    verdict: ['Hilft hier bei der Wahl', 'Helps to pick here'],
+    verdict: ['Hilft hier, aber noch unsicher', 'Helps here, but still uncertain'],
     helps: true,
   },
   {
     name: ['Neuronale Netze vs. Baummodelle', 'Neural networks vs. tree models'],
     left: ['Keine Eigenschaft übrig', 'No property remains'],
     picks: [[28, 21, 35], [25, 18, 32]],
-    verdict: ['Nichts übrig, das helfen könnte', 'Nothing remains that could help'],
+    verdict: ['Auch alle zusammen helfen nicht', 'All together do not help either'],
   },
 ]
 const WAYS = [
-  ['Der häufigere Sieger', 'The usual winner'],
+  ['Immer der häufigere Sieger', 'Always the usual winner'],
   ['Alle 282 Eigenschaften', 'All 282 properties'],
   ['Die übrige Eigenschaft', 'The remaining property'],
 ]
@@ -61,13 +61,13 @@ const RANKS = (() => {
 // When what happens, in milliseconds: the story, and the replay of a single
 // comparison, which begins with the 282 properties that are tested.
 const STORY = {
-  length: 22500,
+  length: 31000,
   wave: [0, 3000],
-  sweeps: [[3500, 5200], [5600, 7300], [11300, 13000]],
+  sweeps: [[3500, 5200], [5600, 7300], [12400, 14100]],
   light: [7700, 9900],
-  checks: 13500,
-  fly: [14000, 15000],
-  picks: [15200, 17200, 19200],
+  checks: 14600,
+  fly: [15100, 16100],
+  picks: [16300, 23200, 28400],
 }
 const REPLAY = {
   length: 7600,
@@ -80,13 +80,14 @@ const REPLAY = {
 }
 const PICK_MS = 600
 
+// One sentence per comparison, so that words and bars go together.
 const CAPTIONS = [
-  { at: 0, text: ['Welches Modell schneidet auf einer neuen Tabelle besser ab? Um Hinweise zu finden, berechneten die Autoren 544 Eigenschaften von 51 Datensätzen.', 'Which model will do better on a new table? Looking for clues, the authors calculated 544 properties of 51 datasets.'] },
-  { at: 3700, text: ['Zuerst fallen Eigenschaften weg, die für zu viele Datensätze fehlen oder kaum variieren. Dann Beinahe-Kopien anderer.', 'First go the properties that are missing for too many datasets or hardly vary. Then near-copies of others.'] },
-  { at: 7600, text: ['Einzeln getestet scheinen manche damit zusammenzuhängen, welches Modell besser ist: Sie leuchten. Aber bei 282 Tests je Vergleich würden rund 14 auch rein zufällig leuchten.', 'Tested one by one, some seem linked to which model does better: they light up. But with 282 tests per comparison, about 14 would light up by pure chance.'] },
-  { at: 11400, text: ['Ein strenger Test berücksichtigt das. Nur zwei Eigenschaften bleiben, und beide bestehen auch zwei weitere Prüfungen.', 'A strict test takes that into account. Only two properties remain, and both also pass two further checks.'] },
-  { at: 14900, text: ['Hilft das, auf einem noch nicht gesehenen Datensatz das bessere Modell zu wählen? Im ersten Vergleich nicht: 39 statt 40 richtige Tipps.', 'Does that help to pick the better model on a dataset not seen before? Not in the first comparison: 39 right picks instead of 40.'] },
-  { at: 19000, text: ['Nur zwischen den Foundation-Modellen TabICLv2 und TabPFN-2.6 hilft es: 39 statt 26 richtige Tipps. Warum so wenig standhält, lässt das Paper offen: Vielleicht sind Datensätze zu verschieden, vielleicht sind 51 zu wenige.', 'Only between the foundation models TabICLv2 and TabPFN-2.6 does it help: 39 right picks instead of 26. The paper leaves open why so little holds up: datasets may differ too much, or 51 may be too few.'] },
+  { at: 0, text: ['Verraten Eigenschaften eines Datensatzes, welches Modell auf ihm besser ist? Geprüft an 51 Datensätzen.', 'Do a dataset’s properties tell which model does better on it? Checked on 51 datasets.'] },
+  { at: 7400, text: ['Einzeln getestet leuchten manche Eigenschaften auf. Bei so vielen Tests kann das Zufall sein.', 'Tested one by one, some properties light up. With so many tests, that can be chance.'] },
+  { at: 12200, text: ['Nach einem strengen Test gegen Zufall bleiben nur zwei.', 'After a strict test against chance, only two remain.'] },
+  { at: 16000, text: ['Hilft das bei der Wahl? Foundation-Modelle gegen andere: 39 richtige Tipps. Wer immer auf den häufigeren Sieger setzt, hat 40.', 'Does that help to choose? Foundation models against others: 39 right picks. Always betting on the usual winner gets 40.'] },
+  { at: 23000, text: ['TabICLv2 gegen TabPFN-2.6: 39 statt 26. Das hilft, ist bei 51 Datensätzen aber unsicher.', 'TabICLv2 against TabPFN-2.6: 39 instead of 26. That helps, but with 51 datasets it is uncertain.'] },
+  { at: 28200, text: ['Neuronale Netze gegen Bäume: Nichts hält stand. Sind Datensätze zu verschieden oder 51 zu wenige? Das bleibt offen.', 'Neural networks against trees: nothing holds up. Are datasets too different, or are 51 too few? That stays open.'] },
 ].map(({ at, text }) => ({ at: at / STORY.length, text }))
 
 const ANSWERS = [
@@ -189,8 +190,8 @@ const Field = ({ plan, tiles, now, layout, targets }) => {
       height={height}
       role="img"
       aria-label={pick(
-        'A field of 544 tiles, one per dataset property. Check by check they fall away, until two are left.',
-        'Ein Feld aus 544 Kacheln, eine je Eigenschaft eines Datensatzes. Prüfung für Prüfung fallen sie weg, bis zwei übrig sind.',
+        'A field of 544 tiles, one per dataset property. Check by check they fall away, until at most two are left.',
+        'Ein Feld aus 544 Kacheln, eine je Eigenschaft eines Datensatzes. Prüfung für Prüfung fallen sie weg, bis höchstens zwei übrig sind.',
       )}
       className="pointer-events-none absolute left-0 top-0 [overflow-x:visible] [overflow-y:clip]"
     >
@@ -206,8 +207,7 @@ const STEPS = [
   ['Eigenschaften berechnet', 'properties calculated'],
   ['oft genug berechenbar, nicht fast konstant', 'computable often enough, not near constant'],
   ['ohne Beinahe-Kopien', 'without near-copies'],
-  ['bestehen den strengen Test gegen Zufall', 'pass the strict test against chance'],
-  ['bestehen zwei weitere Prüfungen', 'pass two further checks'],
+  ['bestehen den strengen Test und zwei weitere Prüfungen', 'pass the strict test and two further checks'],
 ]
 
 // How many are left after each check, counting along while it runs.
@@ -215,7 +215,7 @@ const Ledger = memo(({ counts: joined, active, counting }) => {
   const { pick } = useLanguage()
   const counts = joined.split(',')
   return (
-    <ol className="grid grid-cols-5 gap-x-2 lg:gap-x-4">
+    <ol className="grid grid-cols-4 gap-x-2 lg:gap-x-4">
       {STEPS.map((label, step) => (
         <li key={step} className={`relative border-t-[3px] pt-1 transition-colors lg:flex lg:items-start lg:gap-2 ${step === active ? 'border-violet-600 dark:border-violet-400' : 'border-slate-300'}`}>
           <span className={`block font-heading text-xl font-bold leading-7 tabular-nums lg:min-w-[2.6rem] lg:text-2xl ${step === active && counting ? 'text-slate-600' : 'text-slate-950'}`}>
@@ -355,7 +355,7 @@ const FIELD_STACKED = 420
 
 // One large field over the whole width. It empties check by check, and in its
 // place appear the three comparisons, each with the property that is left.
-const MetaFeaturesVisual = ({ paper }) => {
+const MetaFeaturesVisual = ({ paper, idea }) => {
   const { pick } = useLanguage()
   const story = useStory(STORY.length)
   const { ref, progress, done, still, finish, speed } = story
@@ -423,13 +423,12 @@ const MetaFeaturesVisual = ({ paper }) => {
   const landed = now >= plan.fly[1]
 
   const left = tiles.filter((tile) => tile.gone > now).length
-  const step = plan.sweeps.filter(([from]) => now >= from).length + (now >= plan.checks ? 1 : 0)
+  const step = plan.sweeps.filter(([from]) => now >= from).length
   const sweeping = plan.sweeps.some(([from, to]) => now > from && now < to + 500)
   const counts = [
     step ? TILES : tiles.filter((tile) => now >= tile.born + 200).length,
     step === 1 ? left : 492,
     step === 2 ? left : TESTED,
-    left,
     left,
   ].slice(0, step + 1)
 
@@ -489,11 +488,11 @@ const MetaFeaturesVisual = ({ paper }) => {
         <div className="grid gap-x-10 gap-y-3 px-4 py-3 sm:px-6 lg:grid-cols-[minmax(0,1fr)_25rem] lg:py-2">
           <div className="min-w-0">
             {still ? (
-              // Nothing moves: the sentences at once, on a wide screen the last,
+              // Nothing moves: the sentences at once, on a wide screen the idea,
               // and the answer in their place.
               <div className={`grid ${TEXT}`}>
                 <div className={`col-start-1 row-start-1 space-y-2 ${chosen === null ? '' : 'invisible'}`}>
-                  {(wide ? CAPTIONS.slice(-1) : CAPTIONS).map(({ at, text }) => <p key={at}>{pick(text[1], text[0])}</p>)}
+                  {(wide ? [{ at: 0, text: idea }] : CAPTIONS).map(({ at, text }) => <p key={at}>{pick(text[1], text[0])}</p>)}
                 </div>
                 <div aria-hidden="true" className="invisible col-start-1 row-start-1">{LONGEST}</div>
                 <div aria-live="polite" className="col-start-1 row-start-1">{chosen !== null && <Answer index={chosen} />}</div>
@@ -520,12 +519,12 @@ const Note = ({ className }) => (
   <DataNote
     className={className}
     short={[
-      'Echte Zahlen (Abb. 1, Tab. 4–6 und 10–12), Plätze der Kacheln erfunden. Dünne Linien: 95-%-Spannen. Marken im Balken: häufigerer Sieger.',
-      'Real numbers (Figure 1, Tables 4–6 and 10–12); places of the tiles made up. Thin lines: 95% ranges. Marks in the bars: the usual winner.',
+      'Echte Zahlen (Abb. 1, Tab. 1, 4–6 und 10–12), Plätze der Kacheln erfunden. Dünne Linien: Unsicherheit (95 %). Marken im Balken: häufigerer Sieger.',
+      'Real numbers (Figure 1, Tables 1, 4–6 and 10–12); places of the tiles made up. Thin lines: uncertainty (95%). Marks in the bars: the usual winner.',
     ]}
     more={[
-      'Die 51 Datensätze stammen aus dem Benchmark TabArena. Es leuchten die 29 Eigenschaften, die die Tabellen 4 bis 6 mit p unter 0,05 nennen, höchstens zehn je Vergleich; es können mehr sein. „Rund 14“ sind 5 Prozent von 282, eigene Rechnung für den Fall, dass keine Eigenschaft eine Rolle spielt. Besser heißt: im Mittel kleinerer Fehler; in einer Gruppe tritt an, wer auf Validierungsdaten vorn lag. Für die Tipps lernte ein Modell jeweils aus 50 Datensätzen und sagte den 51. voraus; der häufigere Sieger ist die Seite, die auf diesen 50 öfter besser war. Die übrigen Eigenschaften waren aber auf allen ausgewählt worden, der Test ist also nicht ganz unabhängig. Fünf Grundeigenschaften wie die Größe allein ergaben 41, 23 und 24 richtige Tipps. Den Abstand zwischen Foundation-Modellen und anderen sagte die übrige Eigenschaft mit einem Fehler von 0,217 voraus, der mittlere Abstand allein mit 0,241. Abbildung 2 des Papers zeigt einige Zahlen um ein bis zwei Datensätze anders als die Tabellen.',
-      'The 51 datasets are those of the TabArena benchmark. Lit are the 29 properties that Tables 4 to 6 list with p below 0.05, at most ten per comparison; there may be more. “About 14” is 5 percent of 282, our own calculation for the case that no property matters. Better means a lower error on average; a group is represented by the member that did best on validation data. For the picks, a model learned from 50 datasets at a time and predicted the 51st; the usual winner is the side that did better more often on those 50. The remaining properties had been chosen on all of them, so the test is not fully independent. Five basic properties such as size alone gave 41, 23 and 24 right picks. The remaining property predicted the gap between foundation models and others with an error of 0.217, the average gap alone with 0.241. Figure 2 of the paper shows some counts one or two datasets off the tables.',
+      'Die 51 Datensätze stammen aus dem Benchmark TabArena. Es leuchten die 29 Eigenschaften, die die Tabellen 4 bis 6 mit p unter 0,05 nennen, höchstens zehn je Vergleich; es können mehr sein. Bei einer Schwelle von 5 Prozent bestehen im Schnitt rund 14 von 282 Tests je Vergleich rein zufällig, wenn keine Eigenschaft eine Rolle spielt, bei drei Vergleichen zusammen rund 42 (eigene Rechnung). Besser heißt: im Mittel kleinerer Fehler; in einer Gruppe tritt an, wer auf Validierungsdaten vorn lag. Für die Tipps lernte ein Modell jeweils aus 50 Datensätzen und sagte den 51. voraus; der häufigere Sieger ist die Seite, die auf diesen 50 öfter besser war. Die übrigen Eigenschaften waren aber auf allen ausgewählt worden, der Test ist also nicht ganz unabhängig. Fünf Grundeigenschaften wie die Größe allein ergaben 41, 23 und 24 richtige Tipps, zusammen mit der übrigen Eigenschaft 40 und 33. Den Abstand zwischen Foundation-Modellen und anderen sagte die übrige Eigenschaft mit einem Fehler von 0,217 voraus, der mittlere Abstand allein mit 0,241. Abbildung 2 des Papers zeigt einige Zahlen um ein bis zwei Datensätze anders als die Tabellen.',
+      'The 51 datasets are those of the TabArena benchmark. Lit are the 29 properties that Tables 4 to 6 list with p below 0.05, at most ten per comparison; there may be more. At a threshold of 5 percent, about 14 of 282 tests per comparison pass by pure chance on average if no property matters, about 42 over three comparisons (our own calculation). Better means a lower error on average; a group is represented by the member that did best on validation data. For the picks, a model learned from 50 datasets at a time and predicted the 51st; the usual winner is the side that did better more often on those 50. The remaining properties had been chosen on all of them, so the test is not fully independent. Five basic properties such as size alone gave 41, 23 and 24 right picks, together with the remaining property 40 and 33. The remaining property predicted the gap between foundation models and others with an error of 0.217, the average gap alone with 0.241. Figure 2 of the paper shows some counts one or two datasets off the tables.',
     ]}
   />
 )
