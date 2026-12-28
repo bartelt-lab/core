@@ -20,18 +20,18 @@ const SQUARE = { x0: 0, x1: 1000, y0: 0, y1: 1000 }
 // so that it is seen to play; then the other greedy cuts one by one, then the right side
 // with its first start, then the other starts by themselves, the first two of
 // them more slowly. It ends on the first start again, one of the best.
-const GREEDY_AT = [900, 2700, 4000]
+const GREEDY_AT = [900, 3100, 4500]
 const CUT_TIME = 850
-const LINES_AT = 5300
-const FIRST = { begin: LINES_AT, from: 6100, to: 9500, end: 11500 }
-const PACE = (start) => (start === 1 ? [500, 1800, 900] : start === 2 ? [500, 1800, 2400] : [350, 1150, 600])
+const LINES_AT = 6100
+const FIRST = { begin: LINES_AT, from: 6900, to: 10700, end: 13700 }
+const PACE = (start) => (start === 1 ? [500, 1800, 900] : start === 2 ? [500, 1800, 3900] : [350, 1150, 600])
 const STARTS = RUNS.slice(1).reduce((list, _, index) => {
   const begin = list[index].end
   const [wait, train, hold] = PACE(index + 1)
   return [...list, { begin, from: begin + wait, to: begin + wait + train, end: begin + wait + train + hold }]
 }, [FIRST])
 const CLOSING_AT = STARTS[STARTS.length - 1].end
-const STORY_MS = CLOSING_AT + 2500
+const STORY_MS = CLOSING_AT + 3500
 
 const clamp = (value) => Math.min(1, Math.max(0, value))
 const ease = (t) => t * t * (3 - 2 * t)
@@ -84,18 +84,18 @@ const FAILED = RUN_WRONG.filter((count) => count > GREEDY_WRONG).length
 
 const CAPTIONS = [
   { from: 0, text: ['Drei gerade Schnitte sollen Kreise von Rauten trennen: ein kleiner Entscheidungsbaum.', 'Three straight cuts should separate circles from diamonds: a small decision tree.'] },
-  { from: 2600, text: ['Üblich ist ein Schnitt nach dem anderen: Jeder ist im Moment der beste und bleibt dann fest.', 'The usual way goes step by step: each cut is the best one at that moment, then it stays put.'] },
-  { from: 5200, text: ['GradTree beginnt mit zufälligen Schnitten und verbessert alle gemeinsam in vielen kleinen Schritten, wie beim Training neuronaler Netze (Gradientenabstieg).', 'GradTree starts with random cuts and improves them all together in many small steps, the way neural networks are trained (gradient descent).'] },
+  { from: 3000, text: ['Üblich ist ein Schnitt nach dem anderen: Jeder ist im Moment der beste und bleibt dann fest.', 'The usual way goes step by step: each cut is the best one at that moment, then it stays put.'] },
+  { from: 6000, text: ['GradTree beginnt mit zufälligen Schnitten und verbessert alle gemeinsam in vielen kleinen Schritten, wie beim Training neuronaler Netze (Gradientenabstieg).', 'GradTree starts with random cuts and improves them all together in many small steps, the way neural networks are trained (gradient descent).'] },
   { from: FIRST.to, text: [
     `Bester Stand des ersten Starts: ${RUN_WRONG[0]} Punkt falsch statt ${GREEDY_WRONG}, bei gleich vielen Schnitten.`,
     `Best state of the first start: ${RUN_WRONG[0]} dot wrong instead of ${GREEDY_WRONG}, with the same number of cuts.`,
   ] },
-  { from: STARTS[1].begin, text: ['Wie es ausgeht, hängt von den ersten, zufälligen Schnitten ab. Also noch einmal, mit anderen.', 'How it ends depends on the random cuts at the start. So once more, with different ones.'] },
+  { from: STARTS[1].begin, text: ['Wie es ausgeht, hängt von den zufälligen Schnitten am Anfang ab. Also noch einmal, mit anderen.', 'How it ends depends on the random cuts at the start. So once more, with different ones.'] },
   { from: STARTS[2].to, text: [
-    `Nicht jeder Start gelingt: Start 3 endet mit ${RUN_WRONG[2]} falschen Punkten, mehr als die ${GREEDY_WRONG} von Schritt für Schritt.`,
+    `Nicht jeder Start gelingt: Start 3 endet mit ${RUN_WRONG[2]} falschen Punkten, mehr als die ${GREEDY_WRONG} des schrittweisen Baums.`,
     `Not every start works out: start 3 ends with ${RUN_WRONG[2]} wrong dots, more than the ${GREEDY_WRONG} of step by step.`,
   ] },
-  { from: STARTS[4].begin, text: ['Und so gehen die übrigen Starts aus.', 'And this is how the remaining starts turn out.'] },
+  { from: STARTS[3].begin, text: ['Und so gehen die übrigen Starts aus.', 'And this is how the remaining starts turn out.'] },
   { from: CLOSING_AT, text: [
     `${FAILED} von ${RUNS.length} Starts enden schlechter als Schritt für Schritt. Darum macht GradTree im Paper mehrere Starts und behält den besten.`,
     `${FAILED} of ${RUNS.length} starts end worse than step by step. That is why GradTree, in the paper, makes several starts and keeps the best.`,
@@ -406,8 +406,8 @@ const GradTreeVisual = ({ paper, idea }) => {
               </ol>
               <p className="text-center text-xs leading-4 text-slate-700">
                 {pick(
-                  '✕ worse than step by step. Click one to watch it.',
-                  '✕ schlechter als Schritt für Schritt. Klicken zum Ansehen.',
+                  'Wrong dots per start, ✕ worse than step by step. Click a start to watch it.',
+                  'Falsche Punkte je Start, ✕ schlechter als Schritt für Schritt. Zum Ansehen anklicken.',
                 )}
               </p>
             </div>
@@ -417,12 +417,12 @@ const GradTreeVisual = ({ paper, idea }) => {
           <PaperLink paper={paper} className="shrink-0 sm:order-last" />
           <DataNote
             short={[
-              'Umrandete Punkte liegen auf der falschen Seite. Erfundene Punkte, so gewählt, dass der Unterschied groß ist; die zwölf Läufe sind aus einem vereinfachten Training aufgezeichnet.',
-              'Ringed dots are on the wrong side. Made-up dots, chosen so that the difference is large; the twelve runs are recorded from a simplified training.',
+              'Umrandete Punkte liegen auf der falschen Seite. Erfundene Punkte, so gewählt, dass der Unterschied groß ist; zwölf aufgezeichnete Läufe eines vereinfachten Trainings, jeder bis zu dem Stand, den das Training selbst am besten bewertet.',
+              'Ringed dots are on the wrong side. Made-up dots, chosen so that the difference is large; twelve recorded runs of a simplified training, each shown up to the state the training itself scores best.',
             ]}
             more={[
-              'Jeder Lauf ist bis zu dem Moment gezeigt, den das Training selbst am besten bewertet; gezählt wird auf den Punkten, aus denen beide Bäume lernen. Im Paper, auf neuen Daten: GradTree auf 13 von 22 Datensätzen mit zwei Klassen vorn, CART auf 6; bei mehr Klassen lag CART insgesamt vorn.',
-              'Each run is shown up to the moment the training itself scores best; mistakes are counted on the dots both trees learn from. In the paper, on new data: GradTree came first on 13 of 22 two-class datasets, CART on 6; with more classes CART was ahead overall.',
+              'Gezählt wird auf den Punkten, aus denen beide Bäume lernen. Im Paper, auf neuen Daten: GradTree auf 13 von 22 Datensätzen mit zwei Klassen vorn, CART auf 6; bei mehr Klassen lag CART insgesamt vorn.',
+              'Mistakes are counted on the dots both trees learn from. In the paper, on new data: GradTree came first on 13 of 22 two-class datasets, CART on 6; with more classes CART was ahead overall.',
             ]}
           />
         </div>
