@@ -95,8 +95,8 @@ export const COMPETITIONS = [
   return { ...competition, steps: [standard, expert, adapted ?? expert], adapted: Boolean(adapted) }
 })
 
-// Averages of rounded values can land exactly on a half (XGBoost, 0.9750); the
-// figure in the paper has 0.9749 there and prints 0.97, so they go a hair lower.
+// Averages of rounded values can land exactly on a half (XGBoost, 0.9750). They go a
+// hair lower, so that they round to the 0.97 of Figure 4.
 export const AVERAGE = {
   steps: [0, 1, 2].map((step) => MODELS.map((_, model) => (
     COMPETITIONS.reduce((sum, { steps }) => sum + steps[step][model], 0) / COMPETITIONS.length - 1e-5

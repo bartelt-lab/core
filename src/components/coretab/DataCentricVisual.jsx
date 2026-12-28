@@ -21,7 +21,7 @@ const CAPTIONS = [
   { from: 0, text: ['Mit gleichen Schritten für jede Tabelle führt CatBoost.', 'With the same steps for every table, CatBoost leads.'] },
   { from: 3200, text: ['Fachleute berechnen passende neue Spalten. XGBoost holt CatBoost ein.', 'Experts compute new columns for each table. XGBoost catches CatBoost.'] },
   { from: 7000, text: ['CatBoost legt weniger zu: Es bildet manche solcher Spalten selbst.', 'CatBoost gains less: it builds some such columns itself.'] },
-  { from: 10400, text: ['Nutzen die Spalten auch Zeilen ohne Antwort, steigen alle acht im Mittel.', 'If the columns also use rows without an answer, all eight rise again on average.'] },
+  { from: 10400, text: ['Nutzen die Spalten auch Zeilen ohne Antwort, steigen alle acht im Mittel.', 'If the columns also use rows without an answer, all eight rise on average.'] },
   { from: TOUR, text: ['In jedem der zehn Wettbewerbe ändert sich die Reihenfolge der Modelle.', 'In each of the ten competitions, the order of the models changes.'] },
   { from: TOUR + 3.3 * EACH, text: ['In 4 von 10 wuchs der Abstand (▲): Nicht alle kamen mit.', 'In 4 of 10 the gap grew (▲): not all models kept up.'] },
   { from: TOUR + 6.2 * EACH, text: ['Auch scheinbar feste Daten wuchsen oft über die Zeit. Anpassen kann helfen.', 'Tables that seem fixed often grew over time. Adapting to that can help.'] },
@@ -319,8 +319,8 @@ const Kinds = memo(() => {
 
 const NOTE = {
   short: [
-    'Echte Werte aus Tabelle 13 bis 16; Mittel wie in Abb. 4, Abstände von uns berechnet. Jeder Wert ist ein einzelner Lauf, kleine Unterschiede können Zufall sein. Zehn nach Kriterien gewählte Kaggle-Wettbewerbe; nicht alle dort sind Fachleute.',
-    'Real values from Tables 13 to 16; averages as in Figure 4; we computed the gaps from them. Each value is a single run, so small differences may be chance. Ten Kaggle competitions chosen by set criteria; not all participants are experts.',
+    'Echte Werte aus Tabelle 13 bis 16; Mittel und Abstände daraus von uns berechnet. Jeder Wert ist ein einzelner Lauf, kleine Unterschiede können Zufall sein. Zehn nach Kriterien gewählte Kaggle-Wettbewerbe; nicht alle dort sind Fachleute.',
+    'Real values from Tables 13 to 16; we computed the averages and gaps from them. Each value is a single run, so small differences may be chance. Ten Kaggle competitions chosen by set criteria; not all participants are experts.',
   ],
   more: [
     'Auf Kaggle stellen Unternehmen Daten bereit und viele treten mit Vorhersagen an, hier je über 1.000. Es zählt der Stand am Ende des Wettbewerbs, mit einem Testdatensatz je Wettbewerb. Ein großer Sprung in der Rangliste kann ein kleiner Gewinn an Genauigkeit sein. Alle Modelle sind ausgiebig abgestimmt (100 Versuche, AutoGluon 10 Stunden). Die Lösungen der Fachleute belegten Platz 1 bis 15 und entstanden meist mit Baummodellen. Neue Spalten zu berechnen heißt Feature Engineering. Nutzt man dafür auch die Zeilen, für die eine Vorhersage gesucht ist, ohne ihre Antworten, ist das eine Form von Test-Time Adaptation; sie geht nur, wenn viele neue Zeilen auf einmal kommen und das Modell neu lernen kann. AutoGluon bereitet die Daten in Schritt 1 selbst auf; ohne AutoGluon wären die Abstände 13, 10 und 12. Der mittlere Abstand ist der Unterschied zweier Modelle in Punkten, gemittelt über alle Paare. Die Rangkorrelation 0,43 vergleicht Standard und Fachleute über 70 Einzelergebnisse, ohne AutoGluon; 1 hieße gleiche Folge, und auch die Höhe der Wettbewerbe spielt hinein. Die Mittelwerte allein tauschen kaum Plätze.',

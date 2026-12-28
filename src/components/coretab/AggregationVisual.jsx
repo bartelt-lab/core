@@ -8,8 +8,6 @@ import useStory from './useStory'
 // Elo. `alone` counts the datasets where the model is the only one at the top
 // (irreplaceable), `shared` those where others are level with it (sufficient).
 // Listed are the nine models with `alone` above zero, and RealMLP.
-// Figure 5 (at alpha 0.05) and Figure 8 count TabPFN-2.5 as 5, Figure 8 and
-// the text TabICLv2 as 9;
 // Figure 4 is used throughout.
 const DATASETS = 51
 const MODELS = [
@@ -81,7 +79,7 @@ const layoutFor = (width, room) => {
 }
 
 const CAPTIONS = [
-  { at: 0, text: ['Vorn steht vor allem, wer selten schlecht abschneidet.', 'The ranking mainly rewards models that rarely do badly.'] },
+  { at: 0, text: ['Die Rangliste belohnt vor allem, selten schlecht zu sein.', 'The ranking mainly rewards models that rarely do badly.'] },
   { at: 0.21, text: ['Stern: ein Modell allein vorn. Sonst liegen mehrere statistisch gleichauf.', 'Star: one model alone on top. Elsewhere, several are statistically level.'] },
   { at: 0.47, text: ['Wer allein vorn steht, ist dort unersetzlich. Das trifft auf neun der 27 Modelle zu.', 'A model alone at the top is irreplaceable there. That holds for nine of the 27 models.'] },
   { at: 0.81, text: ['CatBoost liegt nur auf Platz 9, ist aber auf drei Datensätzen unersetzlich. RealMLP liegt auf Platz 4 und ist es auf keinem.', 'CatBoost, only in place 9, is irreplaceable on three datasets. RealMLP, in place 4, on none.'] },
@@ -277,8 +275,8 @@ const Note = ({ className }) => (
       'Real counts from Figure 4 of the paper (TabArena benchmark). Shown are the nine models with a star, and RealMLP; the other 17 of 27 are never alone at the top. * TabSTAR was pretrained on some of these datasets; according to the paper, its strength may come from that.',
     ]}
     more={[
-      'Vorn liegt, wer das beste mittlere Ergebnis hat oder im statistischen Test nicht signifikant schlechter ist. Elo ist eine Wertung aus paarweisen Vergleichen. Kommen weitere Modelle hinzu, können sich die Zahlen ändern. Um ein robustes Standardmodell zu wählen, bleibt die Rangliste nützlich. Andere Abbildungen des Papers zählen etwas anders: TabPFN-2.5 auf 5, TabICLv2 auf 9 Datensätzen.',
-      'At the top: the best average result, or not significantly worse in a statistical test. Elo is a rating built from pairwise comparisons. The counts can change when models are added. The ranking stays useful for choosing a robust default model. Other figures in the paper count slightly differently: TabPFN-2.5 on 5 datasets, TabICLv2 on 9.',
+      'Vorn liegt, wer das beste mittlere Ergebnis hat oder im statistischen Test nicht signifikant schlechter ist. Elo ist eine Wertung aus paarweisen Vergleichen. Kommen weitere Modelle hinzu, können sich die Zahlen ändern. Um ein robustes Standardmodell zu wählen, bleibt die Rangliste nützlich. Alle Zahlen sind die aus Abbildung 4.',
+      'At the top: the best average result, or not significantly worse in a statistical test. Elo is a rating built from pairwise comparisons. The counts can change when models are added. The ranking stays useful for choosing a robust default model. All counts are those of Figure 4.',
     ]}
   />
 )

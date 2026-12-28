@@ -25,7 +25,7 @@ const BACK_TO_FRONT = [...TREES].reverse()
 const CAPTIONS = [
   { from: 0, text: ['24 Bäume lernen an 2.000 erfundenen Paketen: Kommt eines zu spät?', '24 trees learn from 2,000 made-up parcels: will one arrive late?'] },
   { from: 3200, text: ['XGBoost baut Baum für Baum. Hier lernen alle gemeinsam, Schritt für Schritt (Gradientenabstieg).', 'XGBoost builds tree after tree. Here all learn together, step by step (gradient descent).'] },
-  { from: COMES[0], text: ['In jedem Baum erreicht das Paket ein Blatt. Das größte Licht trägt 89 % der Entscheidung.', 'In every tree the parcel reaches one leaf. The largest light carries 89% of the decision.'] },
+  { from: COMES[0], text: ['In jedem Baum erreicht das Paket ein Blatt. Das größte Licht trägt 88 % der Entscheidung.', 'In every tree the parcel reaches one leaf. The largest light carries 88% of the decision.'] },
   { from: COMES[1], text: ['Wieder Express, nun mit Zoll: Andere Bäume teilen sich die Entscheidung.', 'Express again, but with customs: now other trees share the decision.'] },
   { from: COMES[2], text: ['Viel Gewicht ist keine Garantie: Dieses Paket kommt doch zu spät.', 'Much weight is no guarantee: this parcel arrives late after all.'] },
   { from: COMES[3], text: ['Schnee, weiter Weg: Nun führt ein anderer Baum. Unten bleibt jedes Licht gleich groß.', 'Snow, a long way: now another tree leads. Below, each light keeps its size.'] },

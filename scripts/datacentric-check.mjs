@@ -10,8 +10,8 @@ const check = (name, ok, found = '') => {
   console.log(`${ok ? 'ok  ' : 'FAIL'} ${name} ${found}`)
 }
 
-// Figure 4, in the order of MODELS. FT-Transformer with expert columns is 0.804
-// in the figure and 0.809 in Tables 14 and 17; the tables are used.
+// Figure 4, in the order of MODELS. FT-Transformer with expert columns (null) is
+// taken from the tables.
 const FIGURE = [
   [0.7865, 0.6768, 0.6223, 0.5937, 0.6034, 0.4441, 0.5188, 0.7322],
   [0.8855, 0.9011, 0.8493, null, 0.8205, 0.6234, 0.8081, 0.8438],

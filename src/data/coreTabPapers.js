@@ -20,7 +20,7 @@ export const coreTabPapers = {
   tschalzev2026aggregation: {
     name: 'Lost in Aggregation',
     line: 'evaluation',
-    question: ['Welche Stärken verdeckt eine Gesamtrangliste?', 'Which strengths does an average ranking hide?'],
+    question: ['Welche Stärken verdeckt eine Gesamtrangliste?', 'Which strengths does an overall ranking hide?'],
   },
   tschalzev2026tabprep: {
     name: 'TabPrep',

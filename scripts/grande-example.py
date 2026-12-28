@@ -168,7 +168,8 @@ def main():
     print('the rule itself is wrong about', int(((chance >= 0.5) != truth).sum()), 'of the new parcels')
     kept = {per_leaf: train(SEED, per_leaf) for per_leaf in (True, False)}
     wrong = lambda params, per_leaf: int(((forward(params, scaled, per_leaf)['p'] >= 0.5) != truth).sum())
-    mille = lambda shares: [int(round(1000 * v)) for v in shares]
+    # One digit more than the thousandths, so that rounding to percent stays right.
+    mille = lambda shares: [int(v) if v == int(v) else v for v in (round(1000 * float(s), 1) for s in shares)]
 
     def look(params, per_leaf, case):
         f = forward(params, scaled[case:case + 1], per_leaf)
