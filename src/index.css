@@ -473,3 +473,16 @@
 
 /* Fills the Watch button while the mouse rests on a paper (coretab-hub/useRestToOpen.js). */
 @keyframes watch-fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+/* The race in the blog chart on /core-tab (coretab-hub/BlogChart.jsx). Each
+   model runs along the time axis for `--finish` and shows its name there. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  [data-race] .race-dot { animation: race-run var(--finish) linear both, race-stop 0.45s ease-out var(--finish); }
+  [data-race] .race-name { animation: race-name 0.4s ease-out var(--finish) backwards; }
+  [data-race] .race-line { animation: race-run-line var(--finish) linear both; }
+  [data-race='ready'] * { animation-play-state: paused !important; }
+}
+@keyframes race-run { from { left: 0; } }
+@keyframes race-stop { 35% { transform: scale(1.7); } }
+@keyframes race-name { from { opacity: 0; } }
+@keyframes race-run-line { 0% { left: 0; opacity: 0.8; } 92% { opacity: 0.8; } 100% { left: 100%; opacity: 0; } }

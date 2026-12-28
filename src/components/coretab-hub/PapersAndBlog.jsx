@@ -160,7 +160,7 @@ const PapersAndBlog = ({ papers, post, visits }) => {
         >
           <h3 className="font-heading text-[clamp(1.25rem,1.58vw,1.4375rem)] font-semibold leading-[1.25] text-white">{pick(post.title[1], post.title[0])}</h3>
           <p className="mt-3 text-base leading-relaxed">{pick(post.teaser[1], post.teaser[0])}</p>
-          {post.paper === 'zenkner2026corewsp' && <BlogChart />}
+          {post.paper === 'zenkner2026corewsp' && <BlogChart lit={lit} />}
           <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-2">
             <Link to={post.path} className={`${BUTTON} text-[#0f172a] hover:bg-[#fff] ${glow ? 'bg-[#fff]' : 'bg-secondary-300'}`}>{pick('Read the post', 'Beitrag lesen')}</Link>
             {about && <a href={about.url} target="_blank" rel="noreferrer" className={`${UNDERLINED} text-white`}>Paper</a>}
