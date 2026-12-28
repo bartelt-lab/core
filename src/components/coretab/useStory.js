@@ -33,7 +33,8 @@ const leave = (id) => {
 // (or most of a window that is shorter), holds when less than half of it is
 // left, and begins again if the visitor leaves before the end. Under reduced
 // motion it is 1 from the start and nothing moves. In a window that was opened
-// for it, less of the stage is enough: on a phone the paper's title comes first.
+// for it, less of the stage is enough, since on a phone the paper's title comes
+// first, and scrolling away only holds it.
 //   ref      put it on the stage
 //   running  it is moving right now
 //   done     the story has ended, the control has the floor
@@ -50,14 +51,15 @@ const useStory = (duration) => {
   const running = visible && !paused && !done && playing === id
 
   useEffect(() => {
-    const enough = ref.current.closest('[role="dialog"]') ? 0.4 : 0.85
+    const opened = Boolean(ref.current.closest('[role="dialog"]'))
+    const enough = opened ? 0.4 : 0.85
     const observer = new IntersectionObserver(
       ([entry]) => {
         const room = entry.rootBounds?.height ?? window.innerHeight - NAVBAR
         const share = entry.intersectionRect.height / Math.min(entry.boundingClientRect.height, room)
         if (share >= enough) setVisible(true)
         else if (share < enough / 1.7) setVisible(false)
-        if (share === 0) setTime((current) => (current < duration ? 0 : current))
+        if (share === 0 && !opened) setTime((current) => (current < duration ? 0 : current))
       },
       { rootMargin: `-${NAVBAR}px 0px 0px 0px`, threshold: Array.from({ length: 21 }, (_, step) => step / 20) },
     )

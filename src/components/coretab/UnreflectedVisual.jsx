@@ -196,75 +196,79 @@ const UnreflectedVisual = ({ paper, idea }) => {
   const found = look === null ? 9 : path.filter(({ before }, at) => before === 'tells' && step >= at + 0.6).length
 
   return (
-    <article
-      ref={box}
-      className={`overflow-hidden rounded-2xl border border-slate-300 bg-white shadow-sm ${wide ? 'grid grid-rows-[auto_auto_1fr_auto]' : 'flex flex-col'}`}
-      style={wide ? { minHeight: tall, gridTemplateColumns: `minmax(0, 1fr) ${side}px`, '--case': `${26 + Math.floor(spare / 12)}px` } : undefined}
-    >
-      <div className={wide ? 'pl-6 pr-5 pt-2.5' : 'px-4 pt-4 sm:px-6'}>
-        <PaperMeta paper={paper} />
-        <h4 className="text-lg font-bold leading-snug tracking-tight text-slate-950">{paper.title}</h4>
-        <PaperAuthors paper={paper} className={wide ? '!text-[13px] !leading-5' : 'mt-1'} />
-        <p className={`text-[15px] font-semibold leading-5 text-slate-900 ${wide ? 'mt-1' : 'mt-3'}`}>{pick(idea[1], idea[0])}</p>
-      </div>
-
-      <div ref={ref} data-stage className={wide ? 'pl-6 pr-5 pt-2' : 'px-4 pt-4 sm:px-6'}>
-        <div className={`mb-1 text-xs leading-[1.1rem] text-slate-600 ${wide ? 'flex items-baseline justify-between gap-3' : ''}`}>
-          <strong className="block text-[13px] font-bold text-slate-950">{pick(title[1], title[0])}</strong>
-          <span>{pick(origin[1], origin[0])}</span>
+    // All of it counts as the stage: stacked, the table and its gauge are too far
+    // apart for one of them alone to say whether the visitor is watching.
+    <div ref={ref} data-stage>
+      <article
+        ref={box}
+        className={`overflow-hidden rounded-2xl border border-slate-300 bg-white shadow-sm ${wide ? 'grid grid-rows-[auto_auto_1fr_auto]' : 'flex flex-col'}`}
+        style={wide ? { minHeight: tall, gridTemplateColumns: `minmax(0, 1fr) ${side}px`, '--case': `${26 + Math.floor(spare / 12)}px` } : undefined}
+      >
+        <div className={wide ? 'pl-6 pr-5 pt-2.5' : 'px-4 pt-4 sm:px-6'}>
+          <PaperMeta paper={paper} />
+          <h4 className="text-lg font-bold leading-snug tracking-tight text-slate-950">{paper.title}</h4>
+          <PaperAuthors paper={paper} className={wide ? '!text-[13px] !leading-5' : 'mt-1'} />
+          <p className={`text-[15px] font-semibold leading-5 text-slate-900 ${wide ? 'mt-1' : 'mt-3'}`}>{pick(idea[1], idea[0])}</p>
         </div>
-        <div className="relative">
-          <UnreflectedSheet id={id} change={change} found={found} width={sheetWidth - 2} row={row} head={head} />
-          {look !== null && change < 0.3 && <Glass x={glassX} y={head + row * (1.6 + 0.9 * Math.sin(step * 2.2) + 3 * Math.sin(scan * Math.PI))} opacity={1 - change / 0.3} />}
+
+        <div className={wide ? 'pl-6 pr-5 pt-2' : 'px-4 pt-4 sm:px-6'}>
+          <div className={`mb-1 text-xs leading-[1.1rem] text-slate-600 ${wide ? 'flex items-baseline justify-between gap-3' : ''}`}>
+            <strong className="block text-[13px] font-bold text-slate-950">{pick(title[1], title[0])}</strong>
+            <span>{pick(origin[1], origin[0])}</span>
+          </div>
+          <div className="relative">
+            <UnreflectedSheet id={id} change={change} found={found} width={sheetWidth - 2} row={row} head={head} />
+            {look !== null && change < 0.3 && <Glass x={glassX} y={head + row * (1.6 + 0.9 * Math.sin(step * 2.2) + 3 * Math.sin(scan * Math.PI))} opacity={1 - change / 0.3} />}
+          </div>
+          <div className={`mt-2 flex text-slate-950 ${wide ? 'items-center gap-5' : 'flex-col gap-2'}`}>
+            {still ? (
+              <p aria-live="polite" className="min-h-[2.5rem] flex-1 text-[15px] font-medium leading-5">{pick((picked ? CASES[id].answer : SUMMARY)[1], (picked ? CASES[id].answer : SUMMARY)[0])}</p>
+            ) : (
+              <Captions
+                story={story}
+                captions={CAPTIONS}
+                answer={picked && pick(CASES[id].answer[1], CASES[id].answer[0])}
+                longest={pick(CASES.soil.answer[1], CASES.soil.answer[0])}
+                className="min-w-0 flex-1 items-center text-[15px] font-medium leading-5"
+              />
+            )}
+            {wide && <Playback story={story} className="w-60 shrink-0" />}
+          </div>
         </div>
-        <div className={`mt-2 flex text-slate-950 ${wide ? 'items-center gap-5' : 'flex-col gap-2'}`}>
-          {still ? (
-            <p aria-live="polite" className="min-h-[2.5rem] flex-1 text-[15px] font-medium leading-5">{pick((picked ? CASES[id].answer : SUMMARY)[1], (picked ? CASES[id].answer : SUMMARY)[0])}</p>
-          ) : (
-            <Captions
-              story={story}
-              captions={CAPTIONS}
-              answer={picked && pick(CASES[id].answer[1], CASES[id].answer[0])}
-              longest={pick(CASES.soil.answer[1], CASES.soil.answer[0])}
-              className="min-w-0 flex-1 items-center text-[15px] font-medium leading-5"
-            />
-          )}
-          {wide && <Playback story={story} className="w-60 shrink-0" />}
+
+        <div className={`bg-slate-50 ${wide ? 'col-start-2 row-span-4 row-start-1 border-l border-slate-300 px-4 py-3' : 'mt-3 border-y border-slate-300 px-4 py-3 sm:px-6'}`}>
+          <p className="text-[15px] font-bold leading-5 text-slate-950">{pick(scale.title[1], scale.title[0])}</p>
+          <p className="mb-1 h-8 text-xs leading-4 text-slate-700">{pick(scale.hint[1], scale.hint[0])}</p>
+          <UnreflectedGauge id={id} from={from} enter={enter} change={ease(change)} width={wide ? side - 33 : Math.min(inner, 640)} height={wide ? tall - 126 : 236} />
+          <p className="mt-2 flex flex-wrap gap-x-3 text-xs leading-[1.1rem] text-slate-700">
+            <Family tree>{pick('Tree models', 'Baum-Modelle')}</Family>
+            <Family>{pick('Neural networks', 'Neuronale Netze')}</Family>
+            <span>{pick('Hollow: before', 'Hohl: vorher')}</span>
+          </p>
+          {!wide && <Playback story={story} className="mt-3" />}
         </div>
-      </div>
 
-      <div className={`bg-slate-50 ${wide ? 'col-start-2 row-span-4 row-start-1 border-l border-slate-300 px-4 py-3' : 'mt-3 border-y border-slate-300 px-4 py-3 sm:px-6'}`}>
-        <p className="text-[15px] font-bold leading-5 text-slate-950">{pick(scale.title[1], scale.title[0])}</p>
-        <p className="mb-1 h-8 text-xs leading-4 text-slate-700">{pick(scale.hint[1], scale.hint[0])}</p>
-        <UnreflectedGauge id={id} from={from} enter={enter} change={ease(change)} width={wide ? side - 33 : Math.min(inner, 640)} height={wide ? tall - 126 : 236} />
-        <p className="mt-2 flex flex-wrap gap-x-3 text-xs leading-[1.1rem] text-slate-700">
-          <Family tree>{pick('Tree models', 'Baum-Modelle')}</Family>
-          <Family>{pick('Neural networks', 'Neuronale Netze')}</Family>
-          <span>{pick('Hollow: before', 'Hohl: vorher')}</span>
-        </p>
-        {!wide && <Playback story={story} className="mt-3" />}
-      </div>
+        <div className={wide ? 'pl-6 pr-5 pt-2' : 'px-4 pt-4 sm:px-6'}>
+          <p className="mb-0.5 text-[13px] font-bold leading-[1.15rem] text-primary-700">{pick('The paper shows three traps. Pick a case:', 'Das Paper zeigt drei Fallen. Fall ansehen:')}</p>
+          <Traps current={id} onChoose={choose} wide={wide} />
+        </div>
 
-      <div className={wide ? 'pl-6 pr-5 pt-2' : 'px-4 pt-4 sm:px-6'}>
-        <p className="mb-0.5 text-[13px] font-bold leading-[1.15rem] text-primary-700">{pick('The paper shows three traps. Pick a case:', 'Das Paper zeigt drei Fallen. Fall ansehen:')}</p>
-        <Traps current={id} onChoose={choose} wide={wide} />
-      </div>
-
-      <div className={`flex gap-4 ${wide ? 'items-end pb-2.5 pl-6 pr-5 pt-2' : 'flex-col px-4 py-4 sm:px-6'}`}>
-        <DataNote
-          className="flex-1"
-          short={[
-            'Werte auf neuen Daten: Tab. 1, 7–9. „Vorn“ und „gleich“ nach statistischem Test, außer bei den ersten zwei Fallen; „Letzter“ nach dem Mittelwert. Die Autoren würdigen Datenportale und untersuchte Studien.',
-            'Scores on new data: Tables 1, 7–9. “First” and “level” follow a statistical test, except for the first two traps; “last” goes by the mean. The authors credit repositories and the studies they examine.',
-          ]}
-          more={[
-            'Die sechs Datenfälle stammen aus der Vergleichsstudie von Grinsztajn et al. (2022); beim Taxi riet schon die Beschreibung auf OpenML, den Gesamtbetrag wegzulassen. Jeder Wert ist ein Mittel über mehrere Aufteilungen in Lern- und Testdaten, in Tab. 8 über 15. Die Knöpfe zeigen den besten der vier Werte. Taxi, Häuser und einen Datensatz zu Krankenhauskosten, bei dem gar keine Spalte übrig blieb, fanden die Autoren selbst; Schwefel, Boden und Grafikchips stammen aus Rubachev et al. (2024). Fahrtdauer: Tab. 9, mit vier weiteren Datensätzen. Fünf Prüfungen: Mittel über alle 31 Datensätze mit beiden Verfahren, von uns aus Tab. 7 berechnet. Nach dem Durchschnittsplatz bleibt das MLP Vierter von vier; wenige Datensätze mit großen Fehlern prägen das Mittel. Die Skizze hält ein Fünftel zurück; wie viel die Studie zurückhielt, steht nicht im Paper. Bei fünf Prüfungen werden fünf Modelle gemittelt; auch fünf Prüfungen lösen das Problem nicht immer. TabZilla (McElfresh et al., 2023): XGBoost und MLP neu eingestellt mit 100 Versuchen, die übrigen wie veröffentlicht mit höchstens 30; TabPFN fehlt in diesem Vergleich. Neu eingestellt, aber nur einmal geprüft, liegt das MLP bei 6,09. Spätere Studien, die sich nur mit den TabZilla-Werten verglichen, hatten einen zu schwachen Maßstab. Abb. 3 zeigt für Schwefel leicht andere Werte als Tab. 8. Die Standardaufgabe soll ein Bezugspunkt sein, keine Pflicht. Für Fehler in Studien machen die Autoren die Datenportale nicht letztlich verantwortlich.',
-            'The six data cases come from the benchmark by Grinsztajn et al. (2022); for the taxi, the description on OpenML already advised leaving out the total. Each score is an average over several splits into training and test data, 15 in Table 8. The buttons show the best of the four scores. The authors found taxi, houses and a dataset on hospital costs, where no column was left at all; sulfur, soil and graphics chips come from Rubachev et al. (2024). Trip duration: Table 9, with four further datasets. Five checks: average over all 31 datasets with both procedures, worked out by us from Table 7. By average place the MLP stays fourth of four; a few datasets with large errors shape the average. The sketch holds back one fifth; the paper does not say how much the study held back. Five checks average five models, and even five checks do not always solve the problem. TabZilla (McElfresh et al., 2023): XGBoost and MLP tuned anew with 100 trials, the others as published with at most 30; TabPFN is left out of this comparison. Tuned anew but checked only once, the MLP is at 6.09. Later studies that compared only with the TabZilla results had too weak a yardstick. For sulfur, Figure 3 shows slightly different values than Table 8. The default task is meant as a reference, not as an obligation. The authors do not hold repositories ultimately responsible for flaws in studies.',
-          ]}
-        />
-        <PaperLink paper={paper} className="shrink-0" />
-      </div>
-    </article>
+        <div className={`flex gap-4 ${wide ? 'items-end pb-2.5 pl-6 pr-5 pt-2' : 'flex-col px-4 py-4 sm:px-6'}`}>
+          <DataNote
+            className="flex-1"
+            short={[
+              'Werte auf neuen Daten: Tab. 1, 7–9. „Vorn“ und „gleich“ nach statistischem Test, außer bei den ersten zwei Fallen; „Letzter“ nach dem Mittelwert. Die Autoren würdigen Datenportale und untersuchte Studien.',
+              'Scores on new data: Tables 1, 7–9. “First” and “level” follow a statistical test, except for the first two traps; “last” goes by the mean. The authors credit repositories and the studies they examine.',
+            ]}
+            more={[
+              'Die sechs Datenfälle stammen aus der Vergleichsstudie von Grinsztajn et al. (2022); beim Taxi riet schon die Beschreibung auf OpenML, den Gesamtbetrag wegzulassen. Jeder Wert ist ein Mittel über mehrere Aufteilungen in Lern- und Testdaten, in Tab. 8 über 15. Die Knöpfe zeigen den besten der vier Werte. Taxi, Häuser und einen Datensatz zu Krankenhauskosten, bei dem gar keine Spalte übrig blieb, fanden die Autoren selbst; Schwefel, Boden und Grafikchips stammen aus Rubachev et al. (2024). Fahrtdauer: Tab. 9, mit vier weiteren Datensätzen. Fünf Prüfungen: Mittel über alle 31 Datensätze mit beiden Verfahren, von uns aus Tab. 7 berechnet. Nach dem Durchschnittsplatz bleibt das MLP Vierter von vier; wenige Datensätze mit großen Fehlern prägen das Mittel. Die Skizze hält ein Fünftel zurück; wie viel die Studie zurückhielt, steht nicht im Paper. Bei fünf Prüfungen werden fünf Modelle gemittelt; auch fünf Prüfungen lösen das Problem nicht immer. TabZilla (McElfresh et al., 2023): XGBoost und MLP neu eingestellt mit 100 Versuchen, die übrigen wie veröffentlicht mit höchstens 30; TabPFN fehlt in diesem Vergleich. Neu eingestellt, aber nur einmal geprüft, liegt das MLP bei 6,09. Spätere Studien, die sich nur mit den TabZilla-Werten verglichen, hatten einen zu schwachen Maßstab. Abb. 3 zeigt für Schwefel leicht andere Werte als Tab. 8. Die Standardaufgabe soll ein Bezugspunkt sein, keine Pflicht. Für Fehler in Studien machen die Autoren die Datenportale nicht letztlich verantwortlich.',
+              'The six data cases come from the benchmark by Grinsztajn et al. (2022); for the taxi, the description on OpenML already advised leaving out the total. Each score is an average over several splits into training and test data, 15 in Table 8. The buttons show the best of the four scores. The authors found taxi, houses and a dataset on hospital costs, where no column was left at all; sulfur, soil and graphics chips come from Rubachev et al. (2024). Trip duration: Table 9, with four further datasets. Five checks: average over all 31 datasets with both procedures, worked out by us from Table 7. By average place the MLP stays fourth of four; a few datasets with large errors shape the average. The sketch holds back one fifth; the paper does not say how much the study held back. Five checks average five models, and even five checks do not always solve the problem. TabZilla (McElfresh et al., 2023): XGBoost and MLP tuned anew with 100 trials, the others as published with at most 30; TabPFN is left out of this comparison. Tuned anew but checked only once, the MLP is at 6.09. Later studies that compared only with the TabZilla results had too weak a yardstick. For sulfur, Figure 3 shows slightly different values than Table 8. The default task is meant as a reference, not as an obligation. The authors do not hold repositories ultimately responsible for flaws in studies.',
+            ]}
+          />
+          <PaperLink paper={paper} className="shrink-0" />
+        </div>
+      </article>
+    </div>
   )
 }
 
