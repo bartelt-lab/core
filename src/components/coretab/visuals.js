@@ -48,8 +48,11 @@ export const PAPER_VISUALS = {
     Visual: lazy(() => import('./GrandeVisual')),
   },
   tschalzev2024datacentric: {
-    idea: ['Platzhalter', 'Placeholder'],
-    height: 'min-h-[80rem] sm:min-h-[60rem] lg:min-h-[min(40rem,calc(100vh-6rem))]',
+    idea: [
+      'Bereiten Fachleute die Daten auf, ändert sich die Rangfolge der Modelle und ihre Abstände schrumpfen im Mittel.',
+      'When experts prepare the data, model rankings change and the gaps shrink on average.',
+    ],
+    height: 'min-h-[87rem] sm:min-h-[74rem] lg:min-h-[min(45rem,calc(100vh-4.4rem))]',
     Visual: lazy(() => import('./DataCentricVisual')),
   },
   tschalzev2025unreflected: {

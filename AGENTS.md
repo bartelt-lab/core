@@ -226,6 +226,7 @@ scripts/
   grande-example.py    example data of the GRANDE visual on /core-tab (needs numpy)
   tabprep-example.mjs  checks that the example of the TabPrep visual is a typical one
   unreflected-scores.py  checks the scores of the Unreflected Use visual against the PDF
+  datacentric-check.mjs  checks the numbers of the data-centric visual on /core-tab
   replace-video.mjs compress-videos.ps1   video tooling
   brand-guide.mjs brand-kit.mjs palette-figures.mjs print-figures.mjs   print
 
