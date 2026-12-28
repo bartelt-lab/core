@@ -50,8 +50,11 @@ export const PAPER_VISUALS = {
     Visual: lazy(() => import('./DataCentricVisual')),
   },
   tschalzev2025unreflected: {
-    idea: ['Platzhalter', 'Placeholder'],
-    height: 'min-h-[80rem] sm:min-h-[60rem] lg:min-h-[min(40rem,calc(100vh-6rem))]',
+    idea: [
+      'Wer Datensätze ungeprüft übernimmt, kann zu falschen Schlüssen kommen, welches Modell besser ist.',
+      'Taking over datasets unchecked can lead to wrong conclusions about which model is better.',
+    ],
+    height: 'min-h-[93rem] sm:min-h-[77rem] lg:min-h-[min(38.75rem,calc(100vh-4.375rem))]',
     Visual: lazy(() => import('./UnreflectedVisual')),
   },
 }
