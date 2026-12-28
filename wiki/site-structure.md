@@ -70,6 +70,7 @@ How the headers work, and how the jump between shells is animated, is in
 | `/core-robotics` | the laboratories: who, projects, papers | `pages/CoreLabs.jsx` |
 | `/core-tab` | CORE Tab, tabular data. A hub: a table to try, the papers (topic `tabular`) beside the CoreWSP blog post, people, theses, our survey. Its parts are in `components/coretab-hub`, the animations of the papers in `components/coretab` | `pages/CoreTab.jsx` |
 | `/core-tab/blog/<post>` | a blog post of CORE Tab; listed in `data/blogPosts.js` | `pages/blog/*.jsx` |
+| `/paper-animations/<paper id>` | the animation of a paper that is not on CORE Tab; unlisted, opens by its link only ([paper-animations.md](paper-animations.md)) | `pages/PaperAnimation.jsx` |
 | `/dynamo`, `/vial-sort`, `/leader-following` | lab project pages | `pages/*.jsx` |
 | `/ai-team-projects`, `/ai-team-projects/<project>` | the student project programme | `pages/tuc/AiTeamProjects.jsx`, `pages/tuc/projects/*Project.jsx` |
 | `/compute-cluster` | the GenAI cluster | `pages/ComputeCluster.jsx` |

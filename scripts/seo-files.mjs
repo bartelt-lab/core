@@ -1,7 +1,7 @@
 /**
  * Generate the machine-readable entry points into dist/:
  *   robots.txt    — crawl policy + sitemap pointer
- *   sitemap.xml   — every indexable route (aliases excluded)
+ *   sitemap.xml   — every indexable route (aliases and unlisted pages excluded)
  *   llms.txt      — a plain-markdown index for LLM agents
  *   og-image.png  — 1200x630 social card, derived from the network hero
  *
@@ -146,7 +146,7 @@ async function main() {
     await mkdir(DIST, { recursive: true })
     const dates = lastmodBySource()
 
-    const aliases = routes.length - indexableRoutes.length
+    const left = routes.length - indexableRoutes.length
 
     await writeFile(path.join(DIST, 'robots.txt'), buildRobots(), 'utf8')
     await writeFile(path.join(DIST, 'sitemap.xml'), buildSitemap(dates), 'utf8')
@@ -155,7 +155,7 @@ async function main() {
 
     console.log(
         `SEO files: robots.txt, llms.txt, og-image.png, ` +
-            `sitemap.xml (${indexableRoutes.length} URLs, ${aliases} alias${aliases === 1 ? '' : 'es'} excluded)`,
+            `sitemap.xml (${indexableRoutes.length} URLs, ${left} aliases and unlisted pages excluded)`,
     )
 }
 

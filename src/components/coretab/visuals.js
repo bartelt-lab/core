@@ -1,6 +1,6 @@
 import { lazy } from 'react'
 
-// Papers whose main idea has an interactive picture on /core-tab, by paper id.
+// Papers whose main idea has an interactive picture, by paper id.
 //   idea    the main idea in one sentence, [German, English]; it is on the page
 //           before the picture is loaded
 //   height  about how tall it is on a phone, a tablet and a wide screen, kept
@@ -62,5 +62,14 @@ export const PAPER_VISUALS = {
     ],
     height: 'min-h-[93rem] sm:min-h-[77rem] lg:min-h-[min(38.75rem,calc(100vh-4.375rem))]',
     Visual: lazy(() => import('./UnreflectedVisual')),
+  },
+  // Not on /core-tab; see "A paper that is not on CORE Tab" in wiki/paper-animations.md.
+  sesterhenn2025trove: {
+    idea: [
+      'Bei gleich vielen Versuchen löst das getestete Sprachmodell ohne eigene Werkzeuge fast genauso viele Mathe-Aufgaben.',
+      'Given equally many attempts, the tested language model solves almost as many math tasks without tools of its own.',
+    ],
+    height: 'min-h-[70rem] sm:min-h-[57rem] lg:min-h-[min(41rem,calc(100vh-4.2rem))]',
+    Visual: lazy(() => import('./TroveVisual')),
   },
 }

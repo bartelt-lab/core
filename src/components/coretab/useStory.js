@@ -32,8 +32,8 @@ const leave = (id) => {
 // milliseconds at normal speed. It starts when most of the stage is on screen
 // (or most of a window that is shorter), holds when less than half of it is
 // left, and begins again if the visitor leaves before the end. Under reduced
-// motion it is 1 from the start and nothing moves. In a window that was opened
-// for it, less of the stage is enough, since on a phone the paper's title comes
+// motion it is 1 from the start and nothing moves. In a window or on a page that
+// was opened for it (`data-opened`), less of the stage is enough, since on a phone the paper's title comes
 // first, and scrolling away only holds it.
 //   ref      put it on the stage
 //   running  it is moving right now
@@ -51,7 +51,7 @@ const useStory = (duration) => {
   const running = visible && !paused && !done && playing === id
 
   useEffect(() => {
-    const opened = Boolean(ref.current.closest('[role="dialog"]'))
+    const opened = Boolean(ref.current.closest('[role="dialog"], [data-opened]'))
     const enough = opened ? 0.4 : 0.85
     const observer = new IntersectionObserver(
       ([entry]) => {

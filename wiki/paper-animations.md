@@ -2,7 +2,8 @@
 
 A paper on `/core-tab` can have an animation: ten to forty seconds that show its
 main idea, then one control to try it. It opens in a window over the page when a
-visitor picks the paper from the list. This page is what you, or your agent, need
+visitor picks the paper from the list. A paper that is not about tables can have one
+on a page of its own. This page is what you, or your agent, need
 to know to build one. The two briefs at the end are ready to paste.
 
 An animation speaks for the authors in public. That it is true matters more than
@@ -122,9 +123,8 @@ To add one:
 
 1. The paper needs its file in `src/data/papers` with the topic `tabular` and an
    entry in `src/data/coreTabPapers.js` ([editing-content.md](editing-content.md)).
-   Its `name` there must not be part of another paper's row. If the paper is not
-   about tables, ask first whether it belongs on this page: the topic also changes
-   the filter on `/publications`.
+   Its `name` there must not be part of another paper's row. A paper that is not
+   about tables does not go there; see the next section.
 2. Write `src/components/coretab/<Name>Visual.jsx`. It gets `paper` and `idea`.
    Data goes in a file beside it that starts with the same name.
 3. List it in `visuals.js`: `idea` in one sentence of about 14 words,
@@ -159,6 +159,17 @@ Rules for the component:
   its place. A picture has `role="img"` and an `aria-label` in both languages; no
   `<title>` in SVG.
 
+### A paper that is not on CORE Tab
+
+`/core-tab` is for papers about tables, and the topic `tabular` also changes the
+filter on `/publications`. Any other paper gets its animation on a page of its own,
+`/paper-animations/<paper id>` (`src/pages/PaperAnimation.jsx`). Write the component
+and list it in `visuals.js` as above; leave the topic, `coreTabPapers.js` and
+`PaperThumb.jsx` alone. Then add the address to `src/routes.js`. With
+`unlisted: true` it opens for people who have the link, and stays out of the menus,
+the sitemap and search engines. TroVE (`sesterhenn2025trove`) is one. The page is
+public all the same, so the author's OK comes first.
+
 ## The check
 
 With the dev server running:
@@ -188,7 +199,7 @@ height must stay the same. Then `npm run lint` and `npm run build`.
 Use a strong model. Give it a branch of its own, the PDF, and this text:
 
 ```
-Build the animation for the paper <paper id> on /core-tab of this repository.
+Build the animation for the paper <paper id> in this repository.
 The PDF is at <path>.
 
 Read AGENTS.md and wiki/paper-animations.md first and follow its order of work:
@@ -200,8 +211,8 @@ say why: <your idea, or "none">.
 Open two or three of the existing animations and make yours clearly different.
 Change only your own component, files beside it with the same first word, your
 entry in visuals.js, your drawing in PaperThumb.jsx, a script in scripts/ with
-its line in AGENTS.md, and your proof file; if the paper is not on /core-tab yet,
-also its topic in src/data/papers and its entry in coreTabPapers.js. If a shared
+its line in AGENTS.md, and your proof file; if the paper has no place yet, also
+what the guide says it needs for /core-tab or for a page of its own. If a shared
 file stops you, say so.
 
 You are done when scripts/check-paper-animation.mjs, npm run lint and
@@ -221,7 +232,7 @@ into the repository); where the claim list and the best captures are.
 A new agent, at least as strong, that has not seen the builder's reasoning:
 
 ```
-Review the animation for the paper <paper id> on /core-tab of this repository.
+Review the animation for the paper <paper id> in this repository.
 You did not build it. Assume nothing in it is right. The PDF is at <path>.
 
 Order matters, so that the builder's notes do not steer you:

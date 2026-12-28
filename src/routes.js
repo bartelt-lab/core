@@ -22,6 +22,9 @@
  *   canonical    optional — this path is an alias; point crawlers at that path
  *                instead, and leave it out of the sitemap
  *   image        optional — og:image override, as a /public path
+ *   unlisted     optional — for people who have the link only: prerendered, but
+ *                not in the sitemap or llms.txt, and search engines are told to
+ *                leave it out
  */
 
 import { blogPosts } from './data/blogPosts.js'
@@ -392,10 +395,19 @@ export const routes = [
     description:
       'CORE Cluj: the researchers of the CORE Network at Babeș-Bolyai University in Cluj-Napoca. Their research in autonomous driving, simulation and machine learning, the Robotics Club for students, and who to contact.',
   },
+  // Reached only by its link: the paper is not about tables, so not on /core-tab.
+  {
+    path: '/paper-animations/sesterhenn2025trove',
+    source: 'src/components/coretab/TroveVisual.jsx',
+    title: 'A Compute-Matched Re-Evaluation of TroVE on MATH | CORE',
+    description:
+      'A short animation of the paper by Tobias Sesterhenn, Ian Berlot-Attwell, Janis Zenkner and Christian Bartelt, ICML 2025 (AI4MATH Workshop).',
+    unlisted: true,
+  },
 ]
 
-/** Routes that belong in the sitemap: everything that is not an alias. */
-export const indexableRoutes = routes.filter((route) => !route.canonical)
+/** Routes that belong in the sitemap: everything that is neither an alias nor unlisted. */
+export const indexableRoutes = routes.filter((route) => !route.canonical && !route.unlisted)
 
 const byPath = new Map(routes.map((route) => [route.path, route]))
 

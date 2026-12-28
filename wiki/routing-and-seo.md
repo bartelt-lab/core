@@ -43,6 +43,11 @@ Node.
 ships with the default title, is not prerendered and never reaches the
 sitemap.** It stays invisible to everything but a person with the link.
 
+For a page that only people with the link should find, add an entry with
+`unlisted: true`: it is prerendered and has its own title, but it is left out of
+the sitemap and `llms.txt` and tells search engines to leave it out. It is not
+secret; anyone with the link can open it.
+
 A page built from the `components/tuc/ui.jsx` blocks but shown on the network
 site needs the `UnderNavbar` wrapper in `App.jsx`, or the floating navbar
 covers its top.

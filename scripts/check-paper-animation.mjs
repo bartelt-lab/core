@@ -1,7 +1,8 @@
 /**
  * Checks the animation of a paper on /core-tab the way a visitor meets it:
  * opened from the list, in its window, at laptop, tablet and phone sizes, and
- * once more with the system's setting for less motion.
+ * once more with the system's setting for less motion. A paper that is not on
+ * /core-tab is opened on its own page, /paper-animations/<paper id>.
  *
  *   npm run dev                                          (in another terminal)
  *   node scripts/check-paper-animation.mjs <paper id> [address, default http://localhost:5173]
@@ -18,10 +19,12 @@ import os from 'node:os'
 import path from 'node:path'
 import { chromium } from 'playwright'
 import { coreTabPapers } from '../src/data/coreTabPapers.js'
+import { routes } from '../src/routes.js'
 
 const [id, base = 'http://localhost:5173'] = process.argv.slice(2)
-if (!coreTabPapers[id]) {
-  console.error(`Usage: node scripts/check-paper-animation.mjs <paper id> [address]\nPapers: ${Object.keys(coreTabPapers).join(', ')}`)
+const listed = coreTabPapers[id]
+if (!listed && !routes.some(({ path: address }) => address === `/paper-animations/${id}`)) {
+  console.error(`Usage: node scripts/check-paper-animation.mjs <paper id> [address]\nPapers: ${Object.keys(coreTabPapers).join(', ')}, or one with its own page in src/routes.js`)
   process.exit(1)
 }
 const out = mkdtempSync(path.join(os.tmpdir(), `${id}-`))
@@ -53,17 +56,19 @@ const open = async ({ width, height, language, theme, still }) => {
   const failed = []
   page.on('pageerror', (error) => errors.push(error.message))
   page.on('requestfailed', (request) => failed.push(`${request.url()} ${request.failure()?.errorText}`))
-  await page.goto(`${base}/core-tab`, { waitUntil: 'networkidle' })
+  await page.goto(`${base}${listed ? '/core-tab' : `/paper-animations/${id}`}`, { waitUntil: 'networkidle' })
   const button = page.locator('button', { hasText: new RegExp(`^${language}$`) }).first()
   await button.waitFor({ state: 'attached', timeout: 10000 }).catch(async () => {
     const shown = await page.evaluate(() => document.body.innerText.trim().slice(0, 200))
     throw new Error(`the page did not come up: ${[...errors, ...failed].join('; ') || 'no error reported'}; it shows "${shown}"`)
   })
   await button.evaluate((element) => element.click())
-  const row = page.getByRole('button').filter({ hasText: coreTabPapers[id].name }).first()
-  await row.scrollIntoViewIfNeeded()
-  await row.click()
-  const preview = page.locator(`[role=dialog] [data-paper-visual=${id}]`)
+  if (listed) {
+    const row = page.getByRole('button').filter({ hasText: listed.name }).first()
+    await row.scrollIntoViewIfNeeded()
+    await row.click()
+  }
+  const preview = page.locator(`${listed ? '[role=dialog] ' : ''}[data-paper-visual=${id}]`)
   await preview.locator('[data-stage]').waitFor({ timeout: 8000 })
   return { page, preview, errors }
 }
@@ -137,7 +142,7 @@ const measure = (preview) => preview.evaluate((root) => {
   while (walker.nextNode()) {
     const node = walker.currentNode
     const element = node.parentElement
-    if (!node.data.trim() || element.closest('svg, .sr-only') || !shown(element)) continue
+    if (!node.data.trim() || element.closest('svg, .sr-only, p[aria-hidden=true]') || !shown(element)) continue
     const range = document.createRange()
     range.selectNodeContents(node)
     for (const line of range.getClientRects()) lines.push({ text: node.data.trim(), ...cut(element, line) })
@@ -147,7 +152,7 @@ const measure = (preview) => preview.evaluate((root) => {
     if (a.text !== b.text && Math.min(a.right, b.right) - Math.max(a.left, b.left) > 3 && Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) > 3) covered.add(`"${a.text}" and "${b.text}"`)
   }))
   const scroller = root.closest('.overflow-y-auto')
-  return { covered: [...covered], smallest, scrolls: scroller.scrollHeight - scroller.clientHeight, wider: document.documentElement.scrollWidth - window.innerWidth }
+  return { covered: [...covered], smallest, scrolls: scroller ? scroller.scrollHeight - scroller.clientHeight : root.offsetHeight - window.innerHeight, wider: document.documentElement.scrollWidth - window.innerWidth }
 })
 
 const nameOf = ({ width, height, language, theme, still }) => `${width}x${height}-${language}-${theme}${still ? '-less-motion' : ''}`
@@ -163,6 +168,7 @@ const check = async (view) => {
     // Pictures of the whole story beside the measuring.
     let going = true
     const pictures = (async () => {
+      await page.waitForTimeout(300)
       for (let number = 1; going; number += 1) {
         await height()
         await page.screenshot({ path: path.join(out, `${name}-story-${String(number).padStart(2, '0')}.png`) })

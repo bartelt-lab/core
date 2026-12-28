@@ -58,7 +58,7 @@ const SeoHead = () => {
             <meta name="twitter:description" content={description} />
             <meta name="twitter:image" content={image} />
 
-            {!meta && <meta name="robots" content="noindex" />}
+            {(!meta || meta.unlisted) && <meta name="robots" content="noindex" />}
         </>
     )
 }
