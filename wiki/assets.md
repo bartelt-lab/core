@@ -51,10 +51,10 @@ only for the one always-visible top-of-page hero (`HeroVideo`), and even there u
 
 ## Image pipeline — `npm run optimize-images`
 
-`scripts/optimize-images.mjs` (uses `sharp`) walks `public/`, converts PNG/JPEG **larger than
-250 KB** to WebP (quality 80) at a sensible max width, deletes the originals, and rewrites every
+`scripts/optimize-images.mjs` (uses `sharp`) walks `public/`, converts every PNG/JPEG to WebP
+(quality 80) at a sensible max width unless that makes the file larger, deletes the originals, and rewrites every
 reference to them across `src/`, `public/data/*.json`, and `index.html`. It is **idempotent** —
-re-running only touches new oversized assets.
+re-running only touches new assets.
 
 - Max width by location: `members/` → 600 px, `logos/` → 500 px, everything else → 1600 px
   (tune in `widthFor()`).
