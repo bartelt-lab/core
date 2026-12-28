@@ -183,7 +183,7 @@ const HumanAwarenessDetection = () => {
                     className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white/85 px-4 py-2 text-[11px] font-bold uppercase tracking-[0.18em] text-slate-600 shadow-sm backdrop-blur transition hover:border-primary-200 hover:text-primary-700"
                 >
                     <FaArrowLeft className="h-3 w-3" aria-hidden="true" />
-                    {pick('AI Team Projects', 'KI-Teamprojekte')}
+                    {pick('AI Team Projects', 'AI-Team-Projekte')}
                 </Link>
 
                 <div className="mt-5 grid gap-7 lg:grid-cols-[0.92fr_1.08fr] lg:items-start">
@@ -191,7 +191,7 @@ const HumanAwarenessDetection = () => {
                         <div className="mb-4 flex flex-wrap items-center gap-3">
                             <span className="h-2.5 w-2.5 rounded-full bg-primary-600 shadow-[0_0_0_5px_rgba(22,163,74,0.12)]" />
                             <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-primary-700">
-                                {pick('AI Team Project / Human-robot interaction', 'KI-Teamprojekt / Mensch-Roboter-Interaktion')}
+                                {pick('AI Team Project / Human-robot interaction', 'AI-Team-Projekt / Mensch-Roboter-Interaktion')}
                             </p>
                             <span className="rounded-full bg-primary-700 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.14em] text-white">
                                 {pick('Coming next semester', 'Ab nächstem Semester')}

@@ -374,9 +374,9 @@ const ProjectLayout = ({
             {/* Other projects, then back to the catalogue. */}
             <div className={`container mx-auto px-4 ${compact ? 'py-8' : 'py-12'} border-t border-slate-100`}>
                 {siblings.length > 0 && (
-                    <nav aria-label={pick('Other AI Team Projects', 'Weitere KI-Teamprojekte')} className="mx-auto mb-8 max-w-5xl">
+                    <nav aria-label={pick('Other AI Team Projects', 'Weitere AI-Team-Projekte')} className="mx-auto mb-8 max-w-5xl">
                         <h2 className="mb-4 text-center text-xs font-bold uppercase tracking-[0.18em] text-slate-500">
-                            {pick('Other AI Team Projects', 'Weitere KI-Teamprojekte')}
+                            {pick('Other AI Team Projects', 'Weitere AI-Team-Projekte')}
                         </h2>
                         <ul className="flex flex-wrap justify-center gap-2">
                             {siblings.map((project) => (

@@ -117,11 +117,11 @@ const FastMileProject = () => {
             className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white/85 px-4 py-2 text-[11px] font-bold uppercase tracking-[0.18em] text-slate-600 shadow-sm backdrop-blur transition hover:border-primary-200 hover:text-primary-700"
           >
             <FiArrowLeft className="h-3 w-3" aria-hidden="true" />
-            {pick('AI Team Projects', 'KI-Teamprojekte')}
+            {pick('AI Team Projects', 'AI-Team-Projekte')}
           </Link>
 
           <p className="mt-7 text-[11px] font-bold uppercase tracking-[0.18em] text-primary-700">
-            {pick('AI Team Project / Intermodal mobility', 'KI-Teamprojekt / Intermodale Mobilität')}
+            {pick('AI Team Project / Intermodal mobility', 'AI-Team-Projekt / Intermodale Mobilität')}
           </p>
           <h1 className="mt-4 max-w-4xl font-heading text-4xl font-black leading-[1.04] tracking-tight text-slate-950 sm:text-5xl">
             FastMile
@@ -390,7 +390,7 @@ const FastMileProject = () => {
             to="/ai-team-projects"
             className="inline-flex items-center gap-2 rounded-full bg-slate-950 px-5 py-3 text-sm font-bold text-white transition hover:bg-slate-800"
           >
-            {pick('Explore all AI Team Projects', 'Alle KI-Teamprojekte ansehen')}
+            {pick('Explore all AI Team Projects', 'Alle AI-Team-Projekte ansehen')}
             <FiArrowRight className="h-4 w-4" aria-hidden="true" />
           </Link>
         </section>

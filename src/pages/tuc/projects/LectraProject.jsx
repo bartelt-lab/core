@@ -34,12 +34,12 @@ const LectraProject = () => {
         <div className="mx-auto max-w-6xl">
           <Link to="/ai-team-projects" className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white/85 px-4 py-2 text-[11px] font-bold uppercase tracking-[0.18em] text-slate-600 shadow-sm backdrop-blur transition hover:border-primary-200 hover:text-primary-700">
             <FiArrowLeft className="h-3 w-3" aria-hidden="true" />
-            {pick('AI Team Projects', 'KI-Teamprojekte')}
+            {pick('AI Team Projects', 'AI-Team-Projekte')}
           </Link>
 
           <div className="mt-7 grid gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
             <div>
-              <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-primary-700">{pick('AI Team Project / Learning technology', 'KI-Teamprojekt / Lerntechnologie')}</p>
+              <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-primary-700">{pick('AI Team Project / Learning technology', 'AI-Team-Projekt / Lerntechnologie')}</p>
               <h1 className="mt-4 max-w-2xl font-heading text-4xl font-black leading-[1.04] tracking-tight text-slate-950 sm:text-5xl">
                 LECTRA
                 <span className="mt-2 block text-xl font-semibold leading-tight text-slate-600 sm:text-2xl">{pick('LLM-Enhanced Course Teaching and Retrieval Assistant', 'LLM-gestützter Assistent für Lehre und Kursmaterialrecherche')}</span>
@@ -88,7 +88,7 @@ const LectraProject = () => {
 
         <section className="rounded-3xl border border-slate-200 bg-slate-50 p-6 sm:p-9"><p className="text-[11px] font-bold uppercase tracking-[0.18em] text-primary-700">{pick('What the demonstrator must cover', 'Was der Demonstrator abdecken muss')}</p><div className="mt-6 grid gap-x-8 gap-y-4 md:grid-cols-2">{scope.map((item) => <div key={item} className="flex gap-3 text-sm leading-6 text-slate-700"><FiCheckCircle className="mt-0.5 h-4 w-4 shrink-0 text-primary-600" aria-hidden="true" />{item}</div>)}</div></section>
 
-        <section className="rounded-3xl bg-slate-950 px-6 py-9 text-white sm:px-9"><p className="text-[11px] font-bold uppercase tracking-[0.18em] text-primary-300">{pick('Final demonstration', 'Abschlussdemonstration')}</p><p className="mt-4 max-w-4xl text-xl font-semibold leading-8 text-slate-100">{pick('A student opens lecture material and a related notebook, follows references from the chat, requests a simpler explanation and examples, answers a generated question, receives targeted feedback, and sees an adaptive follow-up recommendation.', 'Eine studentische Person öffnet Vorlesungsmaterial und ein zugehöriges Notebook, folgt Quellenverweisen aus dem Chat, fordert eine einfachere Erklärung und Beispiele an, beantwortet eine generierte Frage, erhält gezieltes Feedback und sieht eine adaptive Folgeempfehlung.')}</p><Link to="/ai-team-projects" className="mt-7 inline-flex items-center gap-2 rounded-full bg-white px-5 py-3 text-sm font-bold text-slate-900 transition hover:bg-primary-50">{pick('Explore all AI Team Projects', 'Alle KI-Teamprojekte ansehen')}<FiArrowRight className="h-4 w-4" aria-hidden="true" /></Link></section>
+        <section className="rounded-3xl bg-slate-950 px-6 py-9 text-white sm:px-9"><p className="text-[11px] font-bold uppercase tracking-[0.18em] text-primary-300">{pick('Final demonstration', 'Abschlussdemonstration')}</p><p className="mt-4 max-w-4xl text-xl font-semibold leading-8 text-slate-100">{pick('A student opens lecture material and a related notebook, follows references from the chat, requests a simpler explanation and examples, answers a generated question, receives targeted feedback, and sees an adaptive follow-up recommendation.', 'Eine studentische Person öffnet Vorlesungsmaterial und ein zugehöriges Notebook, folgt Quellenverweisen aus dem Chat, fordert eine einfachere Erklärung und Beispiele an, beantwortet eine generierte Frage, erhält gezieltes Feedback und sieht eine adaptive Folgeempfehlung.')}</p><Link to="/ai-team-projects" className="mt-7 inline-flex items-center gap-2 rounded-full bg-white px-5 py-3 text-sm font-bold text-slate-900 transition hover:bg-primary-50">{pick('Explore all AI Team Projects', 'Alle AI-Team-Projekte ansehen')}<FiArrowRight className="h-4 w-4" aria-hidden="true" /></Link></section>
 
         <section className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:p-9">
           <div className="grid gap-8 lg:grid-cols-[0.82fr_1.18fr]">
