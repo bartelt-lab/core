@@ -147,10 +147,10 @@ const Lead = memo(({ plain, trove, known, final }) => {
   const lead = trove - plain
   const who = lead > 0 ? 'TroVE' : pick('Without self-made tools', 'Ohne eigene Werkzeuge')
   return (
-    <p className="flex items-baseline justify-center gap-2 text-slate-700">
-      <span className="text-sm font-semibold">{!known ? pick('Lead', 'Vorsprung') : lead ? who : pick('Level', 'Gleichauf')}</span>
+    <p className="flex items-baseline justify-center gap-2 whitespace-nowrap text-sm font-semibold text-slate-700 max-[359px]:gap-1.5 max-[359px]:text-xs">
+      <span>{!known ? pick('Lead', 'Vorsprung') : lead ? who : pick('Level', 'Gleichauf')}</span>
       <strong className={`text-[1.75rem] font-bold tabular-nums leading-8 ${final ? 'text-sky-700 dark:text-sky-300' : 'text-slate-950'}`}>{!known ? '–' : lead ? `+${Math.abs(lead)}` : '0'}</strong>
-      <span className="text-sm font-semibold">{Math.abs(lead) === 1 ? pick('point', 'Punkt') : pick('points', 'Punkte')}</span>
+      <span>{Math.abs(lead) === 1 ? pick('point', 'Punkt') : pick('points', 'Punkte')}</span>
     </p>
   )
 })
