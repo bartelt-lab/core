@@ -29,8 +29,11 @@ export const PAPER_VISUALS = {
     Visual: lazy(() => import('./TabPrepVisual')),
   },
   herre2026metafeatures: {
-    idea: ['Platzhalter', 'Placeholder'],
-    height: 'min-h-[80rem] sm:min-h-[60rem] lg:min-h-[min(40rem,calc(100vh-6rem))]',
+    idea: [
+      'Auf 51 Datensätzen hängen nur 2 von 544 Eigenschaften robust mit Modellunterschieden zusammen.',
+      'On 51 datasets, only 2 of 544 properties are robustly linked to model differences.',
+    ],
+    height: 'min-h-[92rem] sm:min-h-[72rem] lg:min-h-[min(44rem,calc(100vh-5.75rem))]',
     Visual: lazy(() => import('./MetaFeaturesVisual')),
   },
 }
