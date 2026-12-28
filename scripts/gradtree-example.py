@@ -199,6 +199,9 @@ def as_tree(frame):
 
 
 STARTS, FRAMES = 12, 40
+# The first twelve seeds, none left out. Seed 4 is moved up to third place, so
+# that a start that fails is seen early on the page.
+SEEDS = [0, 1, 4, 2, 3, *range(5, STARTS)]
 
 
 def up(v):
@@ -216,7 +219,7 @@ def record():
         print(f'greedy depth {d}:', errors(greedy(x, y, d), x, y), 'wrong')
     print('greedy tree', tree, 'optimum for depth 2:', best_depth2(x, y))
     runs, ends = [], []
-    for seed in range(STARTS):
+    for number, seed in enumerate(SEEDS, 1):
         frames, losses, best = train(x, y, seed, steps=600)
         # More frames early on, where the lines move most.
         at = sorted({round(best * (k / (FRAMES - 1)) ** 1.7) for k in range(FRAMES)})
@@ -224,7 +227,7 @@ def record():
                for f, t, leaf in (frames[i] for i in at)]
         runs.append(run)
         ends.append(errors(as_tree(frames[best]), x, y))
-        print(f'start {seed + 1}: step {best}, loss {losses[0]:.3f} -> {losses[best]:.3f}, wrong {errors(as_tree(frames[0]), x, y)} -> {ends[-1]}, frames {len(at)}')
+        print(f'start {number} (seed {seed}): step {best}, loss {losses[0]:.3f} -> {losses[best]:.3f}, wrong {errors(as_tree(frames[0]), x, y)} -> {ends[-1]}, frames {len(at)}')
     thousand = lambda v: int(round(v * 1000))
     cut = lambda n: [n['f'], up(n['t'])]
     greedy_cuts = [cut(tree), cut(tree['hi']), cut(tree['lo'])]
@@ -244,7 +247,8 @@ export const POINTS = {dump([[thousand(a), thousand(b), int(c)] for (a, b), c in
 export const GREEDY = {dump(greedy_cuts)}
 
 // Gradient descent on the whole tree at once, in the manner of GradTree (hard
-// cuts, straight-through gradients), from the first {STARTS} random starts. Each
+// cuts, straight-through gradients), from the first {STARTS} random starts; the fifth
+// is moved up to third place, so that a start that fails is seen early. Each
 // row is one start up to its lowest loss, each entry one recorded moment:
 // [features as 3 bits, threshold, threshold, threshold, leaf classes as 4 bits],
 // leaves in the order of the cuts, at or above the threshold first.
