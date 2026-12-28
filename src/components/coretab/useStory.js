@@ -5,8 +5,8 @@ import { useReducedMotion } from 'framer-motion'
 const NAVBAR = 80
 
 // Playback of a paper visual. `progress` runs from 0 to 1 over `duration`
-// milliseconds. It starts when the whole stage is on screen (or fills a window
-// that is shorter), holds when less than half of it is left, and begins again if
+// milliseconds. It starts when most of the stage is on screen (or most of a
+// window that is shorter), holds when less than half of it is left, and begins again if
 // the visitor leaves before the end. Under reduced motion it is 1 from the start
 // and nothing moves.
 //   ref      put it on the stage (VisualFrame does)
@@ -26,7 +26,7 @@ const useStory = (duration) => {
       ([entry]) => {
         const room = entry.rootBounds?.height ?? window.innerHeight - NAVBAR
         const share = entry.intersectionRect.height / Math.min(entry.boundingClientRect.height, room)
-        if (share >= 0.97) setVisible(true)
+        if (share >= 0.85) setVisible(true)
         else if (share < 0.5) setVisible(false)
         if (share === 0) setTime((current) => (current < duration ? 0 : current))
       },
