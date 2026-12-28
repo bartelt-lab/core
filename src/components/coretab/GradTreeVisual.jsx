@@ -254,7 +254,7 @@ const Tile = memo(({ start, value, known, current, live, onPlay }) => {
           `Start ${start + 1}: ${count} falsch${failed ? ', schlechter als Schritt für Schritt' : ''}. Beim Lernen zusehen.`,
         )}
         onClick={() => onPlay(start)}
-        className={`flex h-10 w-full items-center justify-center rounded-md border-2 text-base font-bold tabular-nums hover:border-primary-600 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-400 ${
+        className={`flex h-10 w-full items-center justify-center rounded-md lg:h-9 border-2 text-base font-bold tabular-nums hover:border-primary-600 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-400 ${
           known
             ? failed ? 'border-red-400 bg-red-50 text-red-700' : 'border-primary-200 bg-primary-50 text-primary-800'
             : live ? 'border-slate-400 bg-white text-slate-800' : 'border-dashed border-slate-300'
@@ -374,7 +374,7 @@ const GradTreeVisual = ({ paper, idea }) => {
             <div className={`min-w-0 transition-opacity duration-500 motion-reduce:transition-none ${duel ? 'order-last' : ''} ${now < LINES_AT ? 'opacity-40' : ''}`}>
               <TrainedSide start={shown} time={time} appeared={appeared} now={Math.min(now, WAVE)} width={plotWidth} height={plotHeight} />
             </div>
-            <div className="flex min-w-0 flex-col justify-center gap-2.5" style={duel || !beside ? undefined : { gridColumn: 'span 2' }}>
+            <div className="flex min-w-0 flex-col justify-center gap-2" style={duel || !beside ? undefined : { gridColumn: 'span 2' }}>
               <Captions
                 story={story}
                 captions={CAPTIONS}
