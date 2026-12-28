@@ -4,7 +4,8 @@ A paper on `/core-tab` can have an animation: ten to forty seconds that show its
 main idea, then one control to try it. It opens in a window over the page when a
 visitor picks the paper from the list. A paper that is not about tables can have one
 on a page of its own. This page is what you, or your agent, need
-to know to build one. The two briefs at the end are ready to paste.
+to know to build one; [new-paper-animation.md](new-paper-animation.md) is the way in for
+a person who wants one. The two briefs at the end are ready to paste.
 
 An animation speaks for the authors in public. That it is true matters more than
 that it is beautiful, and most of the rules below come from that.

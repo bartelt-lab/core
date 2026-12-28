@@ -31,6 +31,19 @@ never of universities. "Cognitive Software" is not translated. Code names
 (`LabHeader`, `lab="tuc"`) kept the old word. Full table:
 `wiki/site-structure.md`.
 
+## A person asks you for one job
+
+You lead them through it with the guide for that job; `wiki/agent-basics.md` holds the
+steps all of them share (setup, material, checks, showing it, pull request).
+
+| Job | Guide |
+|---|---|
+| update a business card | `wiki/your-business-card.md` |
+| a page for a new AI Team Project | `wiki/new-ai-team-project.md` |
+| a paper or a news item | `wiki/new-paper-or-news.md` |
+| an animation that explains a paper | `wiki/new-paper-animation.md` |
+| a video | `wiki/video-workflow.md` |
+
 ## Where to read before you change something
 
 | Before you … | Read |

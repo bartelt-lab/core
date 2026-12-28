@@ -9,7 +9,7 @@ One React app serves three things:
   AI Team Projects, the compute cluster, news, Join Us;
 - **the group sites**: the TU Clausthal group under `/tuc` and CORE Cluj under
   `/ubb` (the Rostock group has its own site);
-- **CORE Labs**: the laboratories the network runs together, at `/core-labs`.
+- **CORE Labs**: the laboratories the network runs together, at `/core-robotics`.
 
 How these relate, and which page belongs to whom, is in
 [wiki/site-structure.md](wiki/site-structure.md).
@@ -38,7 +38,11 @@ has nothing to do with your change. See
 
 ## Changing content
 
-You do not need to know React to add a person, a paper or a news item:
+The easiest way is to let your coding agent do it with one of the guides listed at the
+top of [CONTRIBUTING.md](CONTRIBUTING.md): business card, AI Team Project page, paper or
+news, paper animation, video.
+
+You do not need to know React to add a person, a paper or a news item yourself:
 [wiki/editing-content.md](wiki/editing-content.md) names the one file to edit
 for each and shows what to write.
 
@@ -75,10 +79,12 @@ of every page.
 | Read | For |
 |---|---|
 | [CONTRIBUTING.md](CONTRIBUTING.md) | how to propose a change: fork, branch, checks, pull request, conventions |
+| [wiki/your-business-card.md](wiki/your-business-card.md), [wiki/new-ai-team-project.md](wiki/new-ai-team-project.md), [wiki/new-paper-or-news.md](wiki/new-paper-or-news.md), [wiki/new-paper-animation.md](wiki/new-paper-animation.md) | one job each, to give to your agent; the steps they share are in [wiki/agent-basics.md](wiki/agent-basics.md) |
 | [PROJECT_CONTEXT.md](PROJECT_CONTEXT.md) | the rules the build enforces, mainly for video |
 | [wiki/site-structure.md](wiki/site-structure.md) | network, groups and labs; every page and its file; the words to use |
 | [wiki/navigation.md](wiki/navigation.md) | the two headers, the menus, the side dots, the animated jump between sites |
 | [wiki/editing-content.md](wiki/editing-content.md) | adding and changing people, papers, news, contacts |
+| [wiki/paper-animations.md](wiki/paper-animations.md) | the animations that explain papers: rules, code, check |
 | [wiki/routing-and-seo.md](wiki/routing-and-seo.md) | adding or moving a page; why and how pages are prerendered |
 | [wiki/dark-mode.md](wiki/dark-mode.md) | how dark mode works and what new UI must do |
 | [wiki/visual-identity.md](wiki/visual-identity.md) | colour, type and shape, and why |

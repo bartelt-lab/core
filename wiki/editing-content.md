@@ -12,6 +12,9 @@ Two things hold everywhere:
 - **A path to a picture starts with `/` and names a file under `public/`:**
   `/members/jane-doe.webp` is `public/members/jane-doe.webp`.
 
+If a coding agent does the work for you, give it the guide for the job instead: the
+list is at the top of [CONTRIBUTING.md](../CONTRIBUTING.md).
+
 When you are done, see [Check and publish](#check-and-publish) at the end.
 
 ## People
@@ -314,7 +317,8 @@ member of ([site-structure.md](site-structure.md)).
 | Lab demonstrations on CORE Labs | `src/data/demonstrations.js` |
 
 A new project page is a new address: it needs a `<Route>` in `App.jsx` and an
-entry in `routes.js` ([routing-and-seo.md](routing-and-seo.md)).
+entry in `routes.js` ([routing-and-seo.md](routing-and-seo.md)). For a student project,
+[new-ai-team-project.md](new-ai-team-project.md) leads through all of it.
 
 ## Pictures and video
 

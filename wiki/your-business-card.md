@@ -36,21 +36,14 @@ both.
 - **Text is written twice, German first:** `['Deutsch', 'English']`. Ask in
   the language the member uses with you, draft the other language yourself,
   and show both for approval.
-- Read `CONTRIBUTING.md` (fork and pull request) and the People and
-  Publications sections of `wiki/editing-content.md` before you start.
+- Read [agent-basics.md](agent-basics.md) (what all guides share) and the
+  People and Publications sections of [editing-content.md](editing-content.md)
+  before you start.
 
 ### 1. Set up
 
-Follow "Once: set up" in `CONTRIBUTING.md`: fork, clone, `npm install`,
-the `upstream` remote. Then start a branch from the current site:
-
-```bash
-git fetch upstream
-git switch -c card-<slug> upstream/main
-```
-
-If the member has write access to `bartelt-lab/core`, cloning it directly
-is fine; still work on a branch and open a pull request.
+Follow "Set up" in [agent-basics.md](agent-basics.md). The branch is
+`card-<slug>`.
 
 ### 2. Find their file
 
@@ -142,7 +135,6 @@ in dark mode, and at phone width. Change what they want changed.
 
 ### 10. Open the pull request
 
-Commit only the files from the steps above, push the branch to the fork,
-and open a pull request against `bartelt-lab/core`, branch `main`, titled
-`Business card: <Name>`. Fill in the form it shows. The PR team reviews
-and merges it; merging publishes the card.
+When the member says so, follow "Open the pull request" in
+[agent-basics.md](agent-basics.md). Commit only the files from the steps above.
+The title is `Business card: <Name>`.

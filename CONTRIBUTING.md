@@ -4,6 +4,26 @@ For members of the network who want to change something on
 <https://www.core-network.ai>: add a paper, update a person, post a news
 item, fix a text, or anything larger.
 
+## The easy way: give a guide to your agent
+
+You do not need to write code or know Git. For these jobs there is a guide that leads
+you and your coding agent (Claude Code, Codex or similar) through all of it. The top of
+each says what to have ready and which sentence to give your agent.
+
+| To … | Give your agent |
+|---|---|
+| update your business card | [wiki/your-business-card.md](wiki/your-business-card.md) |
+| add a page for a new AI Team Project | [wiki/new-ai-team-project.md](wiki/new-ai-team-project.md) |
+| add a paper or a news item | [wiki/new-paper-or-news.md](wiki/new-paper-or-news.md) |
+| add an animation that explains a paper | [wiki/new-paper-animation.md](wiki/new-paper-animation.md) |
+| add a video | [wiki/video-workflow.md](wiki/video-workflow.md) |
+
+For anything else, describe it to your agent in your own words and add: "Follow
+wiki/agent-basics.md in https://github.com/bartelt-lab/core." It holds the steps that
+all guides share.
+
+## Who can change what
+
 There are two ways in, and nothing in between:
 
 - **You have write access to the repository.** You can change anything
@@ -20,9 +40,7 @@ You do not need to know React for content changes.
 for each kind of content and shows what to write.
 
 **Keeping your own entry current** is the commonest change, and it touches
-only your own files. The quickest way: give
-[wiki/your-business-card.md](wiki/your-business-card.md) to your coding
-agent; it asks you what to put on the card and opens the pull request.
+only your own files:
 
 - your business card (bio, research topics, links; Google Scholar and ORCID
   are required): `src/data/people/<your-slug>.js`;
