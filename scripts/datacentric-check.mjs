@@ -37,6 +37,10 @@ console.log('     rank correlation of the averages alone', correlation(AVERAGE.s
 
 check('gap between the averages 13, 9, 11', AVERAGE.steps.map((values) => Math.round(gapOf(values))).join() === '13,9,11', AVERAGE.steps.map((values) => gapOf(values).toFixed(1)).join(' '))
 check('gap grew in 4 of 10', COMPETITIONS.filter(grew).length === 4, COMPETITIONS.filter(grew).map(({ topic }) => topic[1]).join(', '))
+const swaps = COMPETITIONS.map(({ steps }) => MODELS.flatMap((_, a) => MODELS.map((__, b) => (a < b && (steps[0][a] - steps[0][b]) * (steps[1][a] - steps[1][b]) < 0))).filter(Boolean).length)
+check('the order changes in every competition', swaps.every((count) => count > 0), `pairs that swap: ${swaps.join(' ')}`)
+const seven = AVERAGE.steps.map((values) => Math.round(gapOf(values.slice(0, 7))))
+check('without AutoGluon the gaps are 13, 10, 12', seven.join() === '13,10,12', seven.join(' '))
 check('all eight rise on average at both steps', MODELS.every((_, model) => AVERAGE.steps[0][model] < AVERAGE.steps[1][model] && AVERAGE.steps[1][model] < AVERAGE.steps[2][model]))
 check('CatBoost gains least', AVERAGE.steps[1].every((value, model) => value - AVERAGE.steps[0][model] >= AVERAGE.steps[1][0] - AVERAGE.steps[0][0]))
 check('CatBoost 11 points ahead of XGBoost at first', points(AVERAGE.steps[0][0]) - points(AVERAGE.steps[0][1]) === 11)
@@ -44,11 +48,13 @@ check('last step used in 6 of 10', COMPETITIONS.filter(({ adapted }) => adapted)
 const otto = COMPETITIONS[3].steps
 check('Otto: six of eight slip', otto[1].filter((value, model) => value < otto[0][model]).length === 6)
 const deals = COMPETITIONS[6].steps
-check('Transactions: others gain 7 at most', points(Math.max(...deals[1].map((value, model) => (model === 6 ? 0 : value - deals[0][model])))) === 7)
+const gains = deals[1].map((value, model) => value - deals[0][model]).filter((_, model) => model !== 6)
+check('Transactions: four others rise by 1 to 7, three slip', gains.filter((gain) => gain > 0).length === 4 && points(Math.max(...gains)) === 7
+  && points(Math.min(...gains.filter((gain) => gain > 0))) === 1 && gains.filter((gain) => gain < 0).length === 3, gains.map((gain) => (100 * gain).toFixed(1)).join(' '))
 check('Transactions: all but ResNet at 98 or more', deals[2].every((value, model) => model === 5 || value >= 0.98))
 
 COMPETITIONS.forEach(({ topic, result, steps }) => {
-  const known = new Set([...steps.flat().map((value) => place(value).replace('>', '')), topic[1] === 'transactions' ? '7' : '', topic[1] === 'transactions' ? '98' : ''])
+  const known = new Set([...steps.flat().map((value) => place(value).replace('>', '')), ...(topic[1] === 'transactions' ? ['1', '7', '98'] : [])])
   const [german, english] = result.map((text) => (text.match(/\d+/g) ?? []))
   check(`${topic[1]}: numbers in the text`, english.every((number) => known.has(number)) && german.join() === english.join(), english.join(' '))
 })

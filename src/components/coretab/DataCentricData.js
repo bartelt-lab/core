@@ -39,7 +39,7 @@ export const COMPETITIONS = [
     steps: [[0.845, 0.887, 0.896, 0.742, 0.878, 0.724, 0.776, 0.996], [0.842, 0.867, 0.856, 0.751, 0.871, 0.714, 0.777, 0.983], [0.884, 0.922, 0.923, 0.78, 0.878, 0.72, 0.808, 0.995]],
     focus: [2, 7],
     did: ['Viele Spalten zu wenigen verdichtet und ähnliche Zeilen gruppiert.', 'Condensed many columns into a few and grouped similar rows.'],
-    result: ['Sechs der acht fallen etwas zurück. LightGBM legt erst mit dem letzten Schritt zu, von 90 auf 92.', 'Six of the eight slip a little. LightGBM gains only with the last step, from 90 to 92.'],
+    result: ['Sechs der acht fallen etwas zurück, LightGBM von 90 auf 86. Der letzte Schritt hebt es auf 92.', 'Six of the eight slip a little, LightGBM from 90 to 86. The last step lifts it to 92.'],
   },
   {
     name: ['Santander', 'Santander'],
@@ -54,7 +54,7 @@ export const COMPETITIONS = [
     topic: ['Schadensfälle', 'claims'],
     steps: [[0.986, 0.587, 0.499, 0.333, 0.362, 0.301, 0.185, 0.991], [0.996, 0.992, 0.992, 0.992, 0.992, 0.991, 0.996, 0.995]],
     focus: [6, 0],
-    did: ['Kategorien kombiniert und durch ihr typisches Ergebnis ersetzt.', 'Combined categories and replaced them with their typical outcome.'],
+    did: ['Kategorien kombiniert und durch ihr mittleres Ergebnis ersetzt.', 'Combined categories and replaced them with their average outcome.'],
     result: ['Alle acht landen bei 99 oder darüber. GRANDE kam von 19.', 'All eight end at 99 or above. GRANDE came from 19.'],
   },
   {
@@ -62,8 +62,8 @@ export const COMPETITIONS = [
     topic: ['Transaktionen', 'transactions'],
     steps: [[0.495, 0.51, 0.428, 0.408, 0.518, 0.298, 0.496, 0.498], [0.557, 0.521, 0.5, 0.376, 0.499, 0.293, 0.962, 0.531], [0.991, 0.991, 0.99, 0.985, 0.992, 0.346, 0.991, 0.991]],
     focus: [6, 5],
-    did: ['Markiert, welche Werte nur einmal vorkommen.', 'Marked which values occur only once.'],
-    result: ['Das hebt GRANDE von 50 auf 96, die anderen um höchstens 7 Punkte. Mit dem letzten Schritt erreichen alle außer ResNet mindestens 98.', 'This lifts GRANDE from 50 to 96, the others by 7 points at most. With the last step all but ResNet reach at least 98.'],
+    did: ['Markiert, ob ein Wert mehrfach vorkommt und mit welchem Ergebnis.', 'Marked whether a value recurs, and with which outcome.'],
+    result: ['GRANDE steigt von 50 auf 96, vier andere nur um 1 bis 7 Punkte, drei fallen leicht. Mit dem letzten Schritt erreichen alle außer ResNet mindestens 98.', 'GRANDE rises from 50 to 96, four others by only 1 to 7 points, three slip slightly. With the last step all but ResNet reach at least 98.'],
   },
   {
     name: ['Homesite', 'Homesite'],

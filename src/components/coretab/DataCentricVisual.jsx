@@ -11,7 +11,7 @@ import useStory from './useStory'
 const RISE = [0, 1900]
 const DRAW = [[2700, 5700], [10500, 13300]]
 const TRACE = [7000, 9600]
-const TOUR = 14000
+const TOUR = 14200
 const EACH = 1080
 const HOME = TOUR + COMPETITIONS.length * EACH
 const STORY_MS = HOME + 900
@@ -19,19 +19,19 @@ const REPLAY = { rise: [0, 500], draw: [[600, 1900], [2100, 3200]], length: 3200
 
 const CAPTIONS = [
   { from: 0, text: ['Mit gleichen Schritten für jede Tabelle führt CatBoost.', 'With the same steps for every table, CatBoost leads.'] },
-  { from: 3200, text: ['Fachleute berechnen passende neue Spalten. XGBoost holt CatBoost ein.', 'Experts compute new columns for each table. XGBoost draws level.'] },
-  { from: 7000, text: ['CatBoost gewinnt weniger: Es bildet manche solcher Spalten selbst.', 'CatBoost gains less: it builds some such columns itself.'] },
-  { from: 10400, text: ['Nutzen die Spalten auch die neuen Zeilen, steigen alle acht im Mittel.', 'If the columns also use the new rows, all eight rise again on average.'] },
-  { from: TOUR, text: ['Rangkorrelation aller Einzelergebnisse: nur 0,43 (1 = gleiche Folge).', 'Rank correlation over all single results: only 0.43 (1 = same order).'] },
+  { from: 3200, text: ['Fachleute berechnen passende neue Spalten. XGBoost holt CatBoost ein.', 'Experts compute new columns for each table. XGBoost catches CatBoost.'] },
+  { from: 7000, text: ['CatBoost legt weniger zu: Es bildet manche solcher Spalten selbst.', 'CatBoost gains less: it builds some such columns itself.'] },
+  { from: 10400, text: ['Nutzen die Spalten auch Zeilen ohne Antwort, steigen alle acht im Mittel.', 'If the columns also use rows without an answer, all eight rise again on average.'] },
+  { from: TOUR, text: ['In jedem der zehn Wettbewerbe ändert sich die Reihenfolge der Modelle.', 'In each of the ten competitions, the order of the models changes.'] },
   { from: TOUR + 3.3 * EACH, text: ['In 4 von 10 wuchs der Abstand (▲): Nicht alle kamen mit.', 'In 4 of 10 the gap grew (▲): not all models kept up.'] },
-  { from: TOUR + 6.2 * EACH, text: ['Auch feste Tabellen entstanden oft über die Zeit. Anpassen kann helfen.', 'Tables that seem fixed often grew over time. Adapting to that can help.'] },
-  { from: HOME - 300, text: ['Im Mittel rücken die Modelle zusammen. ResNet bleibt zurück.', 'On average the models move closer together. ResNet stays behind.'] },
+  { from: TOUR + 6.2 * EACH, text: ['Auch scheinbar feste Daten wuchsen oft über die Zeit. Anpassen kann helfen.', 'Tables that seem fixed often grew over time. Adapting to that can help.'] },
+  { from: HOME - 300, text: ['Vergleiche nur mit Standardschritten geben also ein verzerrtes Bild der Modelle.', 'So comparisons with standard steps alone give a biased picture of the models.'] },
 ].map(({ from, text }) => ({ at: from / STORY_MS, text }))
 
 // Stands in for them under reduced motion.
 const SUMMARY = [
   'Berechnen Fachleute passende Spalten, holt XGBoost CatBoost ein, das manche solcher Spalten selbst bildet. In 4 von 10 Wettbewerben wuchs der Abstand (▲).',
-  'Once experts compute fitting columns, XGBoost draws level with CatBoost, which builds some such columns itself. In 4 of 10 competitions the gap grew (▲).',
+  'Once experts compute fitting columns, XGBoost catches CatBoost, which builds some such columns itself. In 4 of 10 competitions the gap grew (▲).',
 ]
 const AVERAGE_ANSWER = [
   'CatBoost liegt zuerst 11 Punkte vor XGBoost. Mit Spalten von Fachleuten ist der Vorsprung weg. ResNet bleibt zurück.',
@@ -44,7 +44,7 @@ const FOUND = AVERAGE.steps.map((values) => Math.round(gapOf(values)))
 const HEADS = [
   [['Standard', 'Standard'], ['dieselben wenigen Schritte für jede Tabelle', 'the same few steps for every table']],
   [['Fachleute', 'Experts'], ['berechnen neue Spalten, passend zu jeder Tabelle', 'compute new columns to suit each table']],
-  [['Angepasst', 'Adapted'], ['Spalten nutzen auch die neuen Zeilen (in 6 von 10)', 'columns also use the new rows (in 6 of 10)']],
+  [['Angepasst', 'Adapted'], ['Spalten nutzen auch Zeilen ohne Antwort (in 6 von 10)', 'columns also use rows without an answer (in 6 of 10)']],
 ]
 const UNUSED = [['Nicht genutzt', 'Not used'], ['von den Fachleuten, darum bleiben die Werte gleich', 'by the experts here, so the values stay the same']]
 
@@ -71,7 +71,7 @@ const signed = (value) => (value < 0 ? `−${-value}` : `+${value}`)
 const columnsOf = (width) => {
   const wide = width >= 560
   const left = wide ? 150 : width < 300 ? 44 : 52
-  const right = width - (wide ? 128 : width < 300 ? 98 : 100)
+  const right = width - (wide ? 132 : width < 300 ? 103 : 105)
   return { wide, columns: [left, (left + right) / 2, right] }
 }
 const TOP_VALUE = 1.02
@@ -120,7 +120,7 @@ const spread = (places, space, low, high) => {
   return result
 }
 
-const Chart = ({ width, height, shown, title }) => {
+const Chart = ({ width, height, shown, title, heads }) => {
   const { pick } = useLanguage()
   const { steps, focus, rise, reach, trace, settled } = shown
   const { wide, columns } = columnsOf(width)
@@ -156,7 +156,6 @@ const Chart = ({ width, height, shown, title }) => {
   const calm = settled ? 1 : 0.4
   const drawn = clamp((reach - 1.85) / 0.15) * calm
   const halo = { paintOrder: 'stroke', stroke: 'rgb(var(--bg-white))', strokeWidth: 4, strokeLinejoin: 'round' }
-  const heads = HEADS.map(([name]) => pick(name[1], name[0]))
 
   return (
     <svg
@@ -165,7 +164,7 @@ const Chart = ({ width, height, shown, title }) => {
       viewBox={`0 0 ${width} ${height}`}
       className="block max-w-full text-[12.5px] tabular-nums"
       role="img"
-      aria-label={`${title}. ${heads.map((head, step) => `${head}: ${MODELS.map((name, model) => `${name} ${place(steps[step][model])}`).join(', ')}`).join('. ')}.`}
+      aria-label={`${title}. ${heads.map(([name], step) => `${pick(name[1], name[0])}: ${MODELS.map((name, model) => `${name} ${place(steps[step][model])}`).join(', ')}`).join('. ')}.`}
     >
       {[0.2, 0.4, 0.6, 0.8, 1].map((value) => (
         <g key={value}>
@@ -236,7 +235,7 @@ const Gaps = memo(({ width, gaps, counting }) => {
             className={`absolute bottom-0 flex -translate-x-1/2 items-center whitespace-nowrap text-sm font-bold tabular-nums ${wide ? 'h-full' : 'h-6'} ${counting === step || counting === 3 ? 'text-slate-500' : 'text-slate-950'}`}
             style={{ left: columns[step] }}
           >
-            {value || counting >= 0 ? value : '<1'}{step > 0 && counting < 0 && value > values[0] && ' ▲'}
+            {value || counting >= 0 ? value : '<1'}{step === 1 && counting < 0 && value > values[0] && ' ▲'}
           </span>
         ))}
       </div>
@@ -320,12 +319,12 @@ const Kinds = memo(() => {
 
 const NOTE = {
   short: [
-    'Echte Werte aus Tabelle 13 bis 16; Mittel wie in Abbildung 4, Abstände daraus berechnet. Jeder Wert ist ein einzelner Lauf, kleine Unterschiede können Zufall sein. Zehn gezielt gewählte Kaggle-Wettbewerbe, nicht alle Teilnehmenden sind Fachleute.',
-    'Real values from Tables 13 to 16; averages as in Figure 4, gaps computed from them. Each value is a single run, so small differences may be chance. Ten Kaggle competitions chosen by set criteria; not all participants are experts.',
+    'Echte Werte aus Tabelle 13 bis 16; Mittel wie in Abbildung 4; die Abstände haben wir daraus berechnet. Jeder Wert ist ein einzelner Lauf, kleine Unterschiede können Zufall sein. Zehn nach festen Kriterien gewählte Kaggle-Wettbewerbe, nicht alle Teilnehmenden sind Fachleute.',
+    'Real values from Tables 13 to 16; averages as in Figure 4; we computed the gaps from them. Each value is a single run, so small differences may be chance. Ten Kaggle competitions chosen by set criteria; not all participants are experts.',
   ],
   more: [
-    'Auf Kaggle stellen Unternehmen Daten bereit und viele treten mit Vorhersagen an, hier je über 1.000. Es zählt der Stand am Ende des Wettbewerbs, mit einem Testdatensatz je Wettbewerb. Ein großer Sprung in der Rangliste kann ein kleiner Gewinn an Genauigkeit sein. Alle Modelle sind ausgiebig abgestimmt (100 Versuche, AutoGluon 10 Stunden). Die Lösungen der Fachleute belegten Platz 1 bis 15 und entstanden meist mit Baummodellen. Neue Spalten zu berechnen heißt Feature Engineering. Nutzt man dafür auch die Zeilen, für die eine Vorhersage gesucht ist, ohne ihre Antworten, ist das eine Form von Test-Time Adaptation; sie geht nur, wenn viele neue Zeilen auf einmal kommen und das Modell neu lernen kann. Der mittlere Abstand ist der Unterschied zweier Modelle in Punkten, gemittelt über alle Paare. Die Rangkorrelation 0,43 vergleicht Standard und Fachleute über 70 Einzelergebnisse, ohne AutoGluon. Die Mittelwerte allein tauschen kaum Plätze.',
-    'On Kaggle, companies provide data and many people compete with predictions, here more than 1,000 each time. What counts is the ranking at the end of the competition, with one test set each. A large jump in the ranking can be a small gain in accuracy. All models are extensively tuned (100 trials, AutoGluon 10 hours). The expert solutions placed 1st to 15th and were mostly built with tree models. Computing new columns is called feature engineering. Using the rows to predict for this as well, without their answers, is a form of test-time adaptation; it needs many new rows at once and a model that can be trained again. The average gap is the difference between two models in points, averaged over all pairs. The rank correlation of 0.43 compares standard and expert preparation over 70 single results, without AutoGluon. The averages alone hardly swap places.',
+    'Auf Kaggle stellen Unternehmen Daten bereit und viele treten mit Vorhersagen an, hier je über 1.000. Es zählt der Stand am Ende des Wettbewerbs, mit einem Testdatensatz je Wettbewerb. Ein großer Sprung in der Rangliste kann ein kleiner Gewinn an Genauigkeit sein. Alle Modelle sind ausgiebig abgestimmt (100 Versuche, AutoGluon 10 Stunden). Die Lösungen der Fachleute belegten Platz 1 bis 15 und entstanden meist mit Baummodellen. Neue Spalten zu berechnen heißt Feature Engineering. Nutzt man dafür auch die Zeilen, für die eine Vorhersage gesucht ist, ohne ihre Antworten, ist das eine Form von Test-Time Adaptation; sie geht nur, wenn viele neue Zeilen auf einmal kommen und das Modell neu lernen kann. AutoGluon bereitet die Daten in Schritt 1 selbst auf; ohne AutoGluon wären die Abstände 13, 10 und 12. Der mittlere Abstand ist der Unterschied zweier Modelle in Punkten, gemittelt über alle Paare. Die Rangkorrelation 0,43 vergleicht Standard und Fachleute über 70 Einzelergebnisse, ohne AutoGluon; 1 hieße gleiche Folge, und auch die Höhe der Wettbewerbe spielt hinein. Die Mittelwerte allein tauschen kaum Plätze.',
+    'On Kaggle, companies provide data and many people compete with predictions, here more than 1,000 each time. What counts is the ranking at the end of the competition, with one test set each. A large jump in the ranking can be a small gain in accuracy. All models are extensively tuned (100 trials, AutoGluon 10 hours). The expert solutions placed 1st to 15th and were mostly built with tree models. Computing new columns is called feature engineering. Using the rows to predict for this as well, without their answers, is a form of test-time adaptation; it needs many new rows at once and a model that can be trained again. AutoGluon prepares the data itself in step 1; without it the gaps would be 13, 10 and 12. The average gap is the difference between two models in points, averaged over all pairs. The rank correlation of 0.43 compares standard and expert preparation over 70 single results, without AutoGluon; 1 would mean the same order, and how high each competition’s results lie plays into it as well. The averages alone hardly swap places.',
   ],
 }
 
@@ -372,6 +371,7 @@ const DataCentricVisual = ({ paper, idea }) => {
     setTrial({ chosen: index, time: still ? REPLAY.length : 0 })
   }, [finish, still])
 
+  const answer = chosen !== null && <Answer index={chosen} />
   const now = still ? STORY_MS : progress * STORY_MS
   const told = storyAt(now)
   const picked = chosen === 'average' ? AVERAGE : COMPETITIONS[chosen]
@@ -412,12 +412,12 @@ const DataCentricVisual = ({ paper, idea }) => {
         <div className="lg:col-start-2 lg:row-start-1 lg:flex lg:flex-col lg:justify-between lg:gap-1.5">
           {still ? (
             <div className={`grid ${TEXT}`}>
-              <p className={`col-start-1 row-start-1 ${chosen === null ? '' : 'invisible'}`}>{pick(SUMMARY[1], SUMMARY[0])}</p>
-              <div aria-hidden="true" className="invisible col-start-1 row-start-1">{LONGEST}</div>
-              <div aria-live="polite" className="col-start-1 row-start-1">{chosen !== null && <Answer index={chosen} />}</div>
+              <p className={`col-start-1 row-start-1 ${chosen === null || !beside ? '' : 'invisible'}`}>{pick(SUMMARY[1], SUMMARY[0])}</p>
+              {beside && <div aria-hidden="true" className="invisible col-start-1 row-start-1">{LONGEST}</div>}
+              {beside && <div aria-live="polite" className="col-start-1 row-start-1">{answer}</div>}
             </div>
           ) : (
-            <Captions story={story} captions={CAPTIONS} answer={chosen !== null && <Answer index={chosen} />} longest={LONGEST} className={TEXT} />
+            <Captions story={story} captions={CAPTIONS} answer={beside && answer} longest={beside && LONGEST} className={TEXT} />
           )}
           {beside && <Choice active={view ?? -1} chosen={chosen} seen={touring ? view + 1 : now < TOUR ? 0 : COMPETITIONS.length} onPick={choose} />}
         </div>
@@ -439,11 +439,19 @@ const DataCentricVisual = ({ paper, idea }) => {
                 </div>
               ))}
             </div>
-            <Chart width={width} height={height} shown={shown} title={where} />
+            <Chart width={width} height={height} shown={shown} title={where} heads={heads} />
             <Gaps width={width} gaps={gaps.join()} counting={shown.settled ? counting : 3} />
           </div>
         </div>
 
+        {/* Stacked, the answer stands with the buttons: up at the captions it would
+            be off the screen. */}
+        {!beside && (
+          <div className="grid">
+            <div aria-hidden="true" className="invisible col-start-1 row-start-1">{LONGEST}</div>
+            <div aria-live="polite" className="col-start-1 row-start-1 self-end">{answer}</div>
+          </div>
+        )}
         {!beside && <Choice active={view ?? -1} chosen={chosen} seen={touring ? view + 1 : now < TOUR ? 0 : COMPETITIONS.length} onPick={choose} />}
         <Playback story={story} className="lg:col-start-2 lg:row-start-2 lg:self-start" />
         <DataNote {...NOTE} className="lg:col-start-1 lg:row-start-2" />
