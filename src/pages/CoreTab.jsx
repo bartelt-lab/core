@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import ChurnTable from '../components/coretab-hub/ChurnTable'
 import PapersAndBlog from '../components/coretab-hub/PapersAndBlog'
 import SurveyTree from '../components/coretab-hub/SurveyTree'
@@ -42,6 +43,12 @@ const people = [...new Set([...authorsOf(papers), ...surveyAuthors])].map(getMem
 
 const CoreTab = () => {
   const { pick } = useLanguage()
+  // Counts the visits from "How it was built": each one lights up the post.
+  const [visits, setVisits] = useState(0)
+  const showPost = (event) => {
+    event.preventDefault()
+    setVisits((count) => count + 1)
+  }
 
   return (
     <div className="min-h-screen bg-white text-slate-700">
@@ -59,12 +66,12 @@ const CoreTab = () => {
             )}
           </p>
         </div>
-        <ChurnTable post={post.path} />
+        <ChurnTable onShowPost={showPost} />
       </section>
 
       <div className="bg-slate-100 py-[clamp(48px,5vw,80px)]">
         <section id="papers" className={`${WRAP} scroll-mt-24`}>
-          <PapersAndBlog papers={papers} post={post} />
+          <PapersAndBlog papers={papers} post={post} visits={visits} />
         </section>
 
         <section id="people" className={`${WRAP} mt-[clamp(48px,5vw,72px)] grid scroll-mt-28 gap-[clamp(28px,3.4vw,52px)] min-[1100px]:grid-cols-[minmax(0,17fr)_minmax(0,7fr)]`}>

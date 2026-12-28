@@ -1,6 +1,8 @@
 // A small drawing of what each paper is about, for the list on /core-tab.
 // Schematic: no numbers are read off these. Lines follow the theme; `light`
-// draws them for the dark row.
+// draws them for the dark row. The papers with an animation have a drawing that
+// moves: a new `play` number plays it once (keyframes `thumb-*` in index.css),
+// and it ends as the still picture, which is also what reduced motion shows.
 const LINE = 'rgb(var(--tx-slate-900))'
 const PAPER = 'rgb(var(--bg-white))'
 const GREY = '#94a3b8'
@@ -22,15 +24,27 @@ const DRAWINGS = {
   tschalzev2026aggregation: () => (
     <>
       {[1, 7, 5, 0, 2, 1, 3].map((count, index) => count > 0 && (
-        <Box key={index} x={6 + index * 9} y={40 - count * 5} w={7} h={count * 5 - 1} fill={index ? GREY : GREEN} />
+        <g key={index} className="thumb-grow" style={{ transformOrigin: '0 40px', animationDelay: `${index * 0.12}s` }}>
+          <Box x={6 + index * 9} y={40 - count * 5} w={7} h={count * 5 - 1} fill={index ? GREY : GREEN} />
+        </g>
       ))}
       <path d="M4 41H68" />
     </>
   ),
   tschalzev2026tabprep: () => grid(5, 3).map(([column, row]) => (
-    <Box key={`${column}${row}`} x={8 + column * 11} y={8 + row * 11} w={9} h={9} fill={column < 3 ? '#cbd5e1' : GREEN} />
+    <g key={`${column}${row}`} className={column < 3 ? '' : 'thumb-arrive'} style={{ animationDelay: `${0.3 + (column - 3) * 0.5 + row * 0.08}s` }}>
+      <Box x={8 + column * 11} y={8 + row * 11} w={9} h={9} fill={column < 3 ? '#cbd5e1' : GREEN} />
+    </g>
   )),
-  herre2026metafeatures: () => <><Box x={6} y={14} w={30} h={20} fill={BLUE} /><Box x={44} y={6} w={14} h={36} fill={ORANGE} /></>,
+  // Many properties, of which few are left.
+  herre2026metafeatures: () => grid(8, 5).map(([column, row], index) => {
+    const left = [10, 21, 35].includes(index)
+    return (
+      <g key={index} className={left ? '' : 'thumb-fade'} opacity={left ? 1 : 0.35} style={{ animationDelay: `${0.2 + ((index * 7) % 40) * 0.03}s` }}>
+        <Box x={5 + column * 8} y={5 + row * 8} w={6.5} h={6.5} fill={left ? GREEN : GREY} />
+      </g>
+    )
+  }),
   marton2026thesis: () => (
     <>
       <path d="M36 10L20 24M36 10L52 24M20 24L12 38M20 24L28 38M52 24L44 38M52 24L60 38" />
@@ -53,14 +67,19 @@ const DRAWINGS = {
     const left = 6 + index * 22
     return <g key={cut}><Box x={left} y={14} w={18} h={20} fill={PAPER} line={LINE} /><path d={`M${left + cut} 14V34M${left} ${height}H${left + cut}`} /></g>
   }),
+  // Two columns, each cut across; all three cuts slide into place together.
   marton2024gradtree: () => (
     <>
-      <Box x={14} y={4} w={20} h={22} fill={ORANGE} />
-      <Box x={34} y={22} w={24} h={22} fill={ORANGE} />
-      <Box x={34} y={4} w={24} h={18} fill={BLUE} />
-      <Box x={14} y={26} w={20} h={18} fill={BLUE} />
+      <Box x={14} y={4} w={44} h={40} fill={ORANGE} />
+      <g className="thumb-cut" style={{ transformOrigin: '0 4px', '--from': 'scaleY(1.9)' }}><Box x={14} y={4} w={44} h={18} fill={BLUE} /></g>
+      <g className="thumb-cut" style={{ transformOrigin: '14px 0', '--from': 'scaleX(1.7)' }}>
+        <Box x={14} y={4} w={20} h={40} fill={BLUE} />
+        <g className="thumb-cut" style={{ transformOrigin: '0 4px', '--from': 'scaleY(0.4)' }}><Box x={14} y={4} w={20} h={22} fill={ORANGE} /></g>
+      </g>
+      <g className="thumb-cut" style={{ '--from': 'translateX(14px)' }}><path d="M34 4V44" /></g>
+      <g className="thumb-cut" style={{ '--from': 'translateY(-13px)' }}><path d="M14 26H34" /></g>
+      <g className="thumb-cut" style={{ '--from': 'translateY(16px)' }}><path d="M34 22H58" /></g>
       <Box x={14} y={4} w={44} h={40} line={LINE} />
-      <path d="M34 4V44M14 26H34M34 22H58" />
     </>
   ),
 }
@@ -69,8 +88,8 @@ const OTHER = () => grid(4, 3).map(([column, row]) => (
   <Box key={`${column}${row}`} x={8 + column * 14} y={6 + row * 13} w={12} h={11} fill={column === 3 ? GREEN : '#cbd5e1'} />
 ))
 
-const PaperThumb = ({ id, light = false, className = '' }) => (
-  <svg viewBox="0 0 72 48" aria-hidden="true" fill="none" stroke={LINE} strokeWidth="2" className={className}>
+const PaperThumb = ({ id, light = false, play = 0, className = '' }) => (
+  <svg key={play} data-play={play || undefined} viewBox="0 0 72 48" aria-hidden="true" fill="none" stroke={LINE} strokeWidth="2" className={className}>
     {(DRAWINGS[id] ?? OTHER)(light)}
   </svg>
 )

@@ -1,5 +1,4 @@
 import { useState } from 'react'
-import { Link } from 'react-router-dom'
 import { useLanguage } from '../../i18n/useLanguage'
 import { churnForward } from '../blog/corewsp/churnModel'
 import { GREEN_BUTTON, UNDERLINED, choice } from './styles'
@@ -103,7 +102,7 @@ const Selected = () => (
   </span>
 )
 
-const ChurnTable = ({ post }) => {
+const ChurnTable = ({ onShowPost }) => {
   const { pick } = useLanguage()
   const [customers, setCustomers] = useState(START)
   const [selected, setSelected] = useState(TRY.row)
@@ -212,7 +211,7 @@ const ChurnTable = ({ post }) => {
             'Die Personen sind erfunden. Das Modell ist echt: ein neuronales Netz mit 19 Gewichten, jedes davon von einem LLM gesetzt. Es läuft in Ihrem Browser.',
           )}
         </p>
-        <Link to={post} className={`${UNDERLINED} text-primary-700 hover:text-slate-950`}>{pick('How it was built', 'Wie es entstanden ist')}</Link>
+        <a href="#blog" onClick={onShowPost} className={`${UNDERLINED} text-primary-700 hover:text-slate-950`}>{pick('How it was built', 'Wie es entstanden ist')}&nbsp;<span aria-hidden="true">↓</span></a>
       </div>
     </div>
   )

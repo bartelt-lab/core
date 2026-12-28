@@ -449,3 +449,16 @@
 .dark ::-webkit-scrollbar-thumb:hover {
   background: #64748b;
 }
+
+/* The small drawings beside the papers on /core-tab (coretab-hub/PaperThumb.jsx).
+   They play once when told to and end as the still picture. */
+@media (prefers-reduced-motion: no-preference) {
+  [data-play] .thumb-grow { animation: thumb-grow 0.9s cubic-bezier(0.3, 1.3, 0.5, 1) both; }
+  [data-play] .thumb-arrive { animation: thumb-arrive 0.7s ease-out both; }
+  [data-play] .thumb-fade { animation: thumb-fade 1s ease-out both; }
+  [data-play] .thumb-cut { animation: thumb-cut 1.9s cubic-bezier(0.4, 0, 0.2, 1) both; }
+}
+@keyframes thumb-grow { from { transform: scaleY(0); } }
+@keyframes thumb-arrive { from { opacity: 0; transform: translateX(14px); } }
+@keyframes thumb-fade { from { opacity: 1; } }
+@keyframes thumb-cut { from { transform: var(--from); } }
