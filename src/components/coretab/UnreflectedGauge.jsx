@@ -132,7 +132,7 @@ const UnreflectedGauge = memo(({ id, from, enter, change, width, height }) => {
             <rect x={right + lead} y={label - 12} width={width - right - lead - 1} height="24" rx="6" className={best ? 'fill-yellow-200 stroke-yellow-500 dark:fill-yellow-900 dark:stroke-yellow-500' : 'fill-white stroke-slate-300 dark:fill-slate-900 dark:stroke-slate-600'} />
             <text x={right + lead + 7} y={label + 4.5} className="fill-slate-900 text-[13px] font-semibold dark:fill-slate-100">{name}</text>
             {!missing && <text x={right + lead + numberAt} y={label + 4.5} textAnchor="end" className="fill-slate-900 text-[13px] font-bold tabular-nums dark:fill-slate-100">{number(mix(scale.low, scale.high, share))}</text>}
-            {best && <text x={width - (narrow ? 4 : 7)} y={label + 4} textAnchor="end" className="fill-slate-900 text-xs font-semibold dark:fill-yellow-100">{ahead.length > 1 ? pick('level', narrow ? 'gleich' : 'gleichauf') : pick('first', 'vorn')}</text>}
+            {best && <text x={width - (narrow ? 4 : 7)} y={label + 4} textAnchor="end" className="fill-slate-900 text-xs font-semibold dark:fill-yellow-100">{ahead.length > 1 ? pick('level', narrow ? 'gleich' : 'gleich') : pick('first', 'vorn')}</text>}
           </g>
         )
       })}

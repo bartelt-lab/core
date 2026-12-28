@@ -17,7 +17,7 @@ const R2 = {
   digits: 3,
   ticks: [0, 0.25, 0.5, 0.75, 1],
   title: ['Wie gut schätzen die Modelle?', 'How well do the models predict?'],
-  hint: ['R²: 1 = perfekt, 0 = nicht besser, als stets den Durchschnitt zu raten', 'R²: 1 = perfect, 0 = no better than always guessing the average'],
+  hint: ['R²: 1 = perfekt, 0 = nur so gut wie der Durchschnitt', 'R²: 1 = perfect, 0 = no better than always guessing the average'],
 }
 const ERROR = {
   low: 0.42,
@@ -114,7 +114,7 @@ export const CASES = {
     ],
   },
   houses: {
-    title: ['Mietshäuser in Brasilien: Wie hoch ist der Gesamtbetrag?', 'Houses to rent in Brazil: what is the total amount?'],
+    title: ['Miete in Brasilien: Welcher Gesamtbetrag?', 'Rent in Brazil: what total amount?'],
     origin: MADE_UP,
     columns: [
       MORE,

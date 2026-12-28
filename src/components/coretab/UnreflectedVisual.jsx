@@ -182,7 +182,7 @@ const UnreflectedVisual = ({ paper, idea }) => {
   const row = wide ? Math.min(30, 20 + Math.floor(spare / 9)) : 22
   const head = wide ? 34 : 48
   const inner = width - (width >= 640 ? 48 : 32)
-  const side = 356
+  const side = 348
   const sheetWidth = wide ? width - side - 44 : inner
 
   // The glass stops at every column on its way to the last telling one.
@@ -254,7 +254,7 @@ const UnreflectedVisual = ({ paper, idea }) => {
         <DataNote
           className="flex-1"
           short={[
-            'Werte auf neuen Daten: Tab. 1, 7–9. „Vorn“ und „gleichauf“ nach statistischem Test, außer bei den ersten zwei Fallen; „Letzter“ nach dem Mittelwert. Die Autoren würdigen Datenportale und untersuchte Studien.',
+            'Werte auf neuen Daten: Tab. 1, 7–9. „Vorn“ und „gleich“ nach statistischem Test, außer bei den ersten zwei Fallen; „Letzter“ nach dem Mittelwert. Die Autoren würdigen Datenportale und untersuchte Studien.',
             'Scores on new data: Tables 1, 7–9. “First” and “level” follow a statistical test, except for the first two traps; “last” goes by the mean. The authors credit repositories and the studies they examine.',
           ]}
           more={[
