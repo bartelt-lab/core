@@ -40,8 +40,11 @@ export const PAPER_VISUALS = {
     Visual: lazy(() => import('./MetaFeaturesVisual')),
   },
   marton2024grande: {
-    idea: ['Platzhalter', 'Placeholder'],
-    height: 'min-h-[80rem] sm:min-h-[60rem] lg:min-h-[min(40rem,calc(100vh-6rem))]',
+    idea: [
+      'GRANDE trainiert viele Entscheidungsbäume gemeinsam; welche davon am meisten zählen, hängt vom Fall ab.',
+      'GRANDE trains many decision trees together; which of them count most depends on the case.',
+    ],
+    height: 'min-h-[84rem] sm:min-h-[67rem] lg:min-h-[min(48rem,calc(100vh-4.4rem))]',
     Visual: lazy(() => import('./GrandeVisual')),
   },
   tschalzev2024datacentric: {
