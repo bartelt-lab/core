@@ -114,14 +114,14 @@ export const CASES = {
     ],
   },
   houses: {
-    title: ['Miete in Brasilien: Welcher Gesamtbetrag?', 'Rent in Brazil: what total amount?'],
+    title: ['Miete in Brasilien: Welche Summe?', 'Rent in Brazil: what total amount?'],
     origin: MADE_UP,
     columns: [
       MORE,
       { head: ['Miete', 'Rent'], cells: [2400, 950, 3800, 1600, 5200], before: 'tells', after: 'gone' },
       { head: ['Grund\u00adsteuer', 'Property tax'], cells: [210, 40, 390, 95, 640], before: 'tells', after: 'gone' },
       { head: ['Feuer\u00advers.', 'Fire ins.'], cells: [31, 14, 52, 21, 68], before: 'tells', after: 'gone' },
-      { head: ['Gesamt\u00adbetrag', 'Total amount'], cells: [3120, 1290, 4890, 2210, 7050], before: 'answer', after: 'answer' },
+      { head: ['Summe', 'Total amount'], cells: [3120, 1290, 4890, 2210, 7050], before: 'answer', after: 'answer' },
     ],
     scale: R2,
     scores: [[0.9927, 0.9937, 0.9971, 0.9973], [0.8306, 0.8359, 0.8327, 0.8346]],
