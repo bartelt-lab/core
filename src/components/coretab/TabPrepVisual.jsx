@@ -355,7 +355,7 @@ const TabPrepVisual = ({ paper, idea }) => {
   // the height that the rest leaves.
   const wide = width >= 900
   const beside = width >= 600
-  const height = wide ? Math.min(340, Math.max(160, room - 318)) : 232
+  const height = wide ? Math.min(340, Math.max(160, room - 326)) : 232
   const rows = wide ? Math.floor((height - 64) / 24) : beside ? 7 : 4
   const inner = width - (width >= 640 ? 48 : 32)
   const sheetWidth = wide ? 372 : beside ? 330 : inner

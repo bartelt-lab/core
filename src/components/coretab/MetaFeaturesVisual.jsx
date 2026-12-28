@@ -455,7 +455,7 @@ const MetaFeaturesVisual = ({ paper, idea }) => {
       <div ref={ref} data-stage className="flex flex-col">
         <div className="border-y border-slate-200 bg-slate-50 px-4 py-2.5 max-lg:order-last sm:px-6 lg:py-2">
           <div className="max-sm:pb-9"><Ledger counts={counts.join()} active={step} counting={now < plan.wave[1] || sweeping} /></div>
-          <div ref={box} className="relative mt-2" style={wide ? { height: Math.min(420, Math.max(226, room - 272)) } : undefined}>
+          <div ref={box} className="relative mt-2" style={wide ? { height: Math.min(420, Math.max(216, room - 280)) } : undefined}>
             <div className="pointer-events-none absolute inset-x-0 top-0 flex items-center text-[13px] leading-[1.05rem] text-slate-700" style={{ height: band - 6, opacity: chosen !== null && wide ? 0 : clamp(1 - 2.5 * arrived) }}>
               <p aria-hidden={arrived > 0.5}>
                 {lighting
