@@ -44,11 +44,6 @@ export const PAPER_VISUALS = {
     height: 'min-h-[80rem] sm:min-h-[60rem] lg:min-h-[min(40rem,calc(100vh-6rem))]',
     Visual: lazy(() => import('./GrandeVisual')),
   },
-  marton2026thesis: {
-    idea: ['Platzhalter', 'Placeholder'],
-    height: 'min-h-[80rem] sm:min-h-[60rem] lg:min-h-[min(40rem,calc(100vh-6rem))]',
-    Visual: lazy(() => import('./ThesisVisual')),
-  },
   tschalzev2024datacentric: {
     idea: ['Platzhalter', 'Placeholder'],
     height: 'min-h-[80rem] sm:min-h-[60rem] lg:min-h-[min(40rem,calc(100vh-6rem))]',
