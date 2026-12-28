@@ -22,8 +22,8 @@ const SQUARE = { x0: 0, x1: 1000, y0: 0, y1: 1000 }
 // them more slowly. It ends on the first start again, one of the best.
 const GREEDY_AT = [900, 3100, 4500]
 const CUT_TIME = 850
-const LINES_AT = 6100
-const FIRST = { begin: LINES_AT, from: 6900, to: 10700, end: 13700 }
+const LINES_AT = 6300
+const FIRST = { begin: LINES_AT, from: 7100, to: 11200, end: 14200 }
 const PACE = (start) => (start === 1 ? [500, 1800, 900] : start === 2 ? [500, 1800, 3900] : [350, 1150, 600])
 const STARTS = RUNS.slice(1).reduce((list, _, index) => {
   const begin = list[index].end
@@ -83,17 +83,17 @@ const RUN_WRONG = RUNS.map((run) => countWrong(trainedTree(run, 1).regions))
 const FAILED = RUN_WRONG.filter((count) => count > GREEDY_WRONG).length
 
 const CAPTIONS = [
-  { from: 0, text: ['Drei gerade Schnitte sollen Kreise von Rauten trennen: ein kleiner Entscheidungsbaum.', 'Three straight cuts should separate circles from diamonds: a small decision tree.'] },
-  { from: 3000, text: ['Üblich ist ein Schnitt nach dem anderen: Jeder ist im Moment der beste und bleibt dann fest.', 'The usual way goes step by step: each cut is the best one at that moment, then it stays put.'] },
-  { from: 6000, text: ['GradTree beginnt mit zufälligen Schnitten und verbessert alle gemeinsam in vielen kleinen Schritten, wie beim Training neuronaler Netze (Gradientenabstieg).', 'GradTree starts with random cuts and improves them all together in many small steps, the way neural networks are trained (gradient descent).'] },
+  { from: 0, text: ['Drei gerade Schnitte sollen Kreise von Rauten trennen.', 'Three straight cuts should separate circles from diamonds.'] },
+  { from: 3000, text: ['Üblich: den im Moment besten Schnitt setzen, dann bleibt er fest.', 'The usual way: make the cut that is best right now, then keep it.'] },
+  { from: LINES_AT, text: ['GradTree verbessert zufällige Schnitte gemeinsam, in vielen kleinen Schritten (Gradientenabstieg).', 'GradTree improves random cuts all together, in many small moves (gradient descent).'] },
   { from: FIRST.to, text: [
-    `Bester Stand des ersten Starts: ${RUN_WRONG[0]} Punkt falsch statt ${GREEDY_WRONG}, bei gleich vielen Schnitten.`,
-    `Best state of the first start: ${RUN_WRONG[0]} dot wrong instead of ${GREEDY_WRONG}, with the same number of cuts.`,
+    `Bester Stand von Start 1: ${RUN_WRONG[0]} Punkt falsch statt ${GREEDY_WRONG}.`,
+    `Best state of start 1: ${RUN_WRONG[0]} dot wrong instead of ${GREEDY_WRONG}.`,
   ] },
   { from: STARTS[1].begin, text: ['Wie es ausgeht, hängt von den zufälligen Schnitten am Anfang ab. Also noch einmal, mit anderen.', 'How it ends depends on the random cuts at the start. So once more, with different ones.'] },
   { from: STARTS[2].to, text: [
-    `Nicht jeder Start gelingt: Start 3 endet mit ${RUN_WRONG[2]} falschen Punkten, mehr als die ${GREEDY_WRONG} des schrittweisen Baums.`,
-    `Not every start works out: start 3 ends with ${RUN_WRONG[2]} wrong dots, more than the ${GREEDY_WRONG} of step by step.`,
+    `Start 3 misslingt: ${RUN_WRONG[2]} falsche Punkte, mehr als die ${GREEDY_WRONG} des schrittweisen Baums.`,
+    `Start 3 fails: ${RUN_WRONG[2]} wrong dots, more than the ${GREEDY_WRONG} of the step-by-step tree.`,
   ] },
   { from: STARTS[3].begin, text: ['Und so gehen die übrigen Starts aus.', 'And this is how the remaining starts turn out.'] },
   { from: CLOSING_AT, text: [

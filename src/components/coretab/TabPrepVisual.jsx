@@ -26,8 +26,8 @@ const ACTS = [
   { name: 'divide', begin: 18800, turn: 800, grow: 19600, ready: 19900 },
 ]
 const KINDS_AT = 18800
-const GAP_AT = 22300
-const STORY_MS = 26500
+const GAP_AT = 22500
+const STORY_MS = 26700
 const TRIAL_MS = 3000
 
 // Figure 12 of the paper: how often a model with TabPrep beats itself without.
@@ -60,7 +60,7 @@ const CAPTIONS = [
     `Now ${BEST.cuts} cut is enough, and only ${BEST.wrong[BEST.cuts]} of 1,000 are wrong.`,
   ] },
   { from: 13600, text: ['Andere Spalten helfen diesem Baum kaum oder gar nicht. TabPrep ergänzt viele, das Modell wählt aus.', 'Other columns help this tree little or not at all. TabPrep adds many and the model picks.'] },
-  { from: KINDS_AT, text: ['Auf 51 echten Datensätzen werden alle vier getesteten Modelle im Mittel besser.', 'On 51 real datasets, all four models tested get better on average.'] },
+  { from: KINDS_AT, text: ['Auf 51 echten Datensätzen: alle vier getesteten Modelle im Mittel besser.', 'On 51 real datasets, all four models tested get better on average.'] },
   { from: GAP_AT, text: [
     'Auf 24 davon übertrifft ein Modell mit TabPrep die 25 früheren Modelle. Vergleiche ohne neue Spalten übersehen das.',
     'On 24 of them, a model with TabPrep beats the 25 earlier models. Comparisons without new columns miss this.',

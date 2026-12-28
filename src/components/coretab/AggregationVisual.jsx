@@ -81,9 +81,9 @@ const layoutFor = (width, room) => {
 }
 
 const CAPTIONS = [
-  { at: 0, text: ['27 Modelle, getestet auf 51 Datensätzen. Die Gesamtrangliste belohnt vor allem Modelle, die selten schlecht abschneiden.', '27 models, tested on 51 datasets. The overall ranking mainly rewards models that rarely do badly.'] },
-  { at: 0.21, text: ['Auf rund der Hälfte der Datensätze liegen mehrere Modelle statistisch gleichauf vorn. Auf den übrigen steht eines allein vorn: ein Stern.', 'On about half the datasets, several models are statistically level at the top. On the rest, one stands alone: a star.'] },
-  { at: 0.47, text: ['Wer allein vorn steht, ist dort unersetzlich. Das gilt für neun der 27 Modelle, jeweils auf mindestens einem Datensatz.', 'A model alone at the top is irreplaceable there. That holds for nine of the 27 models, each on at least one dataset.'] },
+  { at: 0, text: ['Vorn steht vor allem, wer selten schlecht abschneidet.', 'The ranking mainly rewards models that rarely do badly.'] },
+  { at: 0.21, text: ['Stern: ein Modell allein vorn. Sonst liegen mehrere statistisch gleichauf.', 'Star: one model alone on top. Elsewhere, several are statistically level.'] },
+  { at: 0.47, text: ['Wer allein vorn steht, ist dort unersetzlich. Das trifft auf neun der 27 Modelle zu.', 'A model alone at the top is irreplaceable there. That holds for nine of the 27 models.'] },
   { at: 0.81, text: ['CatBoost liegt nur auf Platz 9, ist aber auf drei Datensätzen unersetzlich. RealMLP liegt auf Platz 4 und ist es auf keinem.', 'CatBoost, only in place 9, is irreplaceable on three datasets. RealMLP, in place 4, on none.'] },
 ]
 
@@ -291,7 +291,7 @@ const BESIDE = '(min-width: 1024px)'
 // out. On a wide screen the whole of it fits the window.
 const AggregationVisual = ({ paper, idea }) => {
   const { pick } = useLanguage()
-  const story = useStory(12000)
+  const story = useStory(14500)
   const { ref, progress, done, finish } = story
   const height = useRoom()
   const [wide, setWide] = useState(() => window.matchMedia(BESIDE).matches)
