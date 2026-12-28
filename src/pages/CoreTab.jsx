@@ -46,11 +46,13 @@ const CoreTab = () => {
   return (
     <div className="min-h-screen bg-white text-slate-700">
       <section id="hero" className={`${WRAP} pb-[clamp(48px,5vw,80px)] pt-32 md:pt-44`}>
-        <div className="mb-[clamp(44px,5vw,72px)] flex flex-wrap items-end justify-between gap-x-16 gap-y-6">
-          <h1 className="flex-[1_1_min(700px,100%)] font-heading text-[clamp(2.625rem,6vw,5.375rem)] font-bold leading-[1.02] tracking-[-0.035em] text-slate-950">
+        {/* Headline and introduction side by side: the headline's size is set so
+            that it takes two lines in either language beside the text. */}
+        <div className="mb-[clamp(40px,4.4vw,60px)] grid gap-x-14 gap-y-6 min-[1100px]:grid-cols-[minmax(0,1fr)_minmax(0,22.5rem)] min-[1100px]:items-end">
+          <h1 className={`font-heading font-bold leading-[1.02] tracking-[-0.035em] text-slate-950 ${pick('text-[clamp(2.625rem,6.1vw,5.125rem)]', 'text-[clamp(2.375rem,5.2vw,4.375rem)]')}`}>
             {pick('Machine learning for tables', 'Maschinelles Lernen für Tabellen')}
           </h1>
-          <p className="flex-[0_1_400px] text-[19px] leading-[1.55]">
+          <p className="max-w-[40rem] text-pretty text-[19px] leading-[1.55] min-[1100px]:pb-1.5">
             {pick(
               'Much of the data that matters in practice sits in tables. CORE Tab builds models that predict from them, and checks how good such models really are.',
               'Ein großer Teil der Daten, auf die es in der Praxis ankommt, steht in Tabellen. CORE Tab entwickelt Modelle, die daraus Vorhersagen treffen, und prüft, wie gut solche Modelle wirklich sind.',
