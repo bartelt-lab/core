@@ -207,7 +207,8 @@ const ThreadCard = ({ thread, number }) => {
         </ul>
       </div>
       {papers.filter((paper) => PAPER_VISUALS[paper.id]).map((paper) => (
-        <div key={paper.id} className="mt-4"><PaperPreview paper={paper} /></div>
+        // Wider than the text around it, so that a preview fits one screen.
+        <div key={paper.id} className="mt-4 xl:-mx-20"><PaperPreview paper={paper} /></div>
       ))}
     </article>
   )

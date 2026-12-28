@@ -22,7 +22,7 @@ export const PaperMeta = ({ paper, className = '' }) => {
   const type = TYPES[paper.type]
   const venue = paper.venue.replace(/^arXiv preprint /, '')
   const parts = [type && pick(type[1], type[0]), venue, !venue.includes(String(paper.year)) && paper.year].filter(Boolean)
-  return <p className={`text-sm font-bold text-primary-700 ${className}`}>{parts.join(' · ')}</p>
+  return <p className={`text-[13px] font-bold leading-5 text-primary-700 ${className}`}>{parts.join(' · ')}</p>
 }
 
 // Names as "Sascha Marton"; members of the network link to their card.
@@ -62,7 +62,7 @@ export const PaperPage = ({ paper, className = '' }) => paper.page && (
   <img src={assetUrl(paper.page)} alt="" width="520" height="673" loading="lazy" decoding="async" className={`h-auto rounded-sm bg-[#fff] shadow-lg ${className}`} />
 )
 
-const ROUND = 'inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-slate-300 bg-white text-slate-800 transition hover:border-primary-600 hover:text-primary-700 disabled:opacity-40'
+const ROUND = 'inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-slate-300 bg-white text-slate-800 transition hover:border-primary-600 hover:text-primary-700 disabled:opacity-40'
 
 // Play, pause and replay, how far the story is, and its speed. The speed holds
 // for all visuals of the page.
@@ -122,13 +122,28 @@ export const Captions = ({ story, captions, answer, longest, className = '' }) =
       {captions.map(({ at, text }, index) => {
         const shown = index === current && !answer
         return (
-          <p key={at} data-caption={shown || undefined} aria-hidden={!shown} className={`col-start-1 row-start-1 transition-opacity duration-300 ${shown ? '' : 'opacity-0'}`}>
+          <p key={at} data-caption={shown || undefined} aria-hidden={!shown} className={`col-start-1 row-start-1 transition-opacity duration-150 ${shown ? '' : 'opacity-0'}`}>
             {pick(text[1], text[0])}
           </p>
         )
       })}
       {longest && <div aria-hidden="true" className="invisible col-start-1 row-start-1">{longest}</div>}
       <div aria-live="polite" data-answer className="col-start-1 row-start-1">{answer}</div>
+    </div>
+  )
+}
+
+// Where the numbers come from: what a visitor must know is always readable, the
+// rest opens on demand.
+export const DataNote = ({ short, more, className = '' }) => {
+  const { pick } = useLanguage()
+  return (
+    <div className={`text-xs leading-[1.15rem] text-slate-600 ${className}`}>
+      {pick(short[1], short[0])}
+      <details className="mt-1">
+        <summary className="cursor-pointer font-semibold text-primary-700 hover:underline">{pick('More about the data', 'Mehr zu den Daten')}</summary>
+        <p className="mt-1">{pick(more[1], more[0])}</p>
+      </details>
     </div>
   )
 }

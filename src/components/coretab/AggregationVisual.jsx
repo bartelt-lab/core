@@ -1,6 +1,7 @@
 import { memo, useCallback, useEffect, useRef, useState } from 'react'
 import { useLanguage } from '../../i18n/useLanguage'
-import { Captions, PaperAuthors, PaperLink, PaperMeta, Playback } from './parts'
+import { Captions, DataNote, PaperAuthors, PaperLink, PaperMeta, Playback } from './parts'
+import useRoom from './useRoom'
 import useStory from './useStory'
 
 // Figure 4 of the paper: 27 models on the 51 datasets of TabArena, places by
@@ -47,15 +48,16 @@ const phase = (progress, from, to) => {
 }
 const mix = (a, b, t) => a + (b - a) * t
 
-const layoutFor = (width) => {
+const layoutFor = (width, room) => {
   const wide = width >= 400
   const tiny = width < 260
   const columns = wide ? 26 : 13
   const cell = Math.min(width / columns, 24)
-  const line = wide ? 24 : 18
+  const line = wide ? 20 : 18
   const poolTop = 28
   const listTop = poolTop + (DATASETS / columns > 2 ? 4 : 2) * line + 34
-  const rowHeight = wide ? 40 : 38
+  // Beside the paper, the rows share the height that is left on the screen.
+  const rowHeight = room ? Math.min(42, Math.max(24, Math.floor((room - listTop - 57) / MODELS.length))) : 38
   // A wider gap where the list skips places.
   let y = listTop
   const rows = MODELS.map((model, index) => {
@@ -154,7 +156,7 @@ const Row = memo(({ row, top, height, starsLeft, wide, small, shown, landed, mar
 })
 Row.displayName = 'Row'
 
-const Ranking = ({ progress, gone, onToggle }) => {
+const Ranking = ({ progress, gone, onToggle, room }) => {
   const { pick } = useLanguage()
   const box = useRef(null)
   const [width, setWidth] = useState(520)
@@ -165,7 +167,7 @@ const Ranking = ({ progress, gone, onToggle }) => {
     return () => observer.disconnect()
   }, [])
 
-  const at = layoutFor(width)
+  const at = layoutFor(width, room)
   // Something moves from the first moment on: the marks pop up in a wave, the
   // ranking fills row by row, then the stars light up one after the other.
   const popped = (index) => phase(progress, index * 0.0012, index * 0.0012 + 0.035)
@@ -267,12 +269,32 @@ const Result = ({ model }) => {
 }
 const LONGEST = MODELS.find((model) => model.name === 'TabPFN-2.6')
 
-// Laid out as a sheet of paper that lies beside its result, a large ranking.
-// The ranking itself is the control: a click takes a model out.
+const Note = ({ className }) => (
+  <DataNote
+    className={className}
+    short={[
+      'Echte Zahlen aus Abbildung 4 des Papers (Benchmark TabArena). Gezeigt sind die neun Modelle mit Stern und RealMLP; die übrigen 17 von 27 stehen nirgends allein vorn.',
+      'Real counts from Figure 4 of the paper (TabArena benchmark). Shown are the nine models with a star, and RealMLP; the other 17 of 27 are never alone at the top.',
+    ]}
+    more={[
+      'Vorn liegt, wer das beste mittlere Ergebnis hat oder im statistischen Test nicht signifikant schlechter ist. Elo ist eine Wertung aus paarweisen Vergleichen. Kommen weitere Modelle hinzu, können sich die Zahlen ändern. Um ein robustes Standardmodell zu wählen, bleibt die Rangliste nützlich. * TabSTAR wurde mit einem Teil dieser Datensätze vortrainiert; seine Stärke kann laut Paper daher kommen.',
+      'At the top: the best average result, or not significantly worse in a statistical test. Elo is a rating built from pairwise comparisons. The counts can change when models are added. The ranking stays useful for choosing a robust default model. * TabSTAR was pretrained on some of these datasets; according to the paper, its strength may come from that.',
+    ]}
+  />
+)
+
+// From this width on, paper, ranking and commentary stand side by side.
+const BESIDE = '(min-width: 1024px)'
+
+// Laid out as a sheet of paper beside its result, a large ranking, and the
+// commentary on it. The ranking itself is the control: a click takes a model
+// out. On a wide screen the whole of it fits the window.
 const AggregationVisual = ({ paper, idea }) => {
   const { pick } = useLanguage()
   const story = useStory(12000)
   const { ref, progress, done, finish } = story
+  const height = useRoom()
+  const [wide, setWide] = useState(() => window.matchMedia(BESIDE).matches)
   const [gone, setGone] = useState(null)
   // Played again, every model is back.
   if (!done && gone !== null) setGone(null)
@@ -281,40 +303,43 @@ const AggregationVisual = ({ paper, idea }) => {
     setGone((current) => (current === row ? null : row))
   }, [finish])
 
+  useEffect(() => {
+    const media = window.matchMedia(BESIDE)
+    const follow = () => setWide(media.matches)
+    media.addEventListener('change', follow)
+    return () => media.removeEventListener('change', follow)
+  }, [])
+
   return (
-    <article className="grid gap-8 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-8 lg:grid-cols-[17.5rem_minmax(0,1fr)] lg:gap-12">
-      <div className="relative self-start lg:sticky lg:top-28">
+    <article className="grid gap-7 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-6 lg:grid-cols-[14rem_minmax(0,1fr)_15rem] lg:items-center lg:gap-6 lg:py-4 xl:grid-cols-[16rem_minmax(0,1fr)_18.5rem] xl:gap-9">
+      <div className="relative">
         <div className="absolute inset-0 translate-x-1.5 translate-y-1.5 rotate-[1.6deg] rounded-sm border border-slate-200 bg-slate-100" aria-hidden="true" />
-        <div className="relative rounded-sm border border-slate-200 bg-slate-50 px-5 py-7 text-center shadow-md">
+        <div className="relative rounded-sm border border-slate-200 bg-slate-50 px-4 py-4 text-center shadow-md">
           <PaperMeta paper={paper} />
-          <h4 className="mt-4 text-xl font-bold leading-snug text-slate-950">{paper.title}</h4>
-          <PaperAuthors paper={paper} className="mt-3" />
-          <p className="mt-5 border-t border-slate-300 pt-5 text-left text-[15px] leading-6 text-slate-700">{pick(idea[1], idea[0])}</p>
-          <PaperLink paper={paper} className="mt-6 w-full" />
+          <h4 className="mt-3 text-lg font-bold leading-6 text-slate-950">{paper.title}</h4>
+          <PaperAuthors paper={paper} className="mt-2.5" />
+          <p className="mt-4 border-t border-slate-300 pt-4 text-left text-[15px] leading-6 text-slate-700">{pick(idea[1], idea[0])}</p>
+          <PaperLink paper={paper} className="mt-4 w-full" />
         </div>
       </div>
-      <div className="min-w-0">
+      <div className="min-w-0 lg:order-last">
         <Captions
           story={story}
           captions={CAPTIONS}
           answer={gone !== null && <Result model={MODELS[gone]} />}
           longest={<Result model={LONGEST} />}
-          className="text-lg font-medium leading-7 text-slate-800"
+          className="text-base font-medium leading-6 text-slate-800"
         />
         <Playback story={story} className="mt-4" />
-        <div ref={ref} data-stage className="mt-6">
-          <Ranking progress={progress} gone={gone} onToggle={toggle} />
-        </div>
-        <p className={`mt-3 text-sm font-bold text-primary-700 transition-opacity ${done ? '' : 'opacity-0'}`}>
+        <p className={`mt-4 text-sm font-bold leading-5 text-primary-700 transition-opacity ${done ? '' : 'opacity-0'}`}>
           {pick('Choose a model in the ranking to take it out.', 'Wählen Sie ein Modell in der Rangliste, um es herauszunehmen.')}
         </p>
-        <p className="mt-4 border-t border-slate-200 pt-4 text-xs leading-5 text-slate-600">
-          {pick(
-            'Real counts from Figure 4 of the paper (TabArena benchmark, 27 individual models). Shown are the nine models with a star, and RealMLP; the other 17 are never alone at the top. At the top: the best average result, or not significantly worse in a statistical test. Elo is a rating built from pairwise comparisons. The counts can change when models are added. The ranking stays useful for choosing a robust default model. * TabSTAR was pretrained on some of these datasets; according to the paper, its strength may come from that.',
-            'Echte Zahlen aus Abbildung 4 des Papers (Benchmark TabArena, 27 Einzelmodelle). Gezeigt sind die neun Modelle mit Stern und RealMLP; die übrigen 17 stehen nirgends allein vorn. Vorn liegt, wer das beste mittlere Ergebnis hat oder im statistischen Test nicht signifikant schlechter ist. Elo ist eine Wertung aus paarweisen Vergleichen. Kommen weitere Modelle hinzu, können sich die Zahlen ändern. Um ein robustes Standardmodell zu wählen, bleibt die Rangliste nützlich. * TabSTAR wurde mit einem Teil dieser Datensätze vortrainiert; seine Stärke kann laut Paper daher kommen.',
-          )}
-        </p>
+        {wide && <Note className="mt-4 border-t border-slate-200 pt-3" />}
       </div>
+      <div ref={ref} data-stage className="min-w-0">
+        <Ranking progress={progress} gone={gone} onToggle={toggle} room={wide ? height - 34 : 0} />
+      </div>
+      {!wide && <Note className="border-t border-slate-200 pt-3" />}
     </article>
   )
 }

@@ -194,6 +194,10 @@ To add one, write a component in its own file beside the others and list it in
 - **Give it a layout of its own.** With many on one page a shared layout gets
   dull. Take what every preview needs from `parts.jsx` (which paper it is,
   playback and speed, captions) and arrange it freely.
+- **It fits one screen on a laptop,** from 1280 x 600 px of window upwards and
+  in both languages. Take the height there is from `useRoom.js` and size the
+  picture by it. Long explanations go behind "More about the data"
+  (`DataNote`). Nothing sticks or moves along while the visitor scrolls.
 - **Derive every movement from `story.progress`** (`useStory.js`), so that
   pause, speed, replay and reduced motion work, and call `story.finish()` when
   the visitor uses the control. Something must move from the first moment.

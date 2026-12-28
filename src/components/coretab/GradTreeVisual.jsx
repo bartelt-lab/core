@@ -1,7 +1,8 @@
 import { memo, useCallback, useEffect, useRef, useState } from 'react'
 import { useLanguage } from '../../i18n/useLanguage'
 import { GREEDY, POINTS, RUNS } from './GradTreeExample'
-import { Captions, PaperAuthors, PaperLink, PaperMeta, PaperPage, Playback } from './parts'
+import { Captions, DataNote, PaperAuthors, PaperLink, PaperMeta, PaperPage, Playback } from './parts'
+import useRoom from './useRoom'
 import useStory from './useStory'
 
 // Two trees with three cuts each on the same points: on the left the greedy one,
@@ -171,7 +172,7 @@ const Panel = ({ name, method, tree, height, width, label, now }) => {
   const narrow = width < 160
   return (
     <>
-      <div className={narrow ? '' : 'flex items-end justify-between gap-3 px-3'}>
+      <div className={narrow ? '' : 'flex h-11 items-end justify-between gap-3 px-3'}>
         <div>
           <p className="text-sm font-bold leading-5 text-slate-900 sm:text-base">{name}</p>
           <p className={`text-xs leading-4 text-slate-600 ${narrow ? 'min-h-[2rem]' : ''}`}>{method}</p>
@@ -194,7 +195,7 @@ const GreedySide = memo(({ now, width, height }) => {
   return (
     <Panel
       name={pick('Step by step', 'Schritt für Schritt')}
-      method={pick('greedy, as in CART: always the same', 'greedy, wie bei CART: immer gleich')}
+      method={pick('greedy (CART), always the same', 'greedy (CART), immer gleich')}
       tree={{
         ...tree,
         lines: tree.lines.map((line, index) => ({
@@ -253,7 +254,7 @@ const Tile = memo(({ start, value, known, current, live, onPlay }) => {
           `Start ${start + 1}: ${count} falsch${failed ? ', schlechter als Schritt für Schritt' : ''}. Beim Lernen zusehen.`,
         )}
         onClick={() => onPlay(start)}
-        className={`flex h-11 w-full items-center justify-center rounded-md border-2 text-base font-bold tabular-nums hover:border-primary-600 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-400 ${
+        className={`flex h-10 w-full items-center justify-center rounded-md border-2 text-base font-bold tabular-nums hover:border-primary-600 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-400 ${
           known
             ? failed ? 'border-red-400 bg-red-50 text-red-700' : 'border-primary-200 bg-primary-50 text-primary-800'
             : live ? 'border-slate-400 bg-white text-slate-800' : 'border-dashed border-slate-300'
@@ -266,12 +267,16 @@ const Tile = memo(({ start, value, known, current, live, onPlay }) => {
 })
 Tile.displayName = 'Tile'
 
-// Laid out like a film: a dark stage, the captions as subtitles, and below them
-// the twelve results as a strip. It is dark in both themes.
+// Width of the commentary between the two trees.
+const MIDDLE = 330
+
+// Laid out as a duel on a dark stage: one tree on each side, the commentary and
+// the results between them. It is dark in both themes.
 const GradTreeVisual = ({ paper, idea }) => {
   const { pick } = useLanguage()
   const story = useStory(STORY_MS)
   const { ref, progress, done, still, finish, speed } = story
+  const room = useRoom()
   const box = useRef(null)
   const [width, setWidth] = useState(520)
   // The start on the right after the story, and how far its replay is (0..1).
@@ -305,11 +310,16 @@ const GradTreeVisual = ({ paper, idea }) => {
 
   // Side by side also on most phones, so trees, subtitles and results fit on
   // one screen; only the narrowest ones stack them.
+  // On a wide screen the commentary stands between them, and the trees are as
+  // tall as the window lets them.
+  const duel = width >= 780
   const wide = width >= 440
   const beside = width >= 240
-  const gap = wide ? 28 : 10
-  const plotWidth = beside ? Math.floor((width - gap) / 2) : width
-  const plotHeight = beside ? Math.round(Math.min(plotWidth * (wide ? 0.8 : 1.35), 340)) : 170
+  const gap = wide ? 24 : 10
+  const plotWidth = duel ? Math.floor((width - MIDDLE - 2 * gap) / 2) : beside ? Math.floor((width - gap) / 2) : width
+  const plotHeight = duel
+    ? Math.min(Math.max(room - 288, 205), plotWidth)
+    : beside ? Math.round(Math.min(plotWidth * (wide ? 0.8 : 1.35), 340)) : 170
 
   // What the right side shows: in the story the start whose turn it is, after it
   // the one the visitor chose.
@@ -341,66 +351,81 @@ const GradTreeVisual = ({ paper, idea }) => {
 
   return (
     <article className="dark overflow-hidden rounded-2xl border border-slate-200 bg-slate-950 shadow-xl">
-      <div className="flex gap-5 border-b border-slate-200 p-4 sm:gap-7 sm:p-8">
-        <PaperPage paper={paper} className="hidden w-28 self-start sm:block" />
-        <div className="min-w-0 flex-1">
+      <div className="flex flex-wrap items-center gap-x-5 gap-y-3 border-b border-slate-200 px-4 py-4 sm:flex-nowrap sm:px-6 sm:py-2.5">
+        <PaperPage paper={paper} className="hidden w-[3.25rem] sm:block" />
+        <div className="min-w-0 basis-full sm:flex-1 sm:basis-0">
           <PaperMeta paper={paper} />
-          <h4 className="mt-2 text-lg font-bold leading-snug text-slate-950 sm:text-2xl">{paper.title}</h4>
-          <PaperAuthors paper={paper} className="mt-2" />
-          <PaperLink paper={paper} className="mt-4" />
+          <h4 className="text-lg font-bold leading-snug text-slate-950">{paper.title}</h4>
+          <PaperAuthors paper={paper} />
         </div>
       </div>
-      <div className="p-4 sm:p-8">
-        <p className="mx-auto max-w-3xl text-center font-heading text-xl font-bold leading-snug tracking-tight text-slate-950 sm:text-3xl">{pick(idea[1], idea[0])}</p>
-        <Playback story={story} className="mx-auto mt-6 max-w-xl" />
-        <div ref={ref} data-stage className="mt-6">
-          <div ref={box} className={`grid gap-y-3 ${beside ? 'grid-cols-2' : ''}`} style={{ columnGap: gap }}>
+      <div className="px-4 pb-4 pt-4 sm:px-6">
+        <p className="mx-auto max-w-2xl text-center font-heading text-lg font-bold leading-snug tracking-tight text-slate-950 lg:max-w-none lg:text-xl">{pick(idea[1], idea[0])}</p>
+        <div ref={ref} data-stage className="mt-3">
+          <div
+            ref={box}
+            className="grid gap-y-4"
+            style={{
+              columnGap: gap,
+              gridTemplateColumns: duel ? `minmax(0,1fr) ${MIDDLE}px minmax(0,1fr)` : beside ? 'repeat(2,minmax(0,1fr))' : 'minmax(0,1fr)',
+            }}
+          >
             <div className="min-w-0"><GreedySide now={Math.min(now, GREEDY_RESTS)} width={plotWidth} height={plotHeight} /></div>
-            <div className={`min-w-0 transition-opacity duration-500 motion-reduce:transition-none ${now < LINES_AT ? 'opacity-40' : ''}`}>
+            <div className={`min-w-0 transition-opacity duration-500 motion-reduce:transition-none ${duel ? 'order-last' : ''} ${now < LINES_AT ? 'opacity-40' : ''}`}>
               <TrainedSide start={shown} time={time} appeared={appeared} now={Math.min(now, WAVE)} width={plotWidth} height={plotHeight} />
             </div>
+            <div className="flex min-w-0 flex-col justify-center gap-2.5" style={duel || !beside ? undefined : { gridColumn: 'span 2' }}>
+              <Captions
+                story={story}
+                captions={CAPTIONS}
+                answer={answer}
+                longest={learning}
+                className="items-center text-center text-base font-medium leading-[1.4rem] text-slate-900"
+              />
+              <Playback story={story} />
+              <ol
+                aria-label={pick(`GradTree from ${RUNS.length} random starts: wrong dots`, `GradTree mit ${RUNS.length} Zufallsstarts: falsche Punkte`)}
+                className={`grid gap-1.5 ${wide && !duel ? 'grid-cols-12' : beside ? 'grid-cols-6' : 'grid-cols-4'}`}
+              >
+                {STARTS.map((slot, start) => {
+                  const current = start === shown && now >= LINES_AT
+                  const live = current && time < 1
+                  const known = now >= slot.to && !live
+                  return (
+                    <Tile
+                      key={start}
+                      start={start}
+                      value={known ? RUN_WRONG[start] : live && begun ? wrongNow : ''}
+                      known={known}
+                      current={current}
+                      live={live}
+                      onPlay={replayStart}
+                    />
+                  )
+                })}
+              </ol>
+              <p className="text-center text-xs leading-4 text-slate-700">
+                {pick(
+                  '✕ worse than step by step. Click one to watch it.',
+                  '✕ schlechter als Schritt für Schritt. Klicken zum Ansehen.',
+                )}
+              </p>
+            </div>
           </div>
-          <Captions
-            story={story}
-            captions={CAPTIONS}
-            answer={answer}
-            longest={learning}
-            className="mx-auto mt-3 max-w-3xl items-center text-center text-base font-medium leading-6 text-slate-900 sm:text-lg sm:leading-7"
-          />
-          <ol
-            aria-label={pick(`GradTree from ${RUNS.length} random starts: wrong dots`, `GradTree mit ${RUNS.length} Zufallsstarts: falsche Punkte`)}
-            className={`mt-4 grid gap-1.5 ${wide ? 'grid-cols-12' : beside ? 'grid-cols-6' : 'grid-cols-4'}`}
-          >
-            {STARTS.map((slot, start) => {
-              const current = start === shown && now >= LINES_AT
-              const live = current && time < 1
-              const known = now >= slot.to && !live
-              return (
-                <Tile
-                  key={start}
-                  start={start}
-                  value={known ? RUN_WRONG[start] : live && begun ? wrongNow : ''}
-                  known={known}
-                  current={current}
-                  live={live}
-                  onPlay={replayStart}
-                />
-              )
-            })}
-          </ol>
         </div>
-        <p className="mt-3 text-center text-xs leading-5 text-slate-700">
-          {pick(
-            `Wrong dots per random start; ✕ marks those worse than step by step (${GREEDY_WRONG}). Click one to watch it learn. Ringed dots are on the wrong side.`,
-            `Falsche Punkte je Zufallsstart; ✕ heißt schlechter als Schritt für Schritt (${GREEDY_WRONG}). Klicken Sie einen an, um ihm beim Lernen zuzusehen. Umrandete Punkte liegen auf der falschen Seite.`,
-          )}
-        </p>
-        <p className="mx-auto mt-5 max-w-3xl border-t border-slate-200 pt-4 text-xs leading-5 text-slate-600">
-          {pick(
-            'Made-up dots, chosen so that the difference is large. Right: twelve recorded runs of a simplified training, each shown up to the moment the training itself scores best; mistakes are counted on the dots both trees learn from. In the paper, on new data: GradTree came first on 13 of 22 two-class datasets, CART on 6; with more classes CART was ahead overall.',
-            'Erfundene Punkte, so gewählt, dass der Unterschied groß ist. Rechts zwölf aufgezeichnete Läufe eines vereinfachten Trainings, jeder bis zu dem Moment, den das Training selbst am besten bewertet; gezählt wird auf den Punkten, aus denen beide Bäume lernen. Im Paper, auf neuen Daten: GradTree auf 13 von 22 Datensätzen mit zwei Klassen vorn, CART auf 6; bei mehr Klassen lag CART insgesamt vorn.',
-          )}
-        </p>
+        <div className="mt-3 flex flex-col gap-3 border-t border-slate-200 pt-3 sm:flex-row sm:items-start sm:justify-between sm:gap-8">
+          <PaperLink paper={paper} className="shrink-0 sm:order-last" />
+          <DataNote
+            short={[
+              'Umrandete Punkte liegen auf der falschen Seite. Erfundene Punkte, so gewählt, dass der Unterschied groß ist; die zwölf Läufe sind aus einem vereinfachten Training aufgezeichnet.',
+              'Ringed dots are on the wrong side. Made-up dots, chosen so that the difference is large; the twelve runs are recorded from a simplified training.',
+            ]}
+            more={[
+              'Jeder Lauf ist bis zu dem Moment gezeigt, den das Training selbst am besten bewertet; gezählt wird auf den Punkten, aus denen beide Bäume lernen. Im Paper, auf neuen Daten: GradTree auf 13 von 22 Datensätzen mit zwei Klassen vorn, CART auf 6; bei mehr Klassen lag CART insgesamt vorn.',
+              'Each run is shown up to the moment the training itself scores best; mistakes are counted on the dots both trees learn from. In the paper, on new data: GradTree came first on 13 of 22 two-class datasets, CART on 6; with more classes CART was ahead overall.',
+            ]}
+          />
+        </div>
       </div>
     </article>
   )
