@@ -63,7 +63,7 @@ export const COMPETITIONS = [
     steps: [[0.495, 0.51, 0.428, 0.408, 0.518, 0.298, 0.496, 0.498], [0.557, 0.521, 0.5, 0.376, 0.499, 0.293, 0.962, 0.531], [0.991, 0.991, 0.99, 0.985, 0.992, 0.346, 0.991, 0.991]],
     focus: [6, 5],
     did: ['Markiert, ob ein Wert mehrfach vorkommt und mit welchem Ergebnis.', 'Marked whether a value recurs, and with which outcome.'],
-    result: ['GRANDE steigt von 50 auf 96, vier andere nur um 1 bis 7 Punkte, drei fallen leicht. Mit dem letzten Schritt erreichen alle außer ResNet mindestens 98.', 'GRANDE rises from 50 to 96, four others by only 1 to 7 points, three slip slightly. With the last step all but ResNet reach at least 98.'],
+    result: ['GRANDE steigt von 50 auf 96, vier andere nur um 1 bis 7, drei fallen leicht. Am Ende erreichen alle außer ResNet mindestens 98.', 'GRANDE rises from 50 to 96, four others by only 1 to 7 points, three slip slightly. With the last step all but ResNet reach at least 98.'],
   },
   {
     name: ['Homesite', 'Homesite'],

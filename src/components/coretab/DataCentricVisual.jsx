@@ -319,7 +319,7 @@ const Kinds = memo(() => {
 
 const NOTE = {
   short: [
-    'Echte Werte aus Tabelle 13 bis 16; Mittel wie in Abbildung 4; die Abstände haben wir daraus berechnet. Jeder Wert ist ein einzelner Lauf, kleine Unterschiede können Zufall sein. Zehn nach festen Kriterien gewählte Kaggle-Wettbewerbe, nicht alle Teilnehmenden sind Fachleute.',
+    'Echte Werte aus Tabelle 13 bis 16; Mittel wie in Abb. 4, Abstände von uns berechnet. Jeder Wert ist ein einzelner Lauf, kleine Unterschiede können Zufall sein. Zehn nach Kriterien gewählte Kaggle-Wettbewerbe; nicht alle dort sind Fachleute.',
     'Real values from Tables 13 to 16; averages as in Figure 4; we computed the gaps from them. Each value is a single run, so small differences may be chance. Ten Kaggle competitions chosen by set criteria; not all participants are experts.',
   ],
   more: [
