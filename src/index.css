@@ -455,17 +455,19 @@
    list is off screen or a window covers it (`data-resting`), and do not move at
    all under reduced motion. */
 @media (prefers-reduced-motion: no-preference) {
-  [data-loop] :is(.thumb-grow, .thumb-arrive, .thumb-fade, .thumb-cut) {
+  [data-loop] :is(.thumb-grow, .thumb-arrive, .thumb-show, .thumb-fade, .thumb-cut) {
     animation: 5s cubic-bezier(0.4, 0, 0.2, 1) calc(var(--turn) + var(--after, 0s)) infinite both;
   }
   [data-loop] .thumb-grow { animation-name: thumb-grow; }
   [data-loop] .thumb-arrive { animation-name: thumb-arrive; }
+  [data-loop] .thumb-show { animation-name: thumb-show; }
   [data-loop] .thumb-fade { animation-name: thumb-fade; }
   [data-loop] .thumb-cut { animation-name: thumb-cut; }
   [data-resting] [data-loop] * { animation-play-state: paused !important; }
 }
 @keyframes thumb-grow { 0%, 100% { transform: scaleY(0); } 18%, 90% { transform: none; } }
 @keyframes thumb-arrive { 0%, 100% { opacity: 0; transform: translateX(14px); } 15%, 90% { opacity: 1; transform: none; } }
+@keyframes thumb-show { 0%, 100% { opacity: 0; } 12%, 90% { opacity: 1; } }
 @keyframes thumb-fade { 0%, 100% { opacity: 1; } 22%, 88% { opacity: 0.35; } }
 @keyframes thumb-cut { 0%, 100% { transform: var(--from); } 38%, 88% { transform: none; } }
 
