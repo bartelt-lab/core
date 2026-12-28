@@ -6,9 +6,9 @@
  *   node scripts/check-paper-animation.mjs <paper id> [address of the dev server]
  *
  * It fails when the window has to scroll on a laptop, the height changes while
- * the story plays, text is smaller than 12 px or the page is wider than the
- * screen, when nothing moves for long, or when a caption is gone before it can
- * be read. It writes captures to a temporary folder: look at them, in both
+ * the story plays, text is smaller than 12 px or lies on other text, the page is
+ * wider than the screen, nothing moves for long, or a caption is gone before it
+ * can be read. It writes captures to a temporary folder: look at them, in both
  * languages and themes. It cannot tell whether what the animation says is true.
  * Rules and reasons: wiki/paper-animations.md. Takes about a minute.
  */
@@ -111,8 +111,40 @@ const measure = (preview) => preview.evaluate((root) => {
       smallest = Math.min(smallest, parseFloat(getComputedStyle(element).fontSize))
     }
   }
+  // Lines of text that lie on top of each other, leaving out what is not shown.
+  const shown = (element) => {
+    for (let at = element; at !== root; at = at.parentElement) if (getComputedStyle(at).opacity < 0.05 || getComputedStyle(at).visibility === 'hidden') return false
+    return true
+  }
+  // The part of a line that the boxes around it do not cut off.
+  const cut = (element, { left, right, top, bottom }) => {
+    const box = { left, right, top: top + 3, bottom: bottom - 3 }
+    for (let at = element; at !== root; at = at.parentElement) {
+      if (getComputedStyle(at).overflow === 'visible') continue
+      const edge = at.getBoundingClientRect()
+      box.left = Math.max(box.left, edge.left)
+      box.right = Math.min(box.right, edge.right)
+      box.top = Math.max(box.top, edge.top)
+      box.bottom = Math.min(box.bottom, edge.bottom)
+    }
+    return box
+  }
+  const lines = []
+  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT)
+  while (walker.nextNode()) {
+    const node = walker.currentNode
+    const element = node.parentElement
+    if (!node.data.trim() || element.closest('svg, .sr-only') || !shown(element)) continue
+    const range = document.createRange()
+    range.selectNodeContents(node)
+    for (const line of range.getClientRects()) lines.push({ text: node.data.trim(), ...cut(element, line) })
+  }
+  const covered = new Set()
+  lines.forEach((a, index) => lines.slice(index + 1).forEach((b) => {
+    if (a.text !== b.text && Math.min(a.right, b.right) - Math.max(a.left, b.left) > 3 && Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) > 3) covered.add(`"${a.text}" and "${b.text}"`)
+  }))
   const scroller = root.closest('.overflow-y-auto')
-  return { smallest, scrolls: scroller.scrollHeight - scroller.clientHeight, wider: document.documentElement.scrollWidth - window.innerWidth }
+  return { covered: [...covered], smallest, scrolls: scroller.scrollHeight - scroller.clientHeight, wider: document.documentElement.scrollWidth - window.innerWidth }
 })
 
 const check = async (view) => {
@@ -142,11 +174,12 @@ const check = async (view) => {
   }
   await height()
   await page.screenshot({ path: path.join(out, `${name}-last.png`) })
-  const { smallest, scrolls, wider } = await measure(preview)
+  const { covered, smallest, scrolls, wider } = await measure(preview)
   if (view.width >= LAPTOP && scrolls > 0) problems.push(`does not fit the window, ${scrolls} px too tall`)
   if (heights.size > 1) problems.push(`height changes: ${[...heights].join(', ')} px`)
   if (smallest < 12) problems.push(`text of ${smallest} px`)
   if (wider > 0) problems.push(`page ${wider} px wider than the screen`)
+  covered.slice(0, 3).forEach((pair) => problems.push(`text on top of text: ${pair}`))
   errors.forEach((error) => problems.push(`error: ${error}`))
   console.log(`${problems.length ? 'FAIL' : 'ok  '} ${name}${report}${problems.map((problem) => `\n       ${problem}`).join('')}`)
   await page.context().close()

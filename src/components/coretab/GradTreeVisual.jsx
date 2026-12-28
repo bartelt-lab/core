@@ -169,7 +169,7 @@ const Plot = ({ width, height, regions, lines, label, now }) => {
 
 const Panel = ({ name, method, tree, height, width, label, now }) => {
   const { pick } = useLanguage()
-  const narrow = width < 160
+  const narrow = width < 220
   return (
     <>
       <div className={narrow ? '' : 'flex h-11 items-end justify-between gap-3 px-3'}>

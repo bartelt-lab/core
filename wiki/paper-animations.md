@@ -156,8 +156,8 @@ node scripts/check-paper-animation.mjs <paper id>
 ```
 
 It opens the animation the way a visitor does, at eight window sizes, and fails
-when it does not fit, changes its height, rests too long at the start, or has a
-caption that goes too fast. It takes about a minute and prints the folder with its captures.
+when it does not fit, changes its height, has text lying on other text, rests too
+long at the start, or has a caption that goes too fast. It takes about a minute and prints the folder with its captures.
 Give the address as a second argument if the server is not on port 5173.
 
 It cannot see whether the picture is clear or true. Look at the captures yourself,
