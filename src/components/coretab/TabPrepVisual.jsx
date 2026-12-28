@@ -19,15 +19,15 @@ const BEST = TREES.divide
 // It ends on the division again.
 const ACTS = [
   { name: 'none', begin: 0, turn: 0, grow: 700, ready: 5400 },
-  { name: 'divide', begin: 6700, turn: 3000, grow: 10200, ready: 11000 },
-  { name: 'times', begin: 13200, turn: 800, grow: 14000, ready: 14600 },
-  { name: 'minus', begin: 14900, turn: 800, grow: 15700, ready: 16300 },
-  { name: 'plus', begin: 16600, turn: 800, grow: 17400, ready: 18000 },
-  { name: 'divide', begin: 18400, turn: 800, grow: 19200, ready: 19500 },
+  { name: 'divide', begin: 7100, turn: 3000, grow: 10600, ready: 11400 },
+  { name: 'times', begin: 13600, turn: 800, grow: 14400, ready: 15000 },
+  { name: 'minus', begin: 15300, turn: 800, grow: 16100, ready: 16700 },
+  { name: 'plus', begin: 17000, turn: 800, grow: 17800, ready: 18400 },
+  { name: 'divide', begin: 18800, turn: 800, grow: 19600, ready: 19900 },
 ]
-const KINDS_AT = 18400
-const GAP_AT = 21900
-const STORY_MS = 25000
+const KINDS_AT = 18800
+const GAP_AT = 22300
+const STORY_MS = 26500
 const TRIAL_MS = 3000
 
 // Figure 12 of the paper: how often a model with TabPrep beats itself without.
@@ -44,39 +44,33 @@ const NEW_BEST = 24
 
 const KINDS = [
   { name: ['Rechnen', 'Calculate'], example: ['Preis ÷ Fläche, wie oben', 'price ÷ size, as above'] },
-  { name: ['Gruppenvergleich', 'Compare within a group'], example: ['Preis ÷ Mittel im Stadtteil', 'price ÷ average in the district'] },
-  { name: ['Zahlen als Namen', 'Numbers as names'], example: ['mittleres Ergebnis je PLZ und Etage', 'average outcome per postcode and floor'] },
+  { name: ['Nach Gruppen', 'By group'], example: ['Preis ÷ Mittel im Stadtteil', 'price ÷ average in the district'] },
+  { name: ['Zahlen als Namen', 'Numbers as names'], example: ['Anteil teurer Wohnungen je PLZ und Etage', 'share of expensive flats by postcode, floor'] },
 ]
 
 const CAPTIONS = [
-  { from: 0, text: ['Ist eine Wohnung teuer für ihre Größe? Ein Entscheidungsbaum schneidet die Daten gerade, immer nach einer Spalte.', 'Is a flat expensive for its size? A decision tree cuts the data straight, by one column at a time.'] },
-  { from: 3300, text: [
-    `Die wahre Grenze verläuft schräg. Die Schnitte bilden eine Treppe: ${NONE.cuts} Stück, und trotzdem sind ${NONE.wrong[NONE.cuts]} von 1.000 neuen Wohnungen falsch.`,
-    `The true border is slanted. The cuts form a staircase: ${NONE.cuts} of them, and still ${NONE.wrong[NONE.cuts]} of 1,000 new flats are wrong.`,
+  { from: 0, text: ['Teuer für die Größe? Ein Entscheidungsbaum prüft je Schnitt eine Spalte.', 'Expensive for its size? A decision tree checks one column per cut.'] },
+  { from: 3600, text: [
+    `Die wahre Grenze ist schräg: ${NONE.cuts} Schnitte, doch ${NONE.wrong[NONE.cuts]} von 1.000 falsch.`,
+    `The true border is slanted: ${NONE.cuts} cuts, yet ${NONE.wrong[NONE.cuts]} of 1,000 are wrong.`,
   ] },
-  { from: 6700, text: ['TabPrep ändert nicht das Modell, sondern ergänzt Spalten, die aus den alten berechnet sind. Hier: Preis geteilt durch Fläche.', 'TabPrep does not change the model. It adds columns computed from the old ones. Here: price divided by size.'] },
-  { from: 10200, text: [
-    `In der neuen Spalte liegt die Grenze waagerecht: ${BEST.cuts} Schnitt genügt, ${BEST.wrong[BEST.cuts]} von 1.000 neuen Wohnungen sind falsch.`,
-    `In the new column the border lies level: ${BEST.cuts} cut is enough, ${BEST.wrong[BEST.cuts]} of 1,000 new flats are wrong.`,
+  { from: 7100, text: ['TabPrep ergänzt Spalten, berechnet aus den alten: Preis ÷ Fläche.', 'TabPrep adds columns computed from the old ones: price ÷ size.'] },
+  { from: 10600, text: [
+    `Jetzt genügt ${BEST.cuts} Schnitt, nur ${BEST.wrong[BEST.cuts]} von 1.000 sind falsch.`,
+    `Now ${BEST.cuts} cut is enough, and only ${BEST.wrong[BEST.cuts]} of 1,000 are wrong.`,
   ] },
-  { from: 13200, text: [
-    'Welche Spalte hilft, weiß man vorher nicht. TabPrep ergänzt viele, das Modell wählt aus: × und + lässt dieser Baum liegen, − hilft wenig.',
-    'Which column helps is not known beforehand. TabPrep adds many and the model picks: this tree leaves × and + unused, and − helps little.',
-  ] },
-  { from: KINDS_AT, text: [
-    'Rechnen ist nur eine von drei Arten. Im Paper werden damit alle vier getesteten Modelle besser, im Mittel über 51 echte Datensätze.',
-    'Calculating is only one of three kinds. In the paper, all four models tested get better with them, on average over 51 real datasets.',
-  ] },
+  { from: 13600, text: ['Andere Spalten helfen diesem Baum kaum oder gar nicht. TabPrep ergänzt viele, das Modell wählt aus.', 'Other columns help this tree little or not at all. TabPrep adds many and the model picks.'] },
+  { from: KINDS_AT, text: ['Auf 51 echten Datensätzen werden alle vier getesteten Modelle im Mittel besser.', 'On 51 real datasets, all four models tested get better on average.'] },
   { from: GAP_AT, text: [
-    'Auf 24 Datensätzen übertrifft ein Modell mit TabPrep den bisherigen Bestwert, auf 27 keines. Vergleiche, die nur Modelle testen, übersehen diesen Gewinn.',
-    'On 24 datasets a model with TabPrep beats the best earlier result, on 27 none does. Comparisons that only test models miss this gain.',
+    'Auf 24 davon übertrifft ein Modell mit TabPrep die 25 früheren Modelle. Vergleiche ohne neue Spalten übersehen das.',
+    'On 24 of them, a model with TabPrep beats the 25 earlier models. Comparisons without new columns miss this.',
   ] },
 ].map(({ from, text }) => ({ at: from / STORY_MS, text }))
 
 // Stands in for them under reduced motion, where the last picture is all there is.
 const SUMMARY = [
-  `Ein Entscheidungsbaum schneidet gerade und braucht für die schräge Grenze ${NONE.cuts} Schnitte, mit der neuen Spalte Preis ÷ Fläche nur ${BEST.cuts}. TabPrep ergänzt viele solche Spalten, das Modell wählt aus. Das bringt neue Bestwerte auf 24 von 51 echten Datensätzen.`,
-  `A decision tree cuts straight and needs ${NONE.cuts} cuts for the slanted border, but only ${BEST.cuts} with the new column price ÷ size. TabPrep adds many such columns and the model picks. That gives new best results on 24 of 51 real datasets.`,
+  `Ein Entscheidungsbaum schneidet gerade und braucht für die schräge Grenze ${NONE.cuts} Schnitte, mit der neuen Spalte Preis ÷ Fläche nur ${BEST.cuts}. TabPrep ergänzt viele solche Spalten, das Modell wählt aus. Auf 24 von 51 echten Datensätzen übertrifft ein Modell mit TabPrep die 25 früheren Modelle.`,
+  `A decision tree cuts straight and needs ${NONE.cuts} cuts for the slanted border, but only ${BEST.cuts} with the new column price ÷ size. TabPrep adds many such columns and the model picks. On 24 of 51 real datasets, a model with TabPrep beats the 25 earlier models.`,
 ]
 
 const clamp = (value) => Math.min(1, Math.max(0, value))
@@ -156,7 +150,7 @@ const Sheet = memo(({ from, to, turned, rows, narrow }) => {
         )
       })}
       <p className="h-5 border-b border-r border-slate-200 bg-slate-50 px-2 text-xs leading-5 text-slate-600">
-        {pick(`${rows} of ${FLATS.length} flats; all of them are dots`, `${rows} von ${FLATS.length} Wohnungen; alle sind Punkte`)}
+        {pick(`${rows} of ${FLATS.length} flats; the plot shows all`, `${rows} von ${FLATS.length} Wohnungen; das Bild zeigt alle`)}
       </p>
     </div>
   )
@@ -194,16 +188,46 @@ const Choice = memo(({ name, cuts, wrong, state, current, narrow, onChoose }) =>
 })
 Choice.displayName = 'Choice'
 
-// What the paper found, below the example. `kinds`, `rates` and `gap` run from
-// 0 to 1 as each part comes up.
-const Findings = memo(({ kinds, rates, gap, wide }) => {
+// Runs from 0 to 1 once the element it is on comes into view, `wait` later.
+const useArrival = (still, wait, length) => {
+  const ref = useRef(null)
+  const [time, setTime] = useState(0)
+  useEffect(() => {
+    if (still) return undefined
+    let frame = 0
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return
+      observer.disconnect()
+      const start = performance.now() + wait
+      frame = requestAnimationFrame(function tick(now) {
+        const at = clamp((now - start) / length)
+        setTime(at)
+        if (at < 1) frame = requestAnimationFrame(tick)
+      })
+    }, { threshold: 0.3 })
+    observer.observe(ref.current)
+    return () => {
+      observer.disconnect()
+      cancelAnimationFrame(frame)
+    }
+  }, [still, wait, length])
+  return [ref, still ? 1 : ease(time)]
+}
+
+// What the paper found, below the example. It counts up by itself as soon as it
+// is seen, so that nobody has to wait for the story; the story only points to
+// the part it speaks of: `kinds` runs from 0 to 1, `told` is 1 or 2.
+const Findings = memo(({ kinds, told, wide, still }) => {
   const { pick } = useLanguage()
+  const [ref, rates] = useArrival(still, 900, 1600)
+  const gap = rates
+  const part = (number) => `rounded-md transition-shadow duration-300 motion-reduce:transition-none ${told === number ? 'shadow-[0_0_0_5px_rgb(var(--bg-yellow-100))]' : ''}`
   const heading = 'text-[13px] font-bold leading-[1.15rem] text-slate-950'
   const counted = Math.round(gap * NEW_BEST)
   return (
-    <div className={`grid gap-x-7 gap-y-5 border-t border-slate-300 bg-slate-50 px-4 py-4 text-xs leading-[1.1rem] text-slate-700 sm:px-6 ${wide ? 'grid-cols-[1.1fr_1fr_0.95fr] !py-2' : 'sm:grid-cols-2'}`}>
+    <div ref={ref} className={`grid gap-x-7 gap-y-5 border-t border-slate-300 bg-slate-50 px-4 py-4 text-xs leading-[1.1rem] text-slate-700 sm:px-6 ${wide ? 'grid-cols-[1.1fr_1fr_0.95fr] !py-2' : 'sm:grid-cols-2'}`}>
       <div>
-        <p className={heading}>{pick('TabPrep adds three kinds of columns, e.g.', 'TabPrep ergänzt drei Arten von Spalten, z. B.')}</p>
+        <p className={heading}>{pick('TabPrep adds three kinds of columns', 'TabPrep ergänzt drei Arten von Spalten')}</p>
         <ol className="mt-1 space-y-0.5">
           {KINDS.map(({ name, example }, index) => (
             <li key={name[1]} className={`flex gap-2 rounded px-1 ${kinds * 3 > index && kinds * 3 <= index + 1 ? 'bg-yellow-100' : ''}`}>
@@ -213,8 +237,8 @@ const Findings = memo(({ kinds, rates, gap, wide }) => {
           ))}
         </ol>
       </div>
-      <div>
-        <p className={heading}>{pick('Real data: win rate with vs. without TabPrep', 'Echte Daten: Siegquote mit gegen ohne TabPrep')}</p>
+      <div className={part(1)}>
+        <p className={heading}>{pick('Real data: how often with TabPrep beats without', 'Echte Daten: So oft ist mit TabPrep besser als ohne')}</p>
         <ul className="mt-1 grid grid-cols-[fit-content(62%)_minmax(1.5rem,1fr)_2.25rem] items-center gap-x-2">
           {WIN_RATES.map(({ name, rate }) => (
             <li key={rate} className="contents">
@@ -227,18 +251,18 @@ const Findings = memo(({ kinds, rates, gap, wide }) => {
           ))}
         </ul>
       </div>
-      <div className={wide ? '' : 'sm:col-span-2'}>
+      <div className={`${part(2)} ${wide ? '' : 'sm:col-span-2'}`}>
         <p className={heading}>
-          {pick('Real data: new best on', 'Echte Daten: Bestwert auf')}
+          {pick('Real data: new best on', 'Neuer Bestwert auf')}
           <span className="ml-1 inline-block w-[1.4em] text-center tabular-nums">{gap ? counted : '–'}</span>
-          {pick(` of ${DATASETS} datasets`, ` von ${DATASETS} Datensätzen`)}
+          {pick(` of ${DATASETS} datasets`, ` von ${DATASETS} echten Datensätzen`)}
         </p>
         <div className="mt-1.5 grid max-w-md gap-[3px]" style={{ gridTemplateColumns: 'repeat(17, minmax(0, 1fr))' }} aria-hidden="true">
           {Array.from({ length: DATASETS }, (_, index) => (
             <span key={index} className={`h-3 rounded-[2px] border ${index < counted ? 'border-slate-700 bg-slate-600 dark:border-slate-300 dark:bg-slate-400' : 'border-slate-400 bg-white'}`} />
           ))}
         </div>
-        <p className="mt-1.5">{pick('The cost: LightGBM trains about 6 times as long.', 'Dafür trainiert LightGBM etwa 6-mal so lange.')}</p>
+        <p className="mt-1.5">{pick('Counting the two newest models as well: 19. LightGBM trains about 6 times as long with TabPrep.', 'Mit den zwei neuesten Modellen im Vergleich: 19. LightGBM trainiert mit TabPrep etwa 6-mal so lange.')}</p>
       </div>
     </div>
   )
@@ -373,7 +397,7 @@ const TabPrepVisual = ({ paper, idea }) => {
               turned={act.turned}
               grown={act.grown}
               born={clamp((now + 60) / 1300)}
-              border={ease(clamp((now - 3300) / 500))}
+              border={ease(clamp((now - 3600) / 500))}
               width={plotWidth}
               height={height}
               label={pick(
@@ -413,20 +437,20 @@ const TabPrepVisual = ({ paper, idea }) => {
       </div>
       <Findings
         kinds={done ? 0 : clamp((now - KINDS_AT) / (GAP_AT - KINDS_AT))}
-        rates={ease(clamp((now - KINDS_AT - 600) / 1600))}
-        gap={ease(clamp((now - GAP_AT) / 1600))}
+        told={done || now < KINDS_AT ? 0 : now < GAP_AT ? 1 : 2}
         wide={wide}
+        still={still}
       />
       <div className={`flex flex-col gap-3 border-t border-slate-300 px-4 py-4 sm:px-6 ${wide ? '!flex-row items-start gap-8 !py-2' : ''}`}>
         <DataNote
           className="flex-1"
           short={[
-            `Oben: erfundene Wohnungen mit unserer Regel, teuer über ${LIMIT}.000 € pro m²; eine typische von 201 Ziehungen. Ein Baum, der wächst, bis alle Punkte stimmen. Auf drei Datensätzen dieser Art im Paper kamen neuronale Netze besser zurecht (Abb. 18). Echte Zahlen: Abb. 1 und 12, Tab. 15.`,
-            `Above: made-up flats with our own rule, expensive over €${LIMIT},000 per m²; a typical one of 201 draws. One tree, grown until every dot is right. On three datasets of this kind in the paper, neural networks coped better (Figure 18). Real numbers: Figures 1 and 12, Table 15.`,
+            `Oben: ${FLATS.length} erfundene Wohnungen, teuer über ${LIMIT}.000 € pro m² (unsere Regel), gewählt aus der Mitte von 201 Ziehungen. Bei so wenigen Zeilen raten die Autoren von TabPrep ab. Neuronale Netze kamen in drei solchen Tests ohne neue Spalten besser zurecht als Bäume (Abb. 18). Echte Zahlen: Abb. 1 und 12, Tab. 15.`,
+            `Above: ${FLATS.length} made-up flats, expensive over €${LIMIT},000 per m² (our rule), picked from the middle of 201 draws. With so few rows the authors advise against TabPrep. In three such tests, neural networks coped better than trees without new columns (Figure 18). Real numbers: Figures 1 and 12, Table 15.`,
           ]}
           more={[
-            'Lernt der Baum aus 1.000 statt 60 Wohnungen, wird die Treppe feiner: im Mittel noch 26 von 1.000 falsch, bei 33 Schnitten. Mit einer anderen Regel hilft eine andere Rechnung. Siegquote: Anteil der gewonnenen Vergleiche über 51 Datensätze gegen dasselbe Modell ohne TabPrep, beide mit gleich vielen Einstellungen getestet und kombiniert; im Rest war es gleich gut oder schlechter. Neues bestes Ergebnis: besser als die 25 früheren Modelle des Benchmarks TabArena; zählt man die zwei neuesten Modelle dazu, sind es 19. TabPrep war in einem Viertel der getesteten Einstellungen an. Ein LightGBM trainiert im Median 6-mal so lange. Immer eingeschaltet, war TabPrep für TabM und TabPFN-2.5 nicht immer besser. Unter 500 Zeilen raten die Autoren davon ab.',
-            'If the tree learns from 1,000 flats instead of 60, the staircase gets finer: typically 26 of 1,000 wrong, with 33 cuts. With another rule, another calculation helps. Win rate: share of comparisons won over 51 datasets against the same model without TabPrep, both tested with equally many settings and combined; in the rest it was level or worse. New best result: better than the 25 earlier models of the TabArena benchmark; counting the two newest models as well, it is 19. TabPrep was on in a quarter of the settings tested. One LightGBM trains 6 times as long in the median. Always on, TabPrep was not always better for TabM and TabPFN-2.5. Below 500 rows the authors advise against it.',
+            'Ein einzelner Baum, der wächst, bis alle 60 Punkte stimmen; mit höchstens zwei oder drei Ebenen macht er hier mehr Fehler. Ein lineares Modell mit üblichen Einstellungen macht hier auch ohne neue Spalte deutlich weniger Fehler als der Baum, denn die Grenze ist eine Gerade. Lernt der Baum aus 1.000 statt 60 Wohnungen, wird die Treppe feiner: im Mittel noch 26 von 1.000 falsch, bei 33 Schnitten. Mit einer anderen Regel hilft eine andere Rechnung. Wie oft besser: Anteil der gewonnenen Vergleiche über 51 Datensätze gegen dasselbe Modell ohne TabPrep, beide mit gleich vielen Einstellungen getestet und kombiniert; im Rest war es gleich gut oder schlechter; bei LightGBM nennt der Text 85 %, Abbildung 12 zeigt 87 %. Neues bestes Ergebnis: besser als die 25 früheren Modelle des Benchmarks TabArena; zählt man die zwei neuesten Modelle dazu, sind es 19. TabPrep war in einem Viertel der getesteten Einstellungen an. Ein LightGBM trainiert im Median 6-mal so lange, das lineare Modell 17-mal. Immer eingeschaltet, war TabPrep für TabM und TabPFN-2.5 nicht immer besser.',
+            'One tree, grown until all 60 dots are right; limited to two or three levels it makes more mistakes here. A linear model with usual settings makes far fewer mistakes than the tree here even without a new column, because the border is a straight line. If the tree learns from 1,000 flats instead of 60, the staircase gets finer: typically 26 of 1,000 wrong, with 33 cuts. With another rule, another calculation helps. How often better: share of comparisons won over 51 datasets against the same model without TabPrep, both tested with equally many settings and combined; in the rest it was level or worse; for LightGBM the text says 85%, Figure 12 shows 87%. New best result: better than the 25 earlier models of the TabArena benchmark; counting the two newest models as well, it is 19. TabPrep was on in a quarter of the settings tested. One LightGBM trains 6 times as long in the median, the linear model 17 times. Always on, TabPrep was not always better for TabM and TabPFN-2.5.',
           ]}
         />
         <PaperLink paper={paper} className="shrink-0" />

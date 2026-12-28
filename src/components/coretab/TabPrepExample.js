@@ -68,14 +68,15 @@ const holds = (limits, cells) => limits.every(({ column, at, above }) => (cells[
 
 // Grows a tree until every row is right, always making the most useful cut
 // next. Returns the state after each cut: the regions, each with the cuts that
-// bound it, and the latest cut with the region it divides.
-export const growTree = (flats, calculation) => {
+// bound it, and the latest cut with the region it divides. `depth` limits how
+// many cuts may follow each other (scripts/tabprep-example.mjs).
+export const growTree = (flats, calculation, depth = Infinity) => {
   const rows = flats.map((flat) => ({ flat, cells: cellsOf(flat, calculation) }))
   const region = (limits, inside) => ({ limits, inside, expensive: isExpensive(inside), next: bestCut(inside) })
   const steps = [{ regions: [region([], rows)] }]
   for (;;) {
     const { regions } = steps[steps.length - 1]
-    const open = regions.filter(({ next }) => next)
+    const open = regions.filter(({ next, limits }) => next && limits.length < depth)
     if (!open.length) return steps
     const divided = open.reduce((a, b) => (b.next.gain > a.next.gain ? b : a))
     const { column, at } = divided.next

@@ -25,8 +25,8 @@ export const PAPER_VISUALS = {
   },
   tschalzev2026tabprep: {
     idea: [
-      'Benchmarks lassen Feature Engineering aus, also das Berechnen neuer Spalten. TabPrep zeigt, was dadurch fehlt.',
-      'Benchmarks skip feature engineering, computing new columns from old ones. TabPrep shows what they miss.',
+      'Heutige Tabellen-Benchmarks lassen Feature Engineering aus, das Berechnen neuer Spalten. TabPrep zeigt, was fehlt.',
+      'Today’s tabular benchmarks leave out feature engineering: computing new columns. TabPrep shows what they miss.',
     ],
     height: 'min-h-[108rem] sm:min-h-[79rem] lg:min-h-[min(42rem,calc(100vh-5.25rem))]',
     Visual: lazy(() => import('./TabPrepVisual')),
