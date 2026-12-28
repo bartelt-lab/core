@@ -15,13 +15,14 @@ const INK = 'rgb(var(--tx-slate-800))'
 const HALO = 'rgb(var(--bg-white))'
 const SQUARE = { x0: 0, x1: 1000, y0: 0, y1: 1000 }
 
-// The story in milliseconds: the greedy cuts one by one, then the right side
+// The story in milliseconds: the dots pop up and the first cut follows at once,
+// so that it is seen to play; then the other greedy cuts one by one, then the right side
 // with its first start, then the other starts by themselves, the first two of
 // them more slowly. It ends on the first start again, one of the best.
-const GREEDY_AT = [3400, 4760, 6120]
+const GREEDY_AT = [900, 2700, 4000]
 const CUT_TIME = 850
-const LINES_AT = 7650
-const FIRST = { begin: LINES_AT, from: 8500, to: 12100, end: 14300 }
+const LINES_AT = 5300
+const FIRST = { begin: LINES_AT, from: 6100, to: 9500, end: 11500 }
 const PACE = (start) => (start === 1 ? [500, 1800, 900] : start === 2 ? [500, 1800, 2400] : [350, 1150, 600])
 const STARTS = RUNS.slice(1).reduce((list, _, index) => {
   const begin = list[index].end
@@ -82,8 +83,8 @@ const FAILED = RUN_WRONG.filter((count) => count > GREEDY_WRONG).length
 
 const CAPTIONS = [
   { from: 0, text: ['Drei gerade Schnitte sollen Kreise von Rauten trennen: ein kleiner Entscheidungsbaum.', 'Three straight cuts should separate circles from diamonds: a small decision tree.'] },
-  { from: 3230, text: ['Üblich ist ein Schnitt nach dem anderen: Jeder ist im Moment der beste und bleibt dann fest.', 'The usual way goes step by step: each cut is the best one at that moment, then it stays put.'] },
-  { from: 7480, text: ['GradTree beginnt mit zufälligen Schnitten und verbessert alle gemeinsam in vielen kleinen Schritten, wie beim Training neuronaler Netze (Gradientenabstieg).', 'GradTree starts with random cuts and improves them all together in many small steps, the way neural networks are trained (gradient descent).'] },
+  { from: 2600, text: ['Üblich ist ein Schnitt nach dem anderen: Jeder ist im Moment der beste und bleibt dann fest.', 'The usual way goes step by step: each cut is the best one at that moment, then it stays put.'] },
+  { from: 5200, text: ['GradTree beginnt mit zufälligen Schnitten und verbessert alle gemeinsam in vielen kleinen Schritten, wie beim Training neuronaler Netze (Gradientenabstieg).', 'GradTree starts with random cuts and improves them all together in many small steps, the way neural networks are trained (gradient descent).'] },
   { from: FIRST.to, text: [
     `Bester Stand des ersten Starts: ${RUN_WRONG[0]} Punkt falsch statt ${GREEDY_WRONG}, bei gleich vielen Schnitten.`,
     `Best state of the first start: ${RUN_WRONG[0]} dot wrong instead of ${GREEDY_WRONG}, with the same number of cuts.`,
@@ -102,7 +103,7 @@ const CAPTIONS = [
 
 const KIND_FILL = ['fill-blue-600 dark:fill-blue-400', 'fill-orange-600 dark:fill-orange-400']
 
-const Plot = ({ width, height, regions, lines, label }) => {
+const Plot = ({ width, height, regions, lines, label, now }) => {
   const x = (value) => MARGIN + (value / 1000) * (width - 2 * MARGIN)
   const y = (value) => height - MARGIN - (value / 1000) * (height - 2 * MARGIN)
   const size = width < 160 ? 2.4 : width < 240 ? 3.2 : 3.8
@@ -147,10 +148,12 @@ const Plot = ({ width, height, regions, lines, label }) => {
       {POINTS.map((point) => {
         const [px, py, kind] = point
         const wrong = regions.some((region) => region.kind !== kind && holds(region.box, point))
-        const r = wrong ? size + 0.6 : size
+        // At the start a wave runs across the dots, left to right.
+        const born = ease(clamp((now - px * 0.7) / 400))
+        const r = (wrong ? size + 0.6 : size) * (0.5 + 0.5 * born + 0.6 * Math.sin(Math.PI * born))
         const look = {
           className: `${KIND_FILL[kind]} transition-opacity duration-200 motion-reduce:transition-none`,
-          opacity: wrong || regions.length === 0 ? 1 : 0.45,
+          opacity: (wrong || regions.length === 0 ? 1 : 0.45) * (0.4 + 0.6 * born),
           stroke: wrong ? INK : 'none',
           strokeWidth: 2,
         }
@@ -162,7 +165,7 @@ const Plot = ({ width, height, regions, lines, label }) => {
   )
 }
 
-const Panel = ({ name, method, tree, height, width, dimmed, label }) => {
+const Panel = ({ name, method, tree, height, width, dimmed, label, now }) => {
   const { pick } = useLanguage()
   const narrow = width < 160
   const started = tree.regions.length > 0
@@ -176,7 +179,7 @@ const Panel = ({ name, method, tree, height, width, dimmed, label }) => {
           ? pick(`of ${POINTS.length} wrong`, `von ${POINTS.length} falsch`)
           : pick(`of ${POINTS.length} dots wrong`, `von ${POINTS.length} Punkten falsch`)}
       </p>
-      <Plot width={width} height={height} regions={tree.regions} lines={tree.lines} label={label} />
+      <Plot width={width} height={height} regions={tree.regions} lines={tree.lines} label={label} now={now} />
     </div>
   )
 }
@@ -301,6 +304,7 @@ const GradTreeVisual = ({ paper }) => {
           name={pick('Step by step', 'Schritt für Schritt')}
           method={pick('greedy, as in CART: always the same', 'greedy, wie bei CART: immer gleich')}
           tree={left}
+          now={now}
           width={plotWidth}
           height={plotHeight}
           label={pick(
@@ -312,6 +316,7 @@ const GradTreeVisual = ({ paper }) => {
           name={pick('All together', 'Alle gemeinsam')}
           method={pick(`GradTree, start ${number} of ${RUNS.length}`, `GradTree, Start ${number} von ${RUNS.length}`)}
           tree={right}
+          now={now}
           width={plotWidth}
           height={plotHeight}
           dimmed={now < LINES_AT}
@@ -330,8 +335,12 @@ const GradTreeVisual = ({ paper }) => {
           <ol className={`mt-2 grid gap-1.5 ${wide ? 'grid-cols-12' : beside ? 'grid-cols-6' : 'grid-cols-4'}`}>
             {RUN_WRONG.map((count, start) => {
               const failed = count > GREEDY_WRONG
-              const known = now >= STARTS[start].to
               const current = start === shown && now >= LINES_AT
+              // While a start learns, its tile counts along with the picture.
+              const live = current && time < 1
+              const known = now >= STARTS[start].to && !live
+              const value = live ? countWrong(right.regions) : count
+              const visible = known || (live && right.regions.length > 0)
               return (
                 <li key={start}>
                   <button
@@ -344,14 +353,14 @@ const GradTreeVisual = ({ paper }) => {
                     onClick={() => play(start)}
                     className={`flex h-11 w-full items-center justify-center rounded-lg border-2 text-base font-bold tabular-nums transition hover:border-primary-600 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600 ${
                       !known
-                        ? 'border-dashed border-slate-300 bg-white'
+                        ? `${live ? 'border-slate-400 text-slate-700' : 'border-dashed border-slate-300'} bg-white`
                         : failed
                           ? 'border-red-700 bg-red-50 text-red-700 dark:border-red-400'
                           : 'border-primary-200 bg-primary-50 text-primary-800'
                     } ${current ? 'ring-2 ring-slate-900 ring-offset-2 ring-offset-slate-50 dark:ring-white dark:ring-offset-slate-950' : ''}`}
                   >
-                    <span className={`transition-opacity duration-300 motion-reduce:transition-none ${known ? '' : 'opacity-0'}`}>
-                      {failed && <span aria-hidden="true" className="mr-0.5 text-xs">✕</span>}{count}
+                    <span className={visible ? '' : 'opacity-0'}>
+                      {known && failed && <span aria-hidden="true" className="mr-0.5 text-xs">✕</span>}{value}
                     </span>
                   </button>
                 </li>

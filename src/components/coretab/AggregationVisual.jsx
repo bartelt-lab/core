@@ -92,10 +92,13 @@ const Stage = ({ progress, gone }) => {
   }, [])
 
   const at = layoutFor(width)
-  const flight = (order) => phase(progress, 0.46 + order * 0.009, 0.56 + order * 0.009)
-  const reveal = phase(progress, 0.28, 0.36)
-  const settle = phase(progress, 0.76, 0.84)
-  const compare = phase(progress, 0.84, 0.9)
+  // Something moves from the first moment on: the marks pop up in a wave, the
+  // ranking fills row by row, then the stars light up one after the other.
+  const popped = (index) => phase(progress, index * 0.0012, index * 0.0012 + 0.035)
+  const lit = (order) => phase(progress, 0.22 + order * 0.004, 0.27 + order * 0.004)
+  const flight = (order) => phase(progress, 0.42 + order * 0.009, 0.52 + order * 0.009)
+  const settle = phase(progress, 0.74, 0.82)
+  const compare = phase(progress, 0.82, 0.88)
   const small = width < 260 ? 'text-xs' : 'text-[13px]'
 
   return (
@@ -118,12 +121,12 @@ const Stage = ({ progress, gone }) => {
       <p className={`absolute left-0 font-semibold text-slate-800 ${small}`} style={{ top: at.listTop - 24 }}>
         {pick('Place (Elo)', 'Platz (Elo)')}
       </p>
-      <p className={`absolute right-0 font-semibold text-slate-800 ${small}`} style={{ top: at.listTop - 24, opacity: reveal }}>
+      <p className={`absolute right-0 font-semibold text-slate-800 ${small}`} style={{ top: at.listTop - 24, opacity: phase(progress, 0.22, 0.3) }}>
         {pick('Alone at the top', 'Allein vorn')}
       </p>
 
       {MODELS.map((model, row) => {
-        const shown = phase(progress, 0.02 + row * 0.015, 0.09 + row * 0.015)
+        const shown = phase(progress, 0.01 + row * 0.018, 0.045 + row * 0.018)
         const landed = MARKS.filter((mark) => mark.row === row && flight(mark.order) > 0.95).length
         const removed = gone === model
         const marked = gone ? Number(removed) : COMPARED.includes(model.name) ? compare : 0
@@ -131,14 +134,17 @@ const Stage = ({ progress, gone }) => {
           <div
             key={model.name}
             className="absolute inset-x-0"
-            style={{ top: at.rows[row], height: at.rowHeight, opacity: shown, transform: `translateY(${(1 - shown) * 10}px)` }}
+            style={{ top: at.rows[row], height: at.rowHeight }}
           >
             {row > 0 && model.place - MODELS[row - 1].place > 1 && (
               <span className="absolute inset-x-2 -top-2 border-t-2 border-dotted border-slate-300" />
             )}
             <span className="absolute inset-0 rounded-lg bg-white" />
             <span className="absolute inset-0 rounded-lg border-2 border-slate-400" style={{ opacity: marked }} />
-            <span className={`absolute inset-y-0 left-1.5 flex items-center gap-1.5 sm:gap-2.5 ${at.wide ? 'text-[15px]' : small}`}>
+            <span
+              className={`absolute inset-y-0 left-1.5 flex items-center gap-1.5 sm:gap-2.5 ${at.wide ? 'text-[15px]' : small}`}
+              style={{ opacity: shown, transform: `translateX(${(1 - shown) * 40}px)` }}
+            >
               <span className="w-5 text-right font-bold tabular-nums text-slate-500">{model.place}</span>
               <span className={`font-semibold ${removed ? 'text-slate-500 line-through decoration-2' : 'text-slate-900'}`}>
                 {model.name}{model.mark}
@@ -162,6 +168,8 @@ const Stage = ({ progress, gone }) => {
       <svg width={width} height={at.height} className="pointer-events-none absolute left-0 top-0 max-w-full overflow-visible" aria-hidden="true">
         {MARKS.map((mark) => {
           const from = at.pool(mark.index)
+          const pop = popped(mark.index)
+          const dot = at.dot * (0.5 + 0.5 * pop + 0.5 * Math.sin(Math.PI * pop))
           if (mark.row === undefined) {
             const to = at.pool(mark.order)
             return (
@@ -169,12 +177,13 @@ const Stage = ({ progress, gone }) => {
                 key={mark.index}
                 cx={mix(from.x, to.x, settle)}
                 cy={mix(from.y, to.y, settle)}
-                r={at.dot}
+                r={dot}
                 className="fill-slate-400 dark:fill-slate-500"
               />
             )
           }
           const move = flight(mark.order)
+          const reveal = lit(mark.order)
           const lines = Math.ceil(MODELS[mark.row].alone / at.perLine)
           const to = {
             x: at.starsLeft + (mark.slot % at.perLine) * at.step,
@@ -184,7 +193,7 @@ const Stage = ({ progress, gone }) => {
           const size = mix(at.dot + 1.5, at.size, move) * (1 + 0.5 * Math.sin(Math.PI * reveal))
           return (
             <g key={mark.index} transform={`translate(${mix(from.x, to.x, move)} ${mix(from.y, to.y, move)}) scale(${size})`}>
-              <circle r={at.dot / size} className="fill-slate-400 dark:fill-slate-500" opacity={1 - reveal} />
+              <circle r={dot / size} className="fill-slate-400 dark:fill-slate-500" opacity={1 - reveal} />
               <g opacity={reveal}>
                 <polygon
                   points={STAR}
@@ -259,9 +268,9 @@ const AggregationVisual = ({ paper }) => {
       ]}
       captions={[
         { at: 0, text: ['27 Modelle, getestet auf 51 Datensätzen. Die Gesamtrangliste belohnt vor allem Modelle, die selten schlecht abschneiden.', '27 models, tested on 51 datasets. The overall ranking mainly rewards models that rarely do badly.'] },
-        { at: 0.27, text: ['Auf rund der Hälfte der Datensätze liegen mehrere Modelle gleichauf vorn. Auf den übrigen steht eines allein vorn: ein Stern.', 'On about half the datasets, several models are level at the top. On the rest, one stands alone: a star.'] },
-        { at: 0.5, text: ['Wer allein vorn steht, ist dort unersetzlich. Das gilt für neun der 27 Modelle, jeweils auf mindestens einem Datensatz.', 'A model alone at the top is irreplaceable there. That holds for nine of the 27 models, each on at least one dataset.'] },
-        { at: 0.83, text: ['CatBoost liegt nur auf Platz 9, ist aber auf drei Datensätzen unersetzlich. RealMLP liegt auf Platz 4 und ist es auf keinem.', 'CatBoost, only in place 9, is irreplaceable on three datasets. RealMLP, in place 4, on none.'] },
+        { at: 0.21, text: ['Auf rund der Hälfte der Datensätze liegen mehrere Modelle gleichauf vorn. Auf den übrigen steht eines allein vorn: ein Stern.', 'On about half the datasets, several models are level at the top. On the rest, one stands alone: a star.'] },
+        { at: 0.47, text: ['Wer allein vorn steht, ist dort unersetzlich. Das gilt für neun der 27 Modelle, jeweils auf mindestens einem Datensatz.', 'A model alone at the top is irreplaceable there. That holds for nine of the 27 models, each on at least one dataset.'] },
+        { at: 0.81, text: ['CatBoost liegt nur auf Platz 9, ist aber auf drei Datensätzen unersetzlich. RealMLP liegt auf Platz 4 und ist es auf keinem.', 'CatBoost, only in place 9, is irreplaceable on three datasets. RealMLP, in place 4, on none.'] },
       ]}
       control={(
         <fieldset>
