@@ -32,6 +32,12 @@ const PLACE = {
   ours: 'translate(19px, -50%)',
 }
 
+// The narrowest phones have no room for ", tuned" behind the longest name.
+const Name = ({ text }) => {
+  const [, model, tuned] = text.match(/^(.*?)(, (?:tuned|getunt))?$/)
+  return <>{model}{tuned && <span className="max-[359px]:hidden">{tuned}</span>}</>
+}
+
 const BlogChart = () => {
   const { pick } = useLanguage()
   const decimal = (value) => pick(value, value.replace('.', ','))
@@ -60,7 +66,7 @@ const BlogChart = () => {
                 {ours && <span className="absolute -ml-[19px] -mt-[19px] h-[38px] w-[38px] rounded-full border-[3px] border-secondary-300/50 motion-safe:animate-pulse" style={at} />}
                 <span className={`absolute rounded-full ${ours ? '-ml-[11px] -mt-[11px] h-[22px] w-[22px] bg-secondary-300' : '-ml-[6.5px] -mt-[6.5px] h-[13px] w-[13px] bg-[#94a3b8]'}`} style={at} />
                 <span className={`absolute whitespace-nowrap rounded bg-[#0f172a] px-[3px] leading-tight dark:bg-slate-950 ${ours ? 'text-[19px] font-bold text-secondary-300' : 'text-sm font-medium text-[#cbd5e1]'}`} style={{ ...at, transform: PLACE[side] }}>
-                  {pick(name[1], name[0])}
+                  <Name text={pick(name[1], name[0])} />
                 </span>
               </span>
             )
