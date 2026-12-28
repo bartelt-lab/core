@@ -170,6 +170,9 @@ Project subpages deliberately narrow this further — Inter only, no Poppins, pl
 
 - **Pills dominate.** `rounded-full` is the single most common radius (122 uses) — the
   navbar, badges, chips, CTAs. Cards sit at `rounded-2xl`, with `xl` and `lg` below.
+  `/core-tab` is the exception: its own buttons and labels are `rounded-lg` and
+  `rounded-md`, like cells of a table (`components/coretab-hub/styles.js`). The paper
+  previews in its windows keep the pills.
 - **Hover is colour-first**: `transition-colors` at 200–300 ms, often with
   `group-hover:scale-*` on an image inside the card.
 - Gradients are used as scrims and tints (`to-br`, `to-t`), never as brand fills — the

@@ -5,7 +5,7 @@ import SurveyTree from '../components/coretab-hub/SurveyTree'
 import { BUTTON, HEADING } from '../components/coretab-hub/styles'
 import ShellLink from '../components/common/ShellLink'
 import MemberLink from '../components/team/MemberLink'
-import { postsOfLab } from '../data/blogPosts'
+import { blogPosts } from '../data/blogPosts'
 import { news } from '../data/news'
 import { publications } from '../data/publications'
 import { getMemberBySlug } from '../data/team'
@@ -18,14 +18,16 @@ import { useLanguage } from '../i18n/useLanguage'
 //
 // The papers are the ones tagged `tabular` in src/data/papers; what their row
 // says is in data/coreTabPapers.js, and their animations are in
-// components/coretab. The post is the newest one for this lab in
+// components/coretab. The post is chosen here, from
 // data/blogPosts.js. Text pairs are [German, English].
 const TOPIC = 'tabular'
 // Leaves room at the left for the language switch that floats over every page.
 const WRAP = 'mx-auto max-w-[77.5rem] px-[clamp(20px,4vw,56px)]'
 
 const papers = publications.filter((paper) => paper.topics?.includes(TOPIC))
-const [post] = postsOfLab('core-tab')
+// The post beside the papers. A new post does not take its place by itself:
+// change this line, and see "Blog posts" in wiki/editing-content.md first.
+const post = blogPosts.find(({ path }) => path === '/core-tab/blog/corewsp')
 
 // Members who wrote these papers, most papers first, then those who worked on
 // the survey, whose paper is not out yet.

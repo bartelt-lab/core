@@ -11,14 +11,14 @@ import PaperWindow from './PaperWindow'
 import useRestToOpen, { REST_MS } from './useRestToOpen'
 import { BUTTON, HEADING, UNDERLINED } from './styles'
 
-// The papers of CORE Tab beside its newest blog post. A click on a paper opens
+// The papers of CORE Tab beside a blog post. A click on a paper opens
 // its window (PaperWindow). So that visitors notice the animations, the papers
 // that have one say so with a button, their small pictures move in a loop, and
 // a mouse that rests on one opens it (useRestToOpen).
 //
-// The paper the post is about leads to the post instead; where it is the first
-// of the list, as the newest paper is, its row and the post are one dark piece,
-// and either lights up both.
+// The paper the post is about leads to the post instead, and either lights up
+// the post. Where it is the first of the list, its row and the post are one
+// dark piece.
 const TAGS = {
   llm: 'bg-[#e6f7a0] text-[#1e293b]',
   foundation: 'bg-[#dcebfb] text-[#1e293b] dark:bg-[#1d3f63] dark:text-[#dcebfb]',
@@ -31,7 +31,7 @@ const ROW = 'group grid w-full grid-cols-[56px_minmax(0,1fr)] items-center gap-x
 // How long "How it was built" lights up the post.
 const LIT_MS = 3200
 
-const RowText = ({ paper, dark = false, turn = -1, filling = false }) => {
+const RowText = ({ paper, dark = false, turn = -1, filling = false, toPost = false }) => {
   const { pick, language } = useLanguage()
   const entry = coreTabPapers[paper.id]
   const line = LINES[entry?.line]
@@ -48,6 +48,7 @@ const RowText = ({ paper, dark = false, turn = -1, filling = false }) => {
       </span>
       <span className="col-start-2 mt-1 flex flex-wrap items-center gap-2 sm:col-start-3 sm:mt-0 sm:flex-col sm:items-end sm:gap-1.5">
         {line && <span className={`whitespace-nowrap rounded-md px-2.5 py-1.5 text-sm font-semibold leading-tight ${TAGS[entry.line]}`}>{pick(line[1], line[0])}</span>}
+        {toPost && <span className="whitespace-nowrap rounded-md bg-[#0f172a] px-2.5 py-1.5 text-sm font-semibold leading-tight text-secondary-300 dark:bg-slate-950">{pick('Blog post →', 'Blogbeitrag →')}</span>}
         {turn >= 0 && (
           <span className="relative inline-flex items-center gap-1.5 overflow-hidden whitespace-nowrap rounded-md bg-primary-700 px-2.5 py-1.5 text-sm font-semibold leading-tight text-white">
             {filling && <span aria-hidden="true" className="absolute inset-0 origin-left bg-[#0f172a]" style={{ animation: `watch-fill ${REST_MS}ms linear both` }} />}
@@ -110,7 +111,7 @@ const PapersAndBlog = ({ papers, post, visits }) => {
         <h2 className={`mb-5 ${HEADING}`}>{pick('Our papers', 'Unsere Paper')}</h2>
         <ul ref={list} data-resting={!onScreen || openId ? '' : undefined} className={`flex flex-1 flex-col rounded-xl border border-slate-300 bg-white ${joined ? 'min-[1100px]:rounded-tr-none' : ''}`}>
           {papers.map((paper, index) => {
-            if (paper.id === post.paper && index === 0) {
+            if (joined && index === 0) {
               return (
                 <li key={paper.id} className="relative z-[1] -mx-px -mt-px flex flex-[1_0_auto]">
                   <Link
@@ -134,6 +135,16 @@ const PapersAndBlog = ({ papers, post, visits }) => {
               )
             }
             const last = index === papers.length - 1
+            const look = `${ROW} hover:bg-primary-50 ${last ? 'rounded-b-xl' : ''} ${index === 0 ? 'rounded-t-xl' : ''}`
+            if (paper.id === post.paper) {
+              return (
+                <li key={paper.id} className={`flex flex-[1_0_auto] ${last ? '' : 'border-b border-slate-200'}`}>
+                  <Link to={post.path} {...light} onFocus={() => setLit(true)} onBlur={() => setLit(false)} className={look}>
+                    <RowText paper={paper} toPost />
+                  </Link>
+                </li>
+              )
+            }
             const turn = animated.indexOf(paper.id)
             return (
               <li key={paper.id} className={`flex flex-[1_0_auto] ${last ? '' : 'border-b border-slate-200'}`}>
@@ -142,7 +153,7 @@ const PapersAndBlog = ({ papers, post, visits }) => {
                   aria-haspopup="dialog"
                   onClick={() => open(paper.id)}
                   {...(turn >= 0 ? rest.row(paper.id) : {})}
-                  className={`${ROW} hover:bg-primary-50 ${last ? 'rounded-b-xl' : ''} ${index === 0 ? 'rounded-t-xl' : ''}`}>
+                  className={look}>
                   <RowText paper={paper} turn={turn} filling={rest.resting === paper.id} />
                 </button>
               </li>

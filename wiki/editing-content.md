@@ -196,9 +196,9 @@ moving away stops it (`useRestToOpen.js`). A shorter wait without that sign was
 tried and annoyed people. To make a drawing move, give its parts one of the
 `thumb-*` classes at the end of `src/index.css`.
 
-The paper that the newest blog post is about (`paper` in `blogPosts.js`) leads
-to the post instead. Where it is the first of the list, its row and the post
-are drawn as one dark piece. "How it was built" under the opening table scrolls
+The paper that the blog post beside the list is about (`paper` in
+`blogPosts.js`) leads to the post instead. Where it is the first of the list,
+its row and the post are drawn as one dark piece. "How it was built" under the opening table scrolls
 there and lights it up.
 
 ### Previews that explain a paper on CORE Tab
@@ -207,6 +207,9 @@ On `/core-tab` a paper can have a preview, shown in the window of that paper: a
 short animation of its main idea, then one control to try it. `components/coretab/PaperPreview.jsx` shows the
 preview of any paper listed in `visuals.js`; it is complete in itself (title,
 authors, type, venue, year, link) and fits the width it gets.
+
+The PhD thesis (`marton2026thesis`) has none on purpose: GradTree and GRANDE
+already show its idea. Decided 2026-12.
 
 To add one, write a component in its own file beside the others and list it in
 `visuals.js` with its idea in one sentence and its rough height.
@@ -297,10 +300,16 @@ A blog post is a page of its own, for an article with figures or interactive
 parts that a news item cannot hold. A new one needs three things:
 
 1. the page, in `src/pages/blog/<Name>.jsx`, with its text in both languages;
-2. an entry in `src/data/blogPosts.js`: it makes the card on the lab's page
-   and the entry in `routes.js`. The comment at the top of the file explains
-   the fields;
+2. an entry in `src/data/blogPosts.js`, which also makes the entry in
+   `routes.js`. The comment at the top of the file explains the fields;
 3. a `<Route>` for its address in `src/App.jsx`.
+
+**A new post does not appear on `/core-tab` by itself.** The post beside the
+papers is fixed to CoreWSP in `pages/CoreTab.jsx`, by decision (2026-12): how a
+second one is shown will be decided when there is one. Three things there belong
+to CoreWSP and would need a new home or a counterpart: the chart
+(`components/coretab-hub/BlogChart.jsx`), the link "How it was built" under the
+opening table, and the row of its paper, which is joined to the post.
 
 Parts used by one post only go in `src/components/blog/<post>/`, its pictures
 in `public/images/blog/<post>/`.
