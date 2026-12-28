@@ -1,9 +1,14 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { useReducedMotion } from 'framer-motion'
 
+// Height the floating navbar covers at the top of the window.
+const NAVBAR = 80
+
 // Playback of a paper visual. `progress` runs from 0 to 1 over `duration`
-// milliseconds, starts when the stage is mostly on screen and holds while it is
-// off screen. Under reduced motion it is 1 from the start and nothing moves.
+// milliseconds. It starts when the whole stage is on screen (or fills a window
+// that is shorter), holds when less than half of it is left, and begins again if
+// the visitor leaves before the end. Under reduced motion it is 1 from the start
+// and nothing moves.
 //   ref      put it on the stage (VisualFrame does)
 //   done     the story has ended, the control has the floor
 //   finish   jump to the end; call it when the visitor uses the control
@@ -17,14 +22,19 @@ const useStory = (duration) => {
   const running = visible && !paused && !done
 
   useEffect(() => {
-    // Most of the stage, or most of the window where the window is shorter.
     const observer = new IntersectionObserver(
-      ([entry]) => setVisible(entry.intersectionRect.height >= 0.6 * Math.min(entry.boundingClientRect.height, window.innerHeight)),
-      { threshold: Array.from({ length: 21 }, (_, step) => step / 20) },
+      ([entry]) => {
+        const room = entry.rootBounds?.height ?? window.innerHeight - NAVBAR
+        const share = entry.intersectionRect.height / Math.min(entry.boundingClientRect.height, room)
+        if (share >= 0.97) setVisible(true)
+        else if (share < 0.5) setVisible(false)
+        if (share === 0) setTime((current) => (current < duration ? 0 : current))
+      },
+      { rootMargin: `-${NAVBAR}px 0px 0px 0px`, threshold: Array.from({ length: 101 }, (_, step) => step / 100) },
     )
     observer.observe(ref.current)
     return () => observer.disconnect()
-  }, [])
+  }, [duration])
 
   useEffect(() => {
     if (!running) return undefined

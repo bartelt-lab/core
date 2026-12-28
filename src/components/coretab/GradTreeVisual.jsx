@@ -240,7 +240,10 @@ const GradTreeVisual = ({ paper }) => {
   const result = !done || (trial.start === 0 && tried.length === 1)
     ? pick('Three new random cuts, the same dots: where do they end up?', 'Drei neue Zufallsschnitte, dieselben Punkte: Wo landen sie?')
     : training
-      ? pick(`Start ${number}: all three cuts are learning.`, `Start ${number}: Alle drei Schnitte lernen.`)
+      ? pick(
+        `Start ${number}: all three cuts are learning. The step-by-step tree has no random start, so it stays the same.`,
+        `Start ${number}: Alle drei Schnitte lernen. Der schrittweise Baum hat keinen Zufallsstart und bleibt deshalb gleich.`,
+      )
       : outcome(number, wrong)
 
   return (
@@ -293,7 +296,7 @@ const GradTreeVisual = ({ paper }) => {
       <div ref={box} className={`grid gap-5 ${beside ? 'grid-cols-2' : ''}`}>
         <Panel
           name={pick('Step by step', 'Schritt für Schritt')}
-          method={pick('greedy, as in CART', 'greedy, wie bei CART')}
+          method={pick('greedy, as in CART: always the same', 'greedy, wie bei CART: immer gleich')}
           tree={left}
           width={plotWidth}
           height={plotHeight}
