@@ -28,7 +28,7 @@ both.
 
 ### Rules
 
-- **Ask one question at a time** and wait for the answer. Never invent
+- **Ask one question at a time** here, and wait for the answer. Never invent
   content: no bio, topic, link or paper the member did not give or confirm.
 - **Touch only this member's files:** their person file, paper files for
   their papers, and their photo. Do not edit anyone else's entry, any page

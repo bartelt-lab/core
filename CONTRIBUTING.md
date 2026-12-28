@@ -59,7 +59,7 @@ You need [Node.js](https://nodejs.org) 20 or newer and Git.
    ```bash
    git clone https://github.com/<your-user>/core.git
    cd core
-   npm install
+   npm ci
    git remote add upstream https://github.com/bartelt-lab/core.git
    git config core.hooksPath .githooks
    ```
@@ -105,7 +105,7 @@ You need [Node.js](https://nodejs.org) 20 or newer and Git.
 5. **Commit and push to your fork.**
 
    ```bash
-   git add -A
+   git add <the files you changed>
    git commit
    git push -u origin add-chi-paper
    ```

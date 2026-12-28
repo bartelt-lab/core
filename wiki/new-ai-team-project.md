@@ -33,8 +33,16 @@ After you have read the material, ask only for what is missing:
 
 - **What exists already? Always ask this.** The project is upcoming, so the page
   describes a plan. Is there a prototype, data, hardware?
-- What it does, the research question, and what students build.
-- Methods and tools, hardware, partners, timeline, what students need to know before.
+- **In which semester does it start?** The card always says "Coming next semester". If
+  that is not true yet, the page waits: do not publish it before.
+- What it does, the research question, and what students build. Which parts are the core,
+  and which are done only if time allows?
+- **For every number in the material:** measured, a goal, or a hope? Hopes stay out.
+- Methods and tools, hardware, partners. What is decided, and which partner has signed?
+  Ideas and talks stay out.
+- What students need to know before, and who can take part.
+- Does the project record people, such as voices or faces? How is that handled?
+- Should a contact be on the page?
 - What makes it interesting.
 
 ### Read
@@ -45,7 +53,11 @@ After you have read the material, ask only for what is missing:
 - `src/pages/tuc/projects/FastMileProject.jsx`: a page with its own markup, for a
   project that had no pictures yet.
 
-Read the two pages for the conventions. Do not copy the order of their sections.
+Look at how they handle text, links and dark mode, not at every line: `TempoProject.jsx`
+is long, and what you need of it is its call of `ProjectLayout` and its
+`DiagramScroller`. Do not copy the order of their sections, nor the header of
+`FastMileProject.jsx`: its gradient has no dark version, and its text does not line up
+with the text below on a wide screen.
 
 ### Build
 
@@ -55,13 +67,15 @@ Read the two pages for the conventions. Do not copy the order of their sections.
 2. **The route** in `src/App.jsx`, inside `CoreShell`, at `/ai-team-projects/<slug>`,
    lazy-loaded like its neighbours.
 3. **The entry in `src/routes.js`,** next to the other projects: `path`, `source`,
-   `title`, `description`. Without it the page has no title of its own and stays out of
-   the sitemap. The title is `<Project name> | AI Team Projects`; the part before the
-   `|` is also the link on the other project pages.
+   `title`, `description` (150 to 160 characters), and `image` for the preview when
+   someone shares the link. Without the entry the page has no title of its own and stays
+   out of the sitemap. The title is `<Project name> | AI Team Projects`; pages on
+   `ProjectLayout` show the part before the `|` as a link to this one.
 4. **The card:** a new object at the end of `upcomingProjects`, not `activeProjects`,
    in `src/pages/tuc/AiTeamProjects.jsx`, with the same fields as the entry there. Its
-   description is cut after two lines, so the main thing comes first. The badge "Coming
-   next semester" appears by itself.
+   description is cut after two lines, about 80 characters on a phone, so the main thing
+   comes first. The picture is cropped to a flat strip (16:6), with a label at its top
+   left and its bottom right.
 5. **The number of project pages** in `AGENTS.md` ("+ N project pages"), one higher.
 
 A PDF for download only if the person wants one: `pdfUrl` on the card, the file in
