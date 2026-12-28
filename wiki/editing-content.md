@@ -189,11 +189,12 @@ row says (the question it answers, its short name, its line of work) is in
 The small drawing beside it is in `components/coretab-hub/PaperThumb.jsx`.
 
 A click on a paper opens a window over the page with its preview (next
-section), or with its abstract if it has none. Nothing opens by itself: a window
-that opened under a resting mouse was tried and annoyed people. So that visitors
-notice the previews, a paper with one has a "Watch" button, and its small drawing
-plays once when it comes on screen and again under the mouse. To make a drawing
-move, give its parts one of the `thumb-*` classes at the end of `src/index.css`.
+section), or with its abstract if it has none. A paper with a preview has a
+"Watch" button and a small drawing that moves in a loop. A mouse that rests on
+such a paper for three seconds opens it too; the button fills up meanwhile, and
+moving away stops it (`useRestToOpen.js`). A shorter wait without that sign was
+tried and annoyed people. To make a drawing move, give its parts one of the
+`thumb-*` classes at the end of `src/index.css`.
 
 The paper that the newest blog post is about (`paper` in `blogPosts.js`) leads
 to the post instead. Where it is the first of the list, its row and the post
