@@ -62,7 +62,7 @@ export const PaperPage = ({ paper, className = '' }) => paper.page && (
   <img src={assetUrl(paper.page)} alt="" width="520" height="673" loading="lazy" decoding="async" className={`h-auto rounded-sm bg-[#fff] shadow-lg ${className}`} />
 )
 
-const ROUND = 'inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-slate-300 bg-white text-slate-800 transition hover:border-primary-600 hover:text-primary-700 disabled:opacity-40'
+const ROUND = 'inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-slate-300 bg-white text-slate-800 transition hover:border-primary-600 hover:text-primary-700 aria-disabled:cursor-default aria-disabled:border-slate-300 aria-disabled:text-slate-800 aria-disabled:opacity-40'
 
 // Play, pause and replay, how far the story is, and its speed. The speed holds
 // for all visuals of the page.
@@ -75,7 +75,9 @@ export const Playback = ({ story, className = '' }) => {
     : done
       ? [FaRedo, pick('Play again', 'Nochmal abspielen')]
       : [FaPlay, pick('Play', 'Abspielen')]
+  // At either end the button stays in place for the keyboard, it only does nothing.
   const step = SPEEDS.indexOf(speed)
+  const change = (by) => SPEEDS[step + by] && setSpeed(SPEEDS[step + by])
   return (
     <div className={`flex items-center gap-3 ${className}`}>
       <button type="button" onClick={running ? pause : play} aria-label={label} title={label} className={ROUND}>
@@ -85,13 +87,13 @@ export const Playback = ({ story, className = '' }) => {
         <span data-progress className="block h-full origin-left bg-primary-600" style={{ transform: `scaleX(${progress})` }} />
       </span>
       <div role="group" aria-label={pick('Speed', 'Geschwindigkeit')} className="flex shrink-0 items-center">
-        <button type="button" disabled={step === 0} onClick={() => setSpeed(SPEEDS[step - 1])} aria-label={pick('Slower', 'Langsamer')} title={pick('Slower', 'Langsamer')} className={ROUND}>
+        <button type="button" aria-disabled={step === 0} onClick={() => change(-1)} aria-label={pick('Slower', 'Langsamer')} title={pick('Slower', 'Langsamer')} className={ROUND}>
           <FaMinus className="h-3 w-3" aria-hidden="true" />
         </button>
         <span aria-live="polite" className="w-11 text-center text-sm font-bold tabular-nums text-slate-800">
           {pick(String(speed), String(speed).replace('.', ','))}×
         </span>
-        <button type="button" disabled={step === SPEEDS.length - 1} onClick={() => setSpeed(SPEEDS[step + 1])} aria-label={pick('Faster', 'Schneller')} title={pick('Faster', 'Schneller')} className={ROUND}>
+        <button type="button" aria-disabled={step === SPEEDS.length - 1} onClick={() => change(1)} aria-label={pick('Faster', 'Schneller')} title={pick('Faster', 'Schneller')} className={ROUND}>
           <FaPlus className="h-3 w-3" aria-hidden="true" />
         </button>
       </div>

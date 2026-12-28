@@ -33,7 +33,9 @@ already show its idea. Decided 2026-12.
 8. **Ask an author** before it goes live.
 
 This repository is public. Doubts about a paper, and places where its numbers do
-not agree with each other, go to its authors directly, not into a file here.
+not agree with each other, go to its authors directly, not into a file here. If the
+picture needs one of these numbers, take the ones that are counted the same way,
+name their table or run on screen, and write in the proof file which you took.
 
 ## What must be true
 
@@ -74,16 +76,17 @@ not agree with each other, go to its authors directly, not into a file here.
 - **It has a layout of its own.** Open the others first and compose something
   clearly different. Only the building blocks are shared.
 - **It fits one laptop screen,** whole, in every state and in both languages, from
-  a window of 1280 x 600 px up. That leaves about 530 px of height. Below 1024 px
-  it may stack and be taller, and it works down to 320 px. On a phone the moving
-  part stands near the top, since it starts when 40 % of it is visible.
+  a window of 1280 x 600 px up. That leaves about 530 px of height. Between 1024 and
+  1279 px wide it may scroll a little. Below 1024 px it may stack and be taller, and
+  it works down to 320 px. On a phone the moving part stands near the top, since it
+  starts when 40 % of it is visible.
 - **Something moves from the first moment** (within 0.3 s), and nothing rests for
   more than a second during the first five.
 - **All cases play by themselves.** Whoever only watches has seen everything,
   including a failure early on. The control repeats a case or lets one explore;
   it is not needed to understand.
 - **The paper's real result can be read within about 3 s,** even if the story comes
-  to it later.
+  to it later. A fixed line for it, apart from the numbers that count, does that.
 - **Numbers count along** while something runs, neutral at first, coloured when
   final.
 - **Whatever stays the same says why,** when the thing beside it changes.
@@ -93,7 +96,9 @@ not agree with each other, go to its authors directly, not into a file here.
 - **The height never changes** while it plays or when the control is used.
 - **Nothing sticks or moves along** while the visitor scrolls.
 - **The last picture explains the idea by itself.** It is also all that people see
-  who have asked their system for less motion.
+  who have asked their system for less motion. `Captions` then lists all captions at
+  once; where that does not fit, show a summary of two or three sentences instead
+  (`SUMMARY` in `UnreflectedVisual.jsx`).
 - **It is light:** under about 10 KB gzipped with its data, fetched only when it is
   needed, no new dependencies, nothing loaded from other sites.
 
@@ -108,7 +113,7 @@ animation, not the look.
 | `PaperPreview.jsx` | loads the file when it is needed, shows the text until then |
 | `parts.jsx` | `PaperMeta`, `PaperAuthors`, `PaperLink`, `PaperPage`; `Playback` (play, pause, speed); `Captions`; `DataNote` |
 | `useStory.js` | the clock: starts on screen, pause, speed, one at a time, less motion |
-| `useRoom.js` | the height there is; size the picture by it on wide screens |
+| `useRoom.js` | the height of the window less 100 px, and changes with it. On wide screens, take off what your header and notes need and give the picture the rest |
 
 `components/coretab-hub/PaperWindow.jsx` is the window around it. Do not edit the
 shared files for one paper.
@@ -117,13 +122,16 @@ To add one:
 
 1. The paper needs its file in `src/data/papers` with the topic `tabular` and an
    entry in `src/data/coreTabPapers.js` ([editing-content.md](editing-content.md)).
+   Its `name` there must not be part of another paper's row. If the paper is not
+   about tables, ask first whether it belongs on this page: the topic also changes
+   the filter on `/publications`.
 2. Write `src/components/coretab/<Name>Visual.jsx`. It gets `paper` and `idea`.
    Data goes in a file beside it that starts with the same name.
 3. List it in `visuals.js`: `idea` in one sentence of about 14 words,
    [German, English], and `height`, about as tall as it turned out on a phone, a
    tablet and a wide screen.
-4. Make its drawing in `coretab-hub/PaperThumb.jsx` move, with the `thumb-*`
-   classes.
+4. Give it a small drawing in `coretab-hub/PaperThumb.jsx` that moves, with the
+   `thumb-*` classes at the end of `src/index.css`.
 
 Rules for the component:
 
@@ -133,18 +141,23 @@ Rules for the component:
 - Put `ref={ref}` and `data-stage` on the part that moves. Take `ref` out of the
   story first (`const { ref, progress } = story`), or lint fails.
 - Call `story.finish()` when the visitor uses the control. A replay it starts runs
-  on its own clock: multiply its steps by `story.speed`, and jump to the end when
-  `story.still` is set.
+  on its own clock: multiply its steps by `story.speed`, jump to the end when
+  `story.still` is set, and drop it when the story plays again. `GradTreeVisual.jsx`
+  shows the pattern (`trial`).
 - Give `Captions` the longest answer of the control as `longest`, so that its place
   is kept free.
 - Wrap parts that rest in `memo` and pass them plain values, so that they are not
   drawn again with every frame.
 - Text is `[German, English]` in data and `pick(english, german)` in components.
   German numbers take a comma. The two languages say the same, each naturally.
-- Colours by role, so that dark mode works ([dark-mode.md](dark-mode.md)). Green is
-  for actions. Colour never carries a meaning alone: add a sign, a shape or a word.
-- No text under 12 px, buttons 40 px, everything usable by keyboard. A picture has
-  `role="img"` and an `aria-label` in both languages; no `<title>` in SVG.
+- Colours by role, so that dark mode works ([dark-mode.md](dark-mode.md)). In SVG,
+  `fill-*` and `stroke-*` classes do not flip: give each a `dark:` twin, or use a
+  role colour such as `rgb(var(--tx-slate-800))`. Green is for actions. Colour never
+  carries a meaning alone: add a sign, a shape or a word.
+- No text under 12 px, buttons 40 px, everything usable by keyboard. A button that
+  has reached its limit gets `aria-disabled`, not `disabled`, or the keyboard loses
+  its place. A picture has `role="img"` and an `aria-label` in both languages; no
+  `<title>` in SVG.
 
 ## The check
 
@@ -155,14 +168,20 @@ npm run dev
 node scripts/check-paper-animation.mjs <paper id>
 ```
 
-It opens the animation the way a visitor does, at eight window sizes, and fails
-when it does not fit, changes its height, has text lying on other text, rests too
-long at the start, or has a caption that goes too fast. It takes about a minute and prints the folder with its captures.
-Give the address as a second argument if the server is not on port 5173.
+For a server on another port, add its address:
+`node scripts/check-paper-animation.mjs <paper id> http://127.0.0.1:5197`.
 
-It cannot see whether the picture is clear or true. Look at the captures yourself,
-and try by hand: the control by mouse and keyboard, pause, replay, another speed,
-and your system's setting for less motion. Then `npm run lint` and `npm run build`.
+It opens the animation the way a visitor does, at eight window sizes and twice with
+less motion, and fails when it does not fit, changes its height, has text lying on
+other text, rests too long at the start, or has a caption faster than 21 characters
+per second (the last caption stays, so it is not timed). It takes about a minute and
+prints the folder with its captures; those named `story` show the whole story at
+1280 x 600 px in both languages.
+
+It never uses the control, and it cannot see whether the picture is clear or true.
+Look at the captures yourself and try by hand, on a laptop and at phone width: every
+state of the control by mouse and by keyboard, pause, replay and another speed. The
+height must stay the same. Then `npm run lint` and `npm run build`.
 
 ## Brief for the agent that builds it
 
@@ -181,11 +200,14 @@ say why: <your idea, or "none">.
 Open two or three of the existing animations and make yours clearly different.
 Change only your own component, files beside it with the same first word, your
 entry in visuals.js, your drawing in PaperThumb.jsx, a script in scripts/ with
-its line in AGENTS.md, and your proof file. If a shared file stops you, say so.
+its line in AGENTS.md, and your proof file; if the paper is not on /core-tab yet,
+also its topic in src/data/papers and its entry in coreTabPapers.js. If a shared
+file stops you, say so.
 
-You are done when scripts/check-paper-animation.mjs and npm run lint pass, you
-have looked at the captures in both languages, both themes and at phone width,
-and you have tried the control, pause, replay and less motion.
+You are done when scripts/check-paper-animation.mjs, npm run lint and
+npm run build pass, you have looked at the captures in both languages, both
+themes and at phone width, and you have tried every state of the control, pause,
+replay and less motion.
 Commit on your branch. Do not push.
 
 Report: the outcome; the picture in two sentences and why; what you ran and its

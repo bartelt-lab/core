@@ -1,9 +1,10 @@
 /**
  * Checks the animation of a paper on /core-tab the way a visitor meets it:
- * opened from the list, in its window, at laptop, tablet and phone sizes.
+ * opened from the list, in its window, at laptop, tablet and phone sizes, and
+ * once more with the system's setting for less motion.
  *
  *   npm run dev                                          (in another terminal)
- *   node scripts/check-paper-animation.mjs <paper id> [address of the dev server]
+ *   node scripts/check-paper-animation.mjs <paper id> [address, default http://localhost:5173]
  *
  * It fails when the window has to scroll on a laptop, the height changes while
  * the story plays, text is smaller than 12 px or lies on other text, the page is
@@ -35,6 +36,8 @@ const VIEWS = [
   { width: 390, height: 844, language: 'EN', theme: 'dark' },
   { width: 390, height: 844, language: 'DE', theme: 'light' },
   { width: 320, height: 568, language: 'DE', theme: 'light' },
+  { width: 1280, height: 600, language: 'DE', theme: 'light', still: true },
+  { width: 1280, height: 600, language: 'EN', theme: 'light', still: true },
 ]
 const LAPTOP = 1024
 const FASTEST_CAPTION = 21 // characters per second; 15 to 20 read comfortably
@@ -42,8 +45,8 @@ const LONGEST_STILL = 1.2 // seconds without movement in the first five
 
 const browser = await chromium.launch()
 
-const open = async ({ width, height, language, theme }) => {
-  const context = await browser.newContext({ viewport: { width, height } })
+const open = async ({ width, height, language, theme, still }) => {
+  const context = await browser.newContext({ viewport: { width, height }, reducedMotion: still ? 'reduce' : 'no-preference' })
   await context.addInitScript((value) => localStorage.setItem('core-theme', value), theme)
   const page = await context.newPage()
   const errors = []
@@ -147,17 +150,28 @@ const measure = (preview) => preview.evaluate((root) => {
   return { covered: [...covered], smallest, scrolls: scroller.scrollHeight - scroller.clientHeight, wider: document.documentElement.scrollWidth - window.innerWidth }
 })
 
+const nameOf = ({ width, height, language, theme, still }) => `${width}x${height}-${language}-${theme}${still ? '-less-motion' : ''}`
+
 const check = async (view) => {
   const { page, preview, errors } = await open(view)
   const problems = []
   const heights = new Set()
   const height = async () => heights.add(Math.round((await preview.boundingBox()).height))
-  const name = `${view.width}x${view.height}-${view.language}-${view.theme}`
+  const name = nameOf(view)
   let report = ''
   if (view.follow) {
-    const timer = setInterval(() => height().catch(() => {}), 1000)
+    // Pictures of the whole story beside the measuring.
+    let going = true
+    const pictures = (async () => {
+      for (let number = 1; going; number += 1) {
+        await height()
+        await page.screenshot({ path: path.join(out, `${name}-story-${String(number).padStart(2, '0')}.png`) })
+        await page.waitForTimeout(2500)
+      }
+    })()
     const { still, length, captions } = await follow(preview)
-    clearInterval(timer)
+    going = false
+    await pictures
     if (!(length > 0)) problems.push('the length of the story could not be measured')
     if (still > LONGEST_STILL) problems.push(`nothing moves for ${still.toFixed(1)} s in the first 5 s`)
     captions.forEach(({ text, seconds }) => {
@@ -165,7 +179,7 @@ const check = async (view) => {
       if (speed > FASTEST_CAPTION) problems.push(`caption too fast, ${speed.toFixed(0)} characters per second (${seconds.toFixed(1)} s): ${text}`)
     })
     report = `, story ${length.toFixed(0)} s, ${captions.length + 1} captions`
-  } else {
+  } else if (!view.still) {
     for (const second of [1, 6, 12]) {
       await page.waitForTimeout(second === 1 ? 1000 : 5500)
       await height()
@@ -197,7 +211,7 @@ await Promise.all(Array.from({ length: 4 }, async () => {
   while (waiting.length) {
     const view = waiting.shift()
     counts.push(await check(view).catch((error) => {
-      console.log(`FAIL ${view.width}x${view.height}-${view.language}-${view.theme}\n       ${error.message}`)
+      console.log(`FAIL ${nameOf(view)}\n       ${error.message}`)
       return 1
     }))
   }

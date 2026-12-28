@@ -69,7 +69,7 @@ const CAPTIONS = [
 
 // Stands in for them under reduced motion, where the last picture is all there is.
 const SUMMARY = [
-  `Ein Entscheidungsbaum schneidet gerade und braucht für die schräge Grenze ${NONE.cuts} Schnitte, mit der neuen Spalte Preis ÷ Fläche nur ${BEST.cuts}. TabPrep ergänzt viele solche Spalten, das Modell wählt aus. Auf 24 von 51 echten Datensätzen übertrifft ein Modell mit TabPrep die 25 früheren Modelle.`,
+  `Ein Entscheidungsbaum braucht für die schräge Grenze ${NONE.cuts} gerade Schnitte, mit der Spalte Preis ÷ Fläche nur ${BEST.cuts}. TabPrep ergänzt viele Spalten, das Modell wählt aus. Auf 24 von 51 echten Datensätzen schlägt ein Modell mit TabPrep die 25 früheren.`,
   `A decision tree cuts straight and needs ${NONE.cuts} cuts for the slanted border, but only ${BEST.cuts} with the new column price ÷ size. TabPrep adds many such columns and the model picks. On 24 of 51 real datasets, a model with TabPrep beats the 25 earlier models.`,
 ]
 

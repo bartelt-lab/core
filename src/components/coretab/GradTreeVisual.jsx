@@ -102,6 +102,12 @@ const CAPTIONS = [
   ] },
 ].map(({ from, text }) => ({ at: from / STORY_MS, text }))
 
+// Stands in for them under reduced motion, where the last picture is all there is.
+const SUMMARY = [
+  `Schritt für Schritt bleiben ${GREEDY_WRONG} von ${POINTS.length} Punkten falsch. GradTree verbessert alle Schnitte gemeinsam: Start 1 endet mit ${RUN_WRONG[0]}, doch ${FAILED} von ${RUNS.length} Starts enden schlechter. Im Paper behält es den besten von mehreren.`,
+  `Step by step leaves ${GREEDY_WRONG} of ${POINTS.length} dots wrong. GradTree improves all cuts together: start 1 ends with ${RUN_WRONG[0]}, yet ${FAILED} of ${RUNS.length} starts end worse. In the paper it keeps the best of several.`,
+]
+
 const KIND_FILL = ['fill-blue-600 dark:fill-blue-400', 'fill-orange-600 dark:fill-orange-400']
 
 const WAVE = 1100
@@ -375,13 +381,20 @@ const GradTreeVisual = ({ paper, idea }) => {
               <TrainedSide start={shown} time={time} appeared={appeared} now={Math.min(now, WAVE)} width={plotWidth} height={plotHeight} />
             </div>
             <div className="flex min-w-0 flex-col justify-center gap-2" style={duel || !beside ? undefined : { gridColumn: 'span 2' }}>
-              <Captions
-                story={story}
-                captions={CAPTIONS}
-                answer={answer}
-                longest={learning}
-                className="items-center text-center text-base font-medium leading-[1.4rem] text-slate-900"
-              />
+              {still ? (
+                <div className="grid items-center text-center text-[15px] font-medium leading-5 text-slate-900">
+                  <p className={`col-start-1 row-start-1 ${answer ? 'invisible' : ''}`}>{pick(SUMMARY[1], SUMMARY[0])}</p>
+                  <p aria-live="polite" className="col-start-1 row-start-1">{answer}</p>
+                </div>
+              ) : (
+                <Captions
+                  story={story}
+                  captions={CAPTIONS}
+                  answer={answer}
+                  longest={learning}
+                  className="items-center text-center text-base font-medium leading-[1.4rem] text-slate-900"
+                />
+              )}
               <Playback story={story} />
               <ol
                 aria-label={pick(`GradTree from ${RUNS.length} random starts: wrong dots`, `GradTree mit ${RUNS.length} Zufallsstarts: falsche Punkte`)}
