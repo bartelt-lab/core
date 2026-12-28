@@ -1,6 +1,6 @@
-import { useEffect, useId, useRef, useState } from 'react'
+import { memo, useCallback, useEffect, useRef, useState } from 'react'
 import { useLanguage } from '../../i18n/useLanguage'
-import VisualFrame from './VisualFrame'
+import { Captions, PaperAuthors, PaperLink, PaperMeta, Playback } from './parts'
 import useStory from './useStory'
 
 // Figure 4 of the paper: 27 models on the 51 datasets of TabArena, places by
@@ -23,8 +23,6 @@ const MODELS = [
   { place: 17, name: 'SAP-RPT-OSS', alone: 1, shared: 3 },
   { place: 23, name: 'TabSTAR', mark: '*', alone: 2, shared: 3 },
 ]
-// What the control offers; null keeps every model.
-const OPTIONS = [null, ...['TabPFN-2.6', 'TabICLv2', 'RealMLP', 'CatBoost', 'ModernNCA'].map((name) => MODELS.find((model) => model.name === name))]
 const COMPARED = ['RealMLP', 'CatBoost']
 
 // One mark per dataset. The figure gives counts, not which dataset is which,
@@ -57,7 +55,7 @@ const layoutFor = (width) => {
   const line = wide ? 24 : 18
   const poolTop = 28
   const listTop = poolTop + (DATASETS / columns > 2 ? 4 : 2) * line + 34
-  const rowHeight = wide ? 34 : 32
+  const rowHeight = wide ? 40 : 38
   // A wider gap where the list skips places.
   let y = listTop
   const rows = MODELS.map((model, index) => {
@@ -80,7 +78,83 @@ const layoutFor = (width) => {
   }
 }
 
-const Stage = ({ progress, gone }) => {
+const CAPTIONS = [
+  { at: 0, text: ['27 Modelle, getestet auf 51 Datensätzen. Die Gesamtrangliste belohnt vor allem Modelle, die selten schlecht abschneiden.', '27 models, tested on 51 datasets. The overall ranking mainly rewards models that rarely do badly.'] },
+  { at: 0.21, text: ['Auf rund der Hälfte der Datensätze liegen mehrere Modelle gleichauf vorn. Auf den übrigen steht eines allein vorn: ein Stern.', 'On about half the datasets, several models are level at the top. On the rest, one stands alone: a star.'] },
+  { at: 0.47, text: ['Wer allein vorn steht, ist dort unersetzlich. Das gilt für neun der 27 Modelle, jeweils auf mindestens einem Datensatz.', 'A model alone at the top is irreplaceable there. That holds for nine of the 27 models, each on at least one dataset.'] },
+  { at: 0.81, text: ['CatBoost liegt nur auf Platz 9, ist aber auf drei Datensätzen unersetzlich. RealMLP liegt auf Platz 4 und ist es auf keinem.', 'CatBoost, only in place 9, is irreplaceable on three datasets. RealMLP, in place 4, on none.'] },
+]
+
+const Dot = memo(({ x, y, r }) => <circle cx={x} cy={y} r={r} className="fill-slate-400 dark:fill-slate-500" />)
+Dot.displayName = 'Dot'
+
+const Star = memo(({ x, y, size, dot, lit, lost }) => (
+  <g transform={`translate(${x} ${y}) scale(${size})`}>
+    <circle r={dot / size} className="fill-slate-400 dark:fill-slate-500" opacity={1 - lit} />
+    <g opacity={lit}>
+      <polygon
+        points={STAR}
+        strokeDasharray="0.35 0.2"
+        strokeWidth={0.16}
+        className={`fill-transparent stroke-slate-500 transition-opacity duration-500 motion-reduce:transition-none ${lost ? 'opacity-100' : 'opacity-0'}`}
+      />
+      <polygon
+        points={STAR}
+        className={`fill-amber-600 transition duration-500 ease-in motion-reduce:transition-none dark:fill-amber-400 ${lost ? 'opacity-0' : 'opacity-100'}`}
+        style={{ transform: lost ? 'translateY(2.5px) rotate(50deg)' : 'none' }}
+      />
+    </g>
+  </g>
+))
+Star.displayName = 'Star'
+
+// One place of the ranking, and the button that takes its model out.
+const Row = memo(({ row, top, height, starsLeft, wide, small, shown, landed, marked, never, removed, onToggle }) => {
+  const { pick } = useLanguage()
+  const model = MODELS[row]
+  return (
+    <li className="absolute inset-x-0" style={{ top, height }}>
+      {row > 0 && model.place - MODELS[row - 1].place > 1 && (
+        <span className="absolute inset-x-2 -top-2 border-t-2 border-dotted border-slate-300" />
+      )}
+      <button
+        type="button"
+        aria-pressed={removed}
+        aria-label={pick(
+          `${model.name}, place ${model.place}, alone at the top on ${model.alone} of ${DATASETS} datasets. Take out`,
+          `${model.name}, Platz ${model.place}, auf ${model.alone} von ${DATASETS} Datensätzen allein vorn. Herausnehmen`,
+        )}
+        onClick={() => onToggle(row)}
+        className={`absolute inset-0 rounded-lg border-2 bg-slate-50 transition-colors hover:border-primary-600 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-primary-600 ${marked ? 'border-slate-400' : 'border-transparent'}`}
+      />
+      <span
+        aria-hidden="true"
+        className={`pointer-events-none absolute inset-y-0 left-1.5 flex items-center gap-1.5 sm:gap-2.5 ${wide ? 'text-base' : small}`}
+        style={{ opacity: shown, transform: `translateX(${(1 - shown) * 40}px)` }}
+      >
+        <span className="w-5 text-right font-bold tabular-nums text-slate-500">{model.place}</span>
+        <span className={`font-semibold ${removed ? 'text-slate-500 line-through decoration-2' : 'text-slate-900'}`}>
+          {model.name}{model.mark}
+        </span>
+      </span>
+      {model.alone === 0 && (
+        <span aria-hidden="true" className={`pointer-events-none absolute inset-y-0 flex items-center text-slate-600 ${small}`} style={{ left: starsLeft, opacity: never }}>
+          {pick('never', 'nie')}
+        </span>
+      )}
+      <span
+        aria-hidden="true"
+        className={`pointer-events-none absolute inset-y-0 right-2.5 flex items-center font-bold tabular-nums text-slate-900 ${wide ? 'text-lg' : 'text-sm'}`}
+        style={{ opacity: model.alone ? Number(landed > 0) : never }}
+      >
+        {removed && model.alone > 0 ? `−${model.alone}` : landed}
+      </span>
+    </li>
+  )
+})
+Row.displayName = 'Row'
+
+const Ranking = ({ progress, gone, onToggle }) => {
   const { pick } = useLanguage()
   const box = useRef(null)
   const [width, setWidth] = useState(520)
@@ -102,16 +176,7 @@ const Stage = ({ progress, gone }) => {
   const small = width < 260 ? 'text-xs' : 'text-[13px]'
 
   return (
-    <div
-      ref={box}
-      role="img"
-      aria-label={pick(
-        'The overall ranking next to the datasets on which a model is alone at the top. TabPFN-2.6, place 1: one dataset. TabICLv2, place 2: eight. TabPFN-2.5, place 3: six. RealMLP, place 4: none. TabDPT, place 5: two. TabM, place 6: one. CatBoost, place 9: three. ModernNCA, place 10: one. SAP-RPT-OSS, place 17: one. TabSTAR, place 23: two. On 26 of the 51 datasets several models share the top.',
-        'Die Gesamtrangliste neben den Datensätzen, auf denen ein Modell allein an der Spitze steht. TabPFN-2.6, Platz 1: ein Datensatz. TabICLv2, Platz 2: acht. TabPFN-2.5, Platz 3: sechs. RealMLP, Platz 4: keiner. TabDPT, Platz 5: zwei. TabM, Platz 6: einer. CatBoost, Platz 9: drei. ModernNCA, Platz 10: einer. SAP-RPT-OSS, Platz 17: einer. TabSTAR, Platz 23: zwei. Auf 26 der 51 Datensätze teilen sich mehrere Modelle die Spitze.',
-      )}
-      className="relative w-full"
-      style={{ height: at.height }}
-    >
+    <div ref={box} className="relative w-full" style={{ height: at.height }}>
       <p className={`absolute left-0 top-0 font-semibold text-slate-800 ${small}`}>
         {pick('51 datasets, one mark each', '51 Datensätze, je ein Zeichen')}
       </p>
@@ -125,45 +190,25 @@ const Stage = ({ progress, gone }) => {
         {pick('Alone at the top', 'Allein vorn')}
       </p>
 
-      {MODELS.map((model, row) => {
-        const shown = phase(progress, 0.01 + row * 0.018, 0.045 + row * 0.018)
-        const landed = MARKS.filter((mark) => mark.row === row && flight(mark.order) > 0.95).length
-        const removed = gone === model
-        const marked = gone ? Number(removed) : COMPARED.includes(model.name) ? compare : 0
-        return (
-          <div
+      <ol>
+        {MODELS.map((model, row) => (
+          <Row
             key={model.name}
-            className="absolute inset-x-0"
-            style={{ top: at.rows[row], height: at.rowHeight }}
-          >
-            {row > 0 && model.place - MODELS[row - 1].place > 1 && (
-              <span className="absolute inset-x-2 -top-2 border-t-2 border-dotted border-slate-300" />
-            )}
-            <span className="absolute inset-0 rounded-lg bg-white" />
-            <span className="absolute inset-0 rounded-lg border-2 border-slate-400" style={{ opacity: marked }} />
-            <span
-              className={`absolute inset-y-0 left-1.5 flex items-center gap-1.5 sm:gap-2.5 ${at.wide ? 'text-[15px]' : small}`}
-              style={{ opacity: shown, transform: `translateX(${(1 - shown) * 40}px)` }}
-            >
-              <span className="w-5 text-right font-bold tabular-nums text-slate-500">{model.place}</span>
-              <span className={`font-semibold ${removed ? 'text-slate-500 line-through decoration-2' : 'text-slate-900'}`}>
-                {model.name}{model.mark}
-              </span>
-            </span>
-            {model.alone === 0 && (
-              <span className={`absolute inset-y-0 flex items-center text-slate-600 ${small}`} style={{ left: at.starsLeft - at.size, opacity: compare }}>
-                {pick('never', 'nie')}
-              </span>
-            )}
-            <span
-              className={`absolute inset-y-0 right-2 flex items-center font-bold tabular-nums text-slate-900 ${at.wide ? 'text-lg' : 'text-sm'}`}
-              style={{ opacity: model.alone ? Number(landed > 0) : compare }}
-            >
-              {removed && model.alone > 0 ? `−${model.alone}` : landed}
-            </span>
-          </div>
-        )
-      })}
+            row={row}
+            top={at.rows[row]}
+            height={at.rowHeight}
+            starsLeft={at.starsLeft - at.size}
+            wide={at.wide}
+            small={small}
+            shown={phase(progress, 0.01 + row * 0.018, 0.045 + row * 0.018)}
+            landed={MARKS.filter((mark) => mark.row === row && flight(mark.order) > 0.95).length}
+            marked={gone === null ? COMPARED.includes(model.name) && compare > 0.5 : gone === row}
+            never={compare}
+            removed={gone === row}
+            onToggle={onToggle}
+          />
+        ))}
+      </ol>
 
       <svg width={width} height={at.height} className="pointer-events-none absolute left-0 top-0 max-w-full overflow-visible" aria-hidden="true">
         {MARKS.map((mark) => {
@@ -172,42 +217,21 @@ const Stage = ({ progress, gone }) => {
           const dot = at.dot * (0.5 + 0.5 * pop + 0.5 * Math.sin(Math.PI * pop))
           if (mark.row === undefined) {
             const to = at.pool(mark.order)
-            return (
-              <circle
-                key={mark.index}
-                cx={mix(from.x, to.x, settle)}
-                cy={mix(from.y, to.y, settle)}
-                r={dot}
-                className="fill-slate-400 dark:fill-slate-500"
-              />
-            )
+            return <Dot key={mark.index} x={mix(from.x, to.x, settle)} y={mix(from.y, to.y, settle)} r={dot} />
           }
           const move = flight(mark.order)
-          const reveal = lit(mark.order)
+          const light = lit(mark.order)
           const lines = Math.ceil(MODELS[mark.row].alone / at.perLine)
-          const to = {
-            x: at.starsLeft + (mark.slot % at.perLine) * at.step,
-            y: at.rows[mark.row] + at.rowHeight / 2 + (Math.floor(mark.slot / at.perLine) - (lines - 1) / 2) * 14,
-          }
-          const lost = gone === MODELS[mark.row]
-          const size = mix(at.dot + 1.5, at.size, move) * (1 + 0.5 * Math.sin(Math.PI * reveal))
           return (
-            <g key={mark.index} transform={`translate(${mix(from.x, to.x, move)} ${mix(from.y, to.y, move)}) scale(${size})`}>
-              <circle r={dot / size} className="fill-slate-400 dark:fill-slate-500" opacity={1 - reveal} />
-              <g opacity={reveal}>
-                <polygon
-                  points={STAR}
-                  strokeDasharray="0.35 0.2"
-                  strokeWidth={0.16}
-                  className={`fill-transparent stroke-slate-500 transition-opacity duration-500 motion-reduce:transition-none ${lost ? 'opacity-100' : 'opacity-0'}`}
-                />
-                <polygon
-                  points={STAR}
-                  className={`fill-amber-600 transition duration-500 ease-in motion-reduce:transition-none dark:fill-amber-400 ${lost ? 'opacity-0' : 'opacity-100'}`}
-                  style={{ transform: lost ? 'translateY(2.5px) rotate(50deg)' : 'none' }}
-                />
-              </g>
-            </g>
+            <Star
+              key={mark.index}
+              x={mix(from.x, at.starsLeft + (mark.slot % at.perLine) * at.step, move)}
+              y={mix(from.y, at.rows[mark.row] + at.rowHeight / 2 + (Math.floor(mark.slot / at.perLine) - (lines - 1) / 2) * 14, move)}
+              size={mix(at.dot + 1.5, at.size, move) * (1 + 0.5 * Math.sin(Math.PI * light))}
+              dot={dot}
+              lit={light}
+              lost={gone === mark.row}
+            />
           )
         })}
       </svg>
@@ -220,11 +244,10 @@ const Stage = ({ progress, gone }) => {
 // top, another model that is level remains.
 const Result = ({ model }) => {
   const { pick } = useLanguage()
-  if (!model) return pick('Take out one model and see on how many datasets the best result is lost.', 'Nehmen Sie ein Modell heraus und sehen Sie, auf wie vielen Datensätzen das beste Ergebnis verloren geht.')
   const { name, place, alone, shared } = model
   return (
     <>
-      <strong className="block text-base text-slate-900">
+      <strong className="block font-bold text-slate-950">
         {alone === 0
           ? pick(`Without ${name} (place ${place}), no best result is lost.`, `Ohne ${name} (Platz ${place}) geht kein bestes Ergebnis verloren.`)
           : pick(
@@ -232,79 +255,67 @@ const Result = ({ model }) => {
             `Ohne ${name} (Platz ${place}) geht auf ${alone} von ${DATASETS} Datensätzen das beste Ergebnis verloren.`,
           )}
       </strong>
-      {alone > 0 && pick('None of the other models tested matches it there. ', 'Keines der anderen getesteten Modelle erreicht dort seine Leistung. ')}
-      {shared > 0 && pick(
-        `On ${shared} ${alone ? 'more ' : ''}datasets it shares the top, so another model can step in.`,
-        `Auf ${shared} ${alone ? 'weiteren ' : ''}Datensätzen teilt es sich die Spitze, dort kann ein anderes Modell einspringen.`,
-      )}
+      <span className="text-base leading-6">
+        {alone > 0 && pick('None of the other models tested matches it there. ', 'Keines der anderen getesteten Modelle erreicht dort seine Leistung. ')}
+        {shared > 0 && pick(
+          `On ${shared} ${alone ? 'more ' : ''}datasets it shares the top, so another model can step in.`,
+          `Auf ${shared} ${alone ? 'weiteren ' : ''}Datensätzen teilt es sich die Spitze, dort kann ein anderes Modell einspringen.`,
+        )}
+      </span>
     </>
   )
 }
+const LONGEST = MODELS.find((model) => model.name === 'TabPFN-2.6')
 
-const AggregationVisual = ({ paper }) => {
+// Laid out as a sheet of paper that lies beside its result, a large ranking.
+// The ranking itself is the control: a click takes a model out.
+const AggregationVisual = ({ paper, idea }) => {
   const { pick } = useLanguage()
-  const base = useStory(12000)
+  const story = useStory(12000)
+  const { ref, progress, done, finish } = story
   const [gone, setGone] = useState(null)
-  const group = useId()
-  const story = {
-    ...base,
-    replay: () => {
-      setGone(null)
-      base.replay()
-    },
-  }
-  const choose = (model) => {
-    setGone(model)
-    base.finish()
-  }
+  // Played again, every model is back.
+  if (!done && gone !== null) setGone(null)
+  const toggle = useCallback((row) => {
+    finish()
+    setGone((current) => (current === row ? null : row))
+  }, [finish])
 
   return (
-    <VisualFrame
-      paper={paper}
-      story={story}
-      title={[
-        'Gesamtranglisten können verdecken, welche Modelle auf einzelnen Datensätzen unersetzlich sind.',
-        'Overall rankings can hide which models are irreplaceable on particular datasets.',
-      ]}
-      captions={[
-        { at: 0, text: ['27 Modelle, getestet auf 51 Datensätzen. Die Gesamtrangliste belohnt vor allem Modelle, die selten schlecht abschneiden.', '27 models, tested on 51 datasets. The overall ranking mainly rewards models that rarely do badly.'] },
-        { at: 0.21, text: ['Auf rund der Hälfte der Datensätze liegen mehrere Modelle gleichauf vorn. Auf den übrigen steht eines allein vorn: ein Stern.', 'On about half the datasets, several models are level at the top. On the rest, one stands alone: a star.'] },
-        { at: 0.47, text: ['Wer allein vorn steht, ist dort unersetzlich. Das gilt für neun der 27 Modelle, jeweils auf mindestens einem Datensatz.', 'A model alone at the top is irreplaceable there. That holds for nine of the 27 models, each on at least one dataset.'] },
-        { at: 0.81, text: ['CatBoost liegt nur auf Platz 9, ist aber auf drei Datensätzen unersetzlich. RealMLP liegt auf Platz 4 und ist es auf keinem.', 'CatBoost, only in place 9, is irreplaceable on three datasets. RealMLP, in place 4, on none.'] },
-      ]}
-      control={(
-        <fieldset>
-          <legend className="text-sm font-semibold text-slate-800">{pick('Remove one model', 'Ein Modell herausnehmen')}</legend>
-          <div className="mt-2 flex flex-wrap gap-2">
-            {OPTIONS.map((model) => (
-              <label
-                key={model?.name ?? 'all'}
-                className={`relative inline-flex min-h-[2.5rem] cursor-pointer items-center rounded-full border px-3.5 text-sm font-semibold transition-colors has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-primary-600 ${gone === model ? 'border-primary-700 bg-primary-700 text-white' : 'border-slate-300 bg-white text-slate-700 hover:border-primary-600 hover:text-primary-700'}`}
-              >
-                <input type="radio" name={group} checked={gone === model} onChange={() => choose(model)} className="absolute inset-0 cursor-pointer opacity-0" />
-                {model ? model.name : pick('Keep all', 'Alle behalten')}
-              </label>
-            ))}
-          </div>
-        </fieldset>
-      )}
-      result={(
-        // Every answer in one grid cell, so the panel keeps its height.
-        <div className="grid">
-          {OPTIONS.map((model) => (
-            <div key={model?.name ?? 'all'} className={`col-start-1 row-start-1 ${gone === model ? '' : 'invisible'}`}>
-              <Result model={model} />
-            </div>
-          ))}
+    <article className="grid gap-8 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-8 lg:grid-cols-[17.5rem_minmax(0,1fr)] lg:gap-12">
+      <div className="relative self-start lg:sticky lg:top-28">
+        <div className="absolute inset-0 translate-x-1.5 translate-y-1.5 rotate-[1.6deg] rounded-sm border border-slate-200 bg-slate-100" aria-hidden="true" />
+        <div className="relative rounded-sm border border-slate-200 bg-slate-50 px-5 py-7 text-center shadow-md">
+          <PaperMeta paper={paper} />
+          <h4 className="mt-4 text-xl font-bold leading-snug text-slate-950">{paper.title}</h4>
+          <PaperAuthors paper={paper} className="mt-3" />
+          <p className="mt-5 border-t border-slate-300 pt-5 text-left text-[15px] leading-6 text-slate-700">{pick(idea[1], idea[0])}</p>
+          <PaperLink paper={paper} className="mt-6 w-full" />
         </div>
-      )}
-      note={[
-        'Echte Zahlen aus Abbildung 4 des Papers (Benchmark TabArena, 27 Einzelmodelle). Gezeigt sind die neun Modelle mit Stern und RealMLP; die übrigen 17 stehen nirgends allein vorn. Vorn liegt, wer das beste mittlere Ergebnis hat oder im statistischen Test nicht signifikant schlechter ist. Elo ist eine Wertung aus paarweisen Vergleichen. Kommen weitere Modelle hinzu, können sich die Zahlen ändern. Um ein robustes Standardmodell zu wählen, bleibt die Rangliste nützlich. * TabSTAR wurde mit einem Teil dieser Datensätze vortrainiert; seine Stärke kann laut Paper daher kommen.',
-        'Real counts from Figure 4 of the paper (TabArena benchmark, 27 individual models). Shown are the nine models with a star, and RealMLP; the other 17 are never alone at the top. At the top: the best average result, or not significantly worse in a statistical test. Elo is a rating built from pairwise comparisons. The counts can change when models are added. The ranking stays useful for choosing a robust default model. * TabSTAR was pretrained on some of these datasets; according to the paper, its strength may come from that.',
-      ]}
-    >
-      <Stage progress={story.progress} gone={gone} />
-    </VisualFrame>
+      </div>
+      <div className="min-w-0">
+        <Captions
+          story={story}
+          captions={CAPTIONS}
+          answer={gone !== null && <Result model={MODELS[gone]} />}
+          longest={<Result model={LONGEST} />}
+          className="text-lg font-medium leading-7 text-slate-800"
+        />
+        <Playback story={story} className="mt-4" />
+        <div ref={ref} data-stage className="mt-6">
+          <Ranking progress={progress} gone={gone} onToggle={toggle} />
+        </div>
+        <p className={`mt-3 text-sm font-bold text-primary-700 transition-opacity ${done ? '' : 'opacity-0'}`}>
+          {pick('Choose a model in the ranking to take it out.', 'Wählen Sie ein Modell in der Rangliste, um es herauszunehmen.')}
+        </p>
+        <p className="mt-4 border-t border-slate-200 pt-4 text-xs leading-5 text-slate-600">
+          {pick(
+            'Real counts from Figure 4 of the paper (TabArena benchmark, 27 individual models). Shown are the nine models with a star, and RealMLP; the other 17 are never alone at the top. At the top: the best average result, or not significantly worse in a statistical test. Elo is a rating built from pairwise comparisons. The counts can change when models are added. The ranking stays useful for choosing a robust default model. * TabSTAR was pretrained on some of these datasets; according to the paper, its strength may come from that.',
+            'Echte Zahlen aus Abbildung 4 des Papers (Benchmark TabArena, 27 Einzelmodelle). Gezeigt sind die neun Modelle mit Stern und RealMLP; die übrigen 17 stehen nirgends allein vorn. Vorn liegt, wer das beste mittlere Ergebnis hat oder im statistischen Test nicht signifikant schlechter ist. Elo ist eine Wertung aus paarweisen Vergleichen. Kommen weitere Modelle hinzu, können sich die Zahlen ändern. Um ein robustes Standardmodell zu wählen, bleibt die Rangliste nützlich. * TabSTAR wurde mit einem Teil dieser Datensätze vortrainiert; seine Stärke kann laut Paper daher kommen.',
+          )}
+        </p>
+      </div>
+    </article>
   )
 }
 

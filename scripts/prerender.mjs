@@ -169,6 +169,9 @@ async function main() {
 
     const browser = await chromium.launch()
     const context = await browser.newContext({ viewport: { width: 1280, height: 900 } })
+    // Tells components that load on scroll to keep their light version in the
+    // static page (components/coretab/PaperPreview.jsx).
+    await context.addInitScript(() => { window.__PRERENDER__ = true })
 
     // Render everything into memory first. Writing as we go would replace the
     // very index.html the preview server falls back on mid-run.

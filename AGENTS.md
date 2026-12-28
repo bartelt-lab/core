@@ -187,7 +187,7 @@ src/
                        Section, ...
     publications/      PublicationsSection (list, filters, carousel),
                        PublicationRow (one paper), the carousels
-    coretab/           visuals that explain a paper on /core-tab (wiki/editing-content.md)
+    coretab/           previews that explain a paper on /core-tab (wiki/editing-content.md)
     demonstrations/ hero/ news/ team/
     tuc/               Layout (TucShell), ui.jsx (PageShell, Section, Card,
                        Callout, ButtonLink: the blocks the tuc-built pages use),

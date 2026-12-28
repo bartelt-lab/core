@@ -1,6 +1,6 @@
-import { createElement, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { FaArrowRight, FaChevronDown, FaExternalLinkAlt } from 'react-icons/fa'
+import { FaArrowRight, FaExternalLinkAlt } from 'react-icons/fa'
+import PaperPreview from '../components/coretab/PaperPreview'
 import { PAPER_VISUALS } from '../components/coretab/visuals'
 import PublicationsSection from '../components/publications/PublicationsSection'
 import { formatNewsDate } from '../components/news/newsText'
@@ -165,86 +165,50 @@ const HeroTable = () => (
   </div>
 )
 
-const PaperText = ({ paper }) => (
-  <span className="min-w-0">
-    <span className="block text-sm font-semibold leading-snug text-slate-900 group-hover:text-primary-700">{paper.title}</span>
-    <span className="mt-1 block text-xs text-slate-600">
-      {paper.venue.replace(/^arXiv preprint arXiv:\S+$/, 'arXiv preprint')} · {paper.year}
-    </span>
-  </span>
+const PaperLine = ({ paper }) => (
+  <li>
+    <a
+      href={paper.url}
+      target="_blank"
+      rel="noreferrer"
+      className="group flex items-start justify-between gap-4 rounded-xl border border-slate-200 bg-white px-4 py-3 transition hover:border-primary-300 hover:shadow-sm"
+    >
+      <span className="min-w-0">
+        <span className="block text-sm font-semibold leading-snug text-slate-900 group-hover:text-primary-700">{paper.title}</span>
+        <span className="mt-1 block text-xs text-slate-600">
+          {paper.venue.replace(/^arXiv preprint arXiv:\S+$/, 'arXiv preprint')} · {paper.year}
+        </span>
+      </span>
+      <FaExternalLinkAlt className="mt-1 h-3 w-3 shrink-0 text-slate-400 group-hover:text-primary-700" aria-hidden="true" />
+    </a>
+  </li>
 )
 
-const PAPER_LINE = 'group flex w-full items-start justify-between gap-4 rounded-xl border bg-white px-4 py-3 text-left transition hover:border-primary-300 hover:shadow-sm'
-
-// A paper with a visual opens it in the card; any other links to the paper.
-const PaperLine = ({ paper, open, onToggle, panelId }) => {
-  const { pick } = useLanguage()
-  if (!PAPER_VISUALS[paper.id]) {
-    return (
-      <li>
-        <a href={paper.url} target="_blank" rel="noreferrer" className={`${PAPER_LINE} border-slate-200`}>
-          <PaperText paper={paper} />
-          <FaExternalLinkAlt className="mt-1 h-3 w-3 shrink-0 text-slate-400 group-hover:text-primary-700" aria-hidden="true" />
-        </a>
-      </li>
-    )
-  }
-  return (
-    <li>
-      <button
-        type="button"
-        aria-expanded={open}
-        aria-controls={panelId}
-        onClick={onToggle}
-        className={`${PAPER_LINE} ${open ? 'border-primary-600 ring-1 ring-primary-600' : 'border-slate-200'}`}
-      >
-        <PaperText paper={paper} />
-        <span className="mt-0.5 inline-flex shrink-0 items-center gap-1.5 text-xs font-bold text-primary-700">
-          {pick('The idea', 'Die Idee')}
-          <FaChevronDown className={`h-3 w-3 transition-transform ${open ? 'rotate-180' : ''}`} aria-hidden="true" />
-        </span>
-      </button>
-    </li>
-  )
-}
-
-// One line of work: what it is about, its papers, and the visual of the paper
-// that is open. The first paper that has a visual starts open.
+// One line of work: what it is about, its papers, and below them the previews
+// of the papers that have one.
 const ThreadCard = ({ thread, number }) => {
   const { pick } = useLanguage()
   const txt = (pair) => pick(pair[1], pair[0])
   const papers = thread.papers.map((id) => byId.get(id)).filter(Boolean)
-  const [openId, setOpenId] = useState(() => papers.find((paper) => PAPER_VISUALS[paper.id])?.id ?? null)
-  const openPaper = papers.find((paper) => paper.id === openId)
-  const panelId = `${thread.id}-visual`
 
   return (
-    <article
-      id={thread.id}
-      className="grid scroll-mt-24 gap-6 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-6 md:grid-cols-[0.9fr_1.1fr] md:p-8"
-    >
-      <div>
-        <p className="flex items-center gap-3 text-xs font-bold uppercase tracking-[0.18em] text-slate-500">
-          <span className="font-mono text-primary-700">{String(number).padStart(2, '0')}</span>
-          {txt(thread.kicker)}
-        </p>
-        <h3 className="mt-3 text-2xl font-heading font-bold leading-snug tracking-tight text-slate-950">{txt(thread.title)}</h3>
-        <p className="mt-3 text-base leading-7 text-slate-600">{txt(thread.text)}</p>
+    <article id={thread.id} className="scroll-mt-24">
+      <div className="grid gap-6 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm md:grid-cols-[0.9fr_1.1fr] md:p-8">
+        <div>
+          <p className="flex items-center gap-3 text-xs font-bold uppercase tracking-[0.18em] text-slate-500">
+            <span className="font-mono text-primary-700">{String(number).padStart(2, '0')}</span>
+            {txt(thread.kicker)}
+          </p>
+          <h3 className="mt-3 text-2xl font-heading font-bold leading-snug tracking-tight text-slate-950">{txt(thread.title)}</h3>
+          <p className="mt-3 text-base leading-7 text-slate-600">{txt(thread.text)}</p>
+        </div>
+        <ul className="space-y-2.5">
+          {papers.map((paper) => <PaperLine key={paper.id} paper={paper} />)}
+        </ul>
       </div>
-      <ul className="space-y-2.5">
-        {papers.map((paper) => (
-          <PaperLine
-            key={paper.id}
-            paper={paper}
-            open={paper.id === openId}
-            onToggle={() => setOpenId((current) => (current === paper.id ? null : paper.id))}
-            panelId={panelId}
-          />
-        ))}
-      </ul>
-      <div id={panelId} className="min-w-0 empty:hidden md:col-span-2">
-        {openPaper && createElement(PAPER_VISUALS[openPaper.id], { key: openPaper.id, paper: openPaper })}
-      </div>
+      {papers.filter((paper) => PAPER_VISUALS[paper.id]).map((paper) => (
+        <div key={paper.id} className="mt-4"><PaperPreview paper={paper} /></div>
+      ))}
     </article>
   )
 }
