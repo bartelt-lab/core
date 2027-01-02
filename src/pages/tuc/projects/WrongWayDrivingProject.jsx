@@ -10,6 +10,8 @@ import {
   FiCpu,
   FiDownload,
   FiMap,
+  FiPause,
+  FiPlay,
   FiSliders,
 } from 'react-icons/fi'
 import { useLanguage } from '../../../i18n/useLanguage'
@@ -88,10 +90,14 @@ const TRAFFIC_CSS = `
   .wwd-ahead-2 { animation-delay: -18s; }
   .wwd-paused * { animation-play-state: paused; }
   /* The blur of the menu bar is computed again for every frame while the picture
-     moves: half of all the drawing here. At the top of the page only the night sky
-     is behind the bar, and nobody can see the blur. Once text slides under it, it
-     has to be back. */
-  body:has(.wwd-at-top) :is(.backdrop-blur-xl, .backdrop-blur-md) { backdrop-filter: none; -webkit-backdrop-filter: none; }
+     moves: more than half of all the drawing here. So the bar is solid meanwhile, in
+     the colour it has over the night sky. Without the blur alone, text would show
+     through it. */
+  body:has(.wwd-moving) .backdrop-blur-xl {
+    backdrop-filter: none; -webkit-backdrop-filter: none;
+    background-color: rgb(var(--bg-white));
+    background-color: color-mix(in srgb, rgb(var(--bg-white)) 90%, #0a101d);
+  }
   ${keyframes('wwd-oncoming', drive(ONCOMING, false, (scale) => `transform: scale(${(scale / ONCOMING.drawnAt).toFixed(4)});`))}
   ${keyframes('wwd-glow', drive(ONCOMING, false, (scale, closeness) =>
     `transform: scale(${(ONCOMING.drawnAt * scale ** -0.35).toFixed(4)}); opacity: ${Math.min(1, closeness / 0.2, (1 - closeness) / 0.1).toFixed(2)};`))}
@@ -203,13 +209,13 @@ const NightRoad = () => (
 )
 
 const NightScene = ({ pick }) => {
-  // The traffic stands still while the picture is off screen.
+  // The traffic stands still while the picture is off screen, or when the visitor
+  // stops it.
   const { ref, inView } = useInView({ initialInView: true })
-  const { ref: topRef, inView: atTop } = useInView()
+  const [stopped, setStopped] = useState(false)
 
   return (
     <>
-      <span ref={topRef} aria-hidden="true" className="absolute left-0 top-5 h-px w-px" />
       <div
         ref={ref}
         role="img"
@@ -217,7 +223,7 @@ const NightScene = ({ pick }) => {
           'View from a car on a motorway at night. A pair of headlights is coming straight toward the viewer in the same lane.',
           'Blick aus einem Auto auf eine nächtliche Autobahn. Auf der eigenen Spur kommt ein Scheinwerferpaar direkt auf den Betrachter zu.',
         )}
-        className={`wwd-scene relative h-full w-full overflow-hidden ${inView ? '' : 'wwd-paused'} ${inView && atTop ? 'wwd-at-top' : ''}`}
+        className={`wwd-scene relative h-full w-full overflow-hidden ${inView && !stopped ? 'wwd-moving' : 'wwd-paused'}`}
       >
         <style>{TRAFFIC_CSS}</style>
         <div className="wwd-stage">
@@ -228,6 +234,14 @@ const NightScene = ({ pick }) => {
           <div className="wwd-dazzle" style={box(430, -60, 880, 800)} />
         </div>
       </div>
+      <button
+        type="button"
+        onClick={() => setStopped(!stopped)}
+        aria-label={stopped ? pick('Play the animation', 'Animation abspielen') : pick('Pause the animation', 'Animation anhalten')}
+        className="absolute bottom-4 right-4 z-20 flex h-11 w-11 items-center justify-center rounded-full border border-[#ffffff40] bg-[#0a101dcc] text-white transition hover:border-[#ffffff99] motion-reduce:hidden md:right-6"
+      >
+        {stopped ? <FiPlay className="h-4 w-4" aria-hidden="true" /> : <FiPause className="h-4 w-4" aria-hidden="true" />}
+      </button>
     </>
   )
 }
