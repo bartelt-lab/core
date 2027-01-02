@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { useInView } from 'react-intersection-observer'
 import { Link } from 'react-router-dom'
 import {
   FiAlertTriangle,
@@ -51,89 +52,114 @@ const quad = (x1, x2, t1, t2) =>
 const DASHES = [[0.07, 0.085], [0.11, 0.14], [0.19, 0.25], [0.34, 0.46], [0.64, 0.88]]
 const POSTS = [0.05, 0.08, 0.125, 0.19, 0.29, 0.45, 0.7]
 
-// Both directions of traffic loop endlessly, two copies each, half a loop apart.
-// A car is scaled around the vanishing point: small is far away. Lights glow
-// relatively larger when far, so they stay visible there and do not wash out the
-// text when near.
+// The traffic runs in an endless loop on top of the still picture. Every car and
+// every glow is an HTML layer of its own that only changes `transform` and
+// `opacity`, so the graphics card moves it and nothing is drawn again. Do not move
+// them into the SVG, and keep them small: a layer is drawn once, at the size it
+// has here, and then scaled.
 //
-// Oncoming: a new car starts while the one before it is still far away, as a point
-// of light inside its glare, so nobody sees it appear.
+// Coordinates are those of the picture. A car is scaled around the vanishing
+// point: small is far away. There is one wrong-way car at a time. When it passes
+// the viewer, its light dazzles (`wwd-dazzle`), and the next one starts as a point
+// on the horizon behind that light.
 const FAR = 0.015
-const drive = (name, near, away) => {
-  const frames = Array.from({ length: 41 }, (_, i) => {
-    const time = i / 40
-    const closeness = away ? 1 - time : time
-    const scale = FAR * (near / FAR) ** (closeness ** 1.45)
-    return {
-      at: `${(time * 100).toFixed(1)}%`,
-      scale: scale.toFixed(4),
-      opacity: Math.min(1, closeness / 0.15).toFixed(2),
-      glowScale: (scale ** -0.35).toFixed(4),
-      glowOpacity: Math.min(1, (1 - closeness) / 0.12).toFixed(2),
-    }
+const ONCOMING = { seconds: 11, near: 7.5, drawnAt: 3 }
+const AHEAD = { seconds: 22, near: 2.4, drawnAt: 1.2 }
+
+const keyframes = (name, steps) => `@keyframes ${name} { ${steps.join(' ')} }`
+const drive = ({ near }, away, step) =>
+  Array.from({ length: 41 }, (_, i) => {
+    const closeness = away ? 1 - i / 40 : i / 40
+    return `${i * 2.5}% { ${step(FAR * (near / FAR) ** (closeness ** 1.45), closeness)} }`
   })
-  return `
-  @keyframes ${name} { ${frames.map((k) => `${k.at} { transform: scale(${k.scale}); opacity: ${k.opacity}; }`).join(' ')} }
-  @keyframes ${name}-glow { ${frames.map((k) => `${k.at} { transform: scale(${k.glowScale}); opacity: ${k.glowOpacity}; }`).join(' ')} }`
-}
-const LOOP_CSS = `
-  .wwd-car { transform-origin: ${VP[0]}px ${VP[1]}px; animation: wwd-oncoming 14s linear infinite; }
-  .wwd-glow { transform-box: fill-box; transform-origin: center; animation: wwd-oncoming-glow 14s linear infinite; }
-  .wwd-ahead { animation: wwd-ahead 20s linear infinite; }
-  .wwd-ahead .wwd-glow { animation: wwd-ahead-glow 20s linear infinite; }
-  .wwd-oncoming-1, .wwd-oncoming-1 .wwd-glow { animation-delay: -8s; }
-  .wwd-oncoming-2, .wwd-oncoming-2 .wwd-glow { animation-delay: -1s; }
-  .wwd-ahead-1, .wwd-ahead-1 .wwd-glow { animation-delay: -7s; }
-  .wwd-ahead-2, .wwd-ahead-2 .wwd-glow { animation-delay: -17s; }
-  ${drive('wwd-oncoming', 7.5, false)}
-  ${drive('wwd-ahead', 2.4, true)}
+
+const TRAFFIC_CSS = `
+  .wwd-scene { container-type: size; }
+  .wwd-stage { position: absolute; width: max(100cqw, 200cqh); aspect-ratio: 2; left: 50%; top: 50%; translate: -50% -50%; }
+  .wwd-stage > *, .wwd-stage > * > * { position: absolute; }
+  .wwd-car { inset: 0; transform-origin: ${(VP[0] / 1280) * 100}% ${(VP[1] / 640) * 100}%; }
+  .wwd-car, .wwd-glow, .wwd-dazzle { will-change: transform, opacity; }
+  .wwd-glow { border-radius: 50%; background: radial-gradient(closest-side, #fffbebf2, #fef3c799 12%, #fde68a24 45%, #fde68a00); }
+  .wwd-dazzle { background: radial-gradient(closest-side, #fff7dbd9, #fde68a73 35%, #fde68a1f 65%, #fde68a00); }
+  .wwd-oncoming { animation: wwd-oncoming ${ONCOMING.seconds}s linear -4s infinite; }
+  .wwd-glow { animation: wwd-glow ${ONCOMING.seconds}s linear -4s infinite; }
+  .wwd-dazzle { animation: wwd-dazzle ${ONCOMING.seconds}s linear -4s infinite; }
+  .wwd-ahead { animation: wwd-ahead ${AHEAD.seconds}s linear -8s infinite; }
+  .wwd-ahead-2 { animation-delay: -18s; }
+  .wwd-paused * { animation-play-state: paused; }
+  /* The blur of the menu bar is computed again for every frame while the picture
+     moves: half of all the drawing here. At the top of the page only the night sky
+     is behind the bar, and nobody can see the blur. Once text slides under it, it
+     has to be back. */
+  body:has(.wwd-at-top) :is(.backdrop-blur-xl, .backdrop-blur-md) { backdrop-filter: none; -webkit-backdrop-filter: none; }
+  ${keyframes('wwd-oncoming', drive(ONCOMING, false, (scale) => `transform: scale(${(scale / ONCOMING.drawnAt).toFixed(4)});`))}
+  ${keyframes('wwd-glow', drive(ONCOMING, false, (scale, closeness) =>
+    `transform: scale(${(ONCOMING.drawnAt * scale ** -0.35).toFixed(4)}); opacity: ${Math.min(1, closeness / 0.2, (1 - closeness) / 0.1).toFixed(2)};`))}
+  @keyframes wwd-dazzle { 0% { opacity: 1; } 5% { opacity: .75; } 17%, 82% { opacity: 0; } 93% { opacity: .6; } 100% { opacity: 1; } }
+  ${keyframes('wwd-ahead', drive(AHEAD, true, (scale, closeness) =>
+    `transform: scale(${(scale / AHEAD.drawnAt).toFixed(4)}); opacity: ${Math.min(1, closeness / 0.3).toFixed(2)};`))}
   @media (prefers-reduced-motion: reduce) {
-    .wwd-car, .wwd-car .wwd-glow { animation: none; }
-    .wwd-oncoming-2 { display: none; }
-    .wwd-ahead-1 { transform: scale(.13); }
-    .wwd-ahead-2 { transform: scale(.06); }
+    .wwd-stage * { animation: none; }
+    .wwd-dazzle { opacity: 0; }
+    .wwd-oncoming { transform: scale(${1 / ONCOMING.drawnAt}); }
+    .wwd-glow { transform: scale(${ONCOMING.drawnAt}); }
+    .wwd-ahead { transform: scale(${0.13 / AHEAD.drawnAt}); }
+    .wwd-ahead-2 { transform: scale(${0.06 / AHEAD.drawnAt}); }
   }
 `
 
-const OncomingCar = ({ className }) => (
-  <g className={`wwd-car ${className}`}>
-    <ellipse className="wwd-glow" cx="836" cy="432" rx="46" ry="74" fill="url(#wwd-glow)" fillOpacity="0.4" />
-    <path d="M806 354 L812 326 Q814 320 822 320 H860 Q868 320 870 326 L876 354 V374 H806 Z" fill="#0b1120" />
-    <circle className="wwd-glow" cx="816" cy="356" r="118" fill="url(#wwd-glow)" />
-    <circle className="wwd-glow" cx="866" cy="356" r="118" fill="url(#wwd-glow)" />
-    <circle cx="816" cy="356" r="8" fill="#ffffff" />
-    <circle cx="866" cy="356" r="8" fill="#ffffff" />
-  </g>
+// Places a box given in picture coordinates, enlarged around the vanishing point.
+const box = (x, y, width, height, enlarged = 1, size = enlarged) => {
+  const centre = [x + width / 2, y + height / 2].map((n, i) => VP[i] + (n - VP[i]) * enlarged)
+  return {
+    left: `${((centre[0] - (width * size) / 2) / 1280) * 100}%`,
+    top: `${((centre[1] - (height * size) / 2) / 640) * 100}%`,
+    width: `${((width * size) / 1280) * 100}%`,
+    height: `${((height * size) / 640) * 100}%`,
+  }
+}
+
+const OncomingCar = () => (
+  <div className="wwd-car wwd-oncoming">
+    <svg viewBox="804 318 74 58" style={box(804, 318, 74, 58, ONCOMING.drawnAt)}>
+      <path d="M806 354 L812 326 Q814 320 822 320 H860 Q868 320 870 326 L876 354 V374 H806 Z" fill="#0b1120" />
+    </svg>
+    <div className="wwd-glow" style={box(698, 238, 236, 236, ONCOMING.drawnAt, 1)} />
+    <div className="wwd-glow" style={box(748, 238, 236, 236, ONCOMING.drawnAt, 1)} />
+    <svg viewBox="804 318 74 58" style={box(804, 318, 74, 58, ONCOMING.drawnAt)}>
+      <circle cx="816" cy="356" r="8" fill="#ffffff" />
+      <circle cx="866" cy="356" r="8" fill="#ffffff" />
+    </svg>
+  </div>
 )
 
 // Traffic in the right direction, seen from behind in the right lane: it passes
-// the viewer and drives off. Scale 1 stands on the lower edge of the picture.
-const CarAhead = ({ className }) => (
-  <g className={`wwd-car wwd-ahead ${className}`}>
-    <rect x="1066" y="616" width="34" height="26" rx="6" fill="#020617" />
-    <rect x="1200" y="616" width="34" height="26" rx="6" fill="#020617" />
-    <path d="M1052 560 Q1052 542 1066 536 L1084 490 Q1089 476 1106 476 H1194 Q1211 476 1216 490 L1234 536 Q1248 542 1248 560 V614 Q1248 624 1238 624 H1062 Q1052 624 1052 614 Z" fill="#0b1120" />
-    <path d="M1084 534 L1099 495 Q1102 488 1110 488 H1190 Q1198 488 1201 495 L1216 534 Z" fill="#27364f" />
-    <rect x="1122" y="578" width="56" height="16" rx="3" fill="#94a3b8" opacity="0.7" />
-    <circle className="wwd-glow" cx="1077" cy="562" r="46" fill="url(#wwd-tail)" />
-    <circle className="wwd-glow" cx="1223" cy="562" r="46" fill="url(#wwd-tail)" />
-    <rect x="1060" y="554" width="36" height="15" rx="6" fill="#ef4444" />
-    <rect x="1204" y="554" width="36" height="15" rx="6" fill="#ef4444" />
-  </g>
+// the viewer and drives off. At scale 1 it stands on the lower edge of the picture.
+const CarAhead = ({ className = '' }) => (
+  <div className={`wwd-car wwd-ahead ${className}`}>
+    <svg viewBox="1030 470 240 176" style={box(1030, 470, 240, 176, AHEAD.drawnAt)}>
+      <defs>
+        <radialGradient id="wwd-tail">
+          <stop offset="0" stopColor="#f87171" stopOpacity="0.9" />
+          <stop offset="0.3" stopColor="#ef4444" stopOpacity="0.35" />
+          <stop offset="1" stopColor="#ef4444" stopOpacity="0" />
+        </radialGradient>
+      </defs>
+      <rect x="1066" y="616" width="34" height="26" rx="6" fill="#020617" />
+      <rect x="1200" y="616" width="34" height="26" rx="6" fill="#020617" />
+      <path d="M1052 560 Q1052 542 1066 536 L1084 490 Q1089 476 1106 476 H1194 Q1211 476 1216 490 L1234 536 Q1248 542 1248 560 V614 Q1248 624 1238 624 H1062 Q1052 624 1052 614 Z" fill="#0b1120" />
+      <path d="M1084 534 L1099 495 Q1102 488 1110 488 H1190 Q1198 488 1201 495 L1216 534 Z" fill="#27364f" />
+      <rect x="1122" y="578" width="56" height="16" rx="3" fill="#94a3b8" opacity="0.7" />
+      <circle cx="1077" cy="562" r="46" fill="url(#wwd-tail)" />
+      <circle cx="1223" cy="562" r="46" fill="url(#wwd-tail)" />
+      <rect x="1060" y="554" width="36" height="15" rx="6" fill="#ef4444" />
+      <rect x="1204" y="554" width="36" height="15" rx="6" fill="#ef4444" />
+    </svg>
+  </div>
 )
 
-const NightScene = ({ pick }) => (
-  <svg
-    viewBox="0 0 1280 640"
-    preserveAspectRatio="xMidYMid slice"
-    role="img"
-    aria-label={pick(
-      'View from a car on a motorway at night. A pair of headlights is coming straight toward the viewer in the same lane.',
-      'Blick aus einem Auto auf eine nächtliche Autobahn. Auf der eigenen Spur kommt ein Scheinwerferpaar direkt auf den Betrachter zu.',
-    )}
-    className="block h-full w-full"
-  >
-    <style>{LOOP_CSS}</style>
+const NightRoad = () => (
+  <svg viewBox="0 0 1280 640" className="inset-0 h-full w-full">
     <defs>
       <linearGradient id="wwd-sky" x1="0" y1="0" x2="0" y2="1">
         <stop offset="0" stopColor="#070c18" />
@@ -143,17 +169,6 @@ const NightScene = ({ pick }) => (
         <stop offset="0" stopColor="#1e293b" />
         <stop offset="1" stopColor="#111827" />
       </linearGradient>
-      <radialGradient id="wwd-glow">
-        <stop offset="0" stopColor="#fffbeb" stopOpacity="0.95" />
-        <stop offset="0.12" stopColor="#fef3c7" stopOpacity="0.6" />
-        <stop offset="0.45" stopColor="#fde68a" stopOpacity="0.14" />
-        <stop offset="1" stopColor="#fde68a" stopOpacity="0" />
-      </radialGradient>
-      <radialGradient id="wwd-tail">
-        <stop offset="0" stopColor="#f87171" stopOpacity="0.9" />
-        <stop offset="0.3" stopColor="#ef4444" stopOpacity="0.35" />
-        <stop offset="1" stopColor="#ef4444" stopOpacity="0" />
-      </radialGradient>
     </defs>
 
     <rect width="1280" height="640" fill="#0a101d" />
@@ -184,15 +199,38 @@ const NightScene = ({ pick }) => (
         </g>
       )
     })}
-
-    <CarAhead className="wwd-ahead-2" />
-    <CarAhead className="wwd-ahead-1" />
-
-    {/* The oncoming headlights in the viewer's lane */}
-    <OncomingCar className="wwd-oncoming-2" />
-    <OncomingCar className="wwd-oncoming-1" />
   </svg>
 )
+
+const NightScene = ({ pick }) => {
+  // The traffic stands still while the picture is off screen.
+  const { ref, inView } = useInView({ initialInView: true })
+  const { ref: topRef, inView: atTop } = useInView()
+
+  return (
+    <>
+      <span ref={topRef} aria-hidden="true" className="absolute left-0 top-5 h-px w-px" />
+      <div
+        ref={ref}
+        role="img"
+        aria-label={pick(
+          'View from a car on a motorway at night. A pair of headlights is coming straight toward the viewer in the same lane.',
+          'Blick aus einem Auto auf eine nächtliche Autobahn. Auf der eigenen Spur kommt ein Scheinwerferpaar direkt auf den Betrachter zu.',
+        )}
+        className={`wwd-scene relative h-full w-full overflow-hidden ${inView ? '' : 'wwd-paused'} ${inView && atTop ? 'wwd-at-top' : ''}`}
+      >
+        <style>{TRAFFIC_CSS}</style>
+        <div className="wwd-stage">
+          <NightRoad />
+          <CarAhead className="wwd-ahead-2" />
+          <CarAhead />
+          <OncomingCar />
+          <div className="wwd-dazzle" style={box(430, -60, 880, 800)} />
+        </div>
+      </div>
+    </>
+  )
+}
 
 // The traffic scene from the project pitch, reduced to one edge node and told in
 // three steps. Road greys, vehicle colours and signal reds are the same in both
