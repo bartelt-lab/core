@@ -51,6 +51,57 @@ const quad = (x1, x2, t1, t2) =>
 const DASHES = [[0.07, 0.085], [0.11, 0.14], [0.19, 0.25], [0.34, 0.46], [0.64, 0.88]]
 const POSTS = [0.05, 0.08, 0.125, 0.19, 0.29, 0.45, 0.7]
 
+// The oncoming cars drive past the viewer in an endless loop. Two copies take
+// turns, half a loop apart. Each is on the road for a little more than half of
+// it, so the next headlights appear far away just before the last ones leave at
+// the lower edge. Scale 1 is the car as drawn below; it grows from the vanishing
+// point. The glow grows more slowly than the car: far headlights stay visible,
+// near ones do not wash out the text.
+const LOOP_SECONDS = 14
+const ON_ROAD = 0.57
+const FAR = 0.05
+const NEAR = 7.5
+const APPROACH = Array.from({ length: 33 }, (_, i) => {
+  const t = i / 32
+  const scale = FAR * (NEAR / FAR) ** (t ** 1.15)
+  return {
+    at: `${(t * ON_ROAD * 100).toFixed(2)}%`,
+    scale: scale.toFixed(4),
+    opacity: Math.min(1, t / 0.08).toFixed(2),
+    glowScale: (scale ** -0.35).toFixed(4),
+    glowOpacity: Math.min(1, (1 - t) / 0.2).toFixed(2),
+  }
+})
+const LOOP_CSS = `
+  .wwd-car { transform-origin: ${VP[0]}px ${VP[1]}px; animation: wwd-approach ${LOOP_SECONDS}s linear infinite; }
+  .wwd-glow { transform-box: fill-box; transform-origin: center; animation: wwd-glow ${LOOP_SECONDS}s linear infinite; }
+  .wwd-first, .wwd-first .wwd-glow { animation-delay: -3s; }
+  .wwd-second, .wwd-second .wwd-glow { animation-delay: ${LOOP_SECONDS / 2 - 3}s; animation-fill-mode: backwards; }
+  @keyframes wwd-approach {
+    ${APPROACH.map((k) => `${k.at} { transform: scale(${k.scale}); opacity: ${k.opacity}; }`).join(' ')}
+    ${(ON_ROAD * 100 + 0.01).toFixed(2)}%, 100% { transform: scale(${NEAR}); opacity: 0; }
+  }
+  @keyframes wwd-glow {
+    ${APPROACH.map((k) => `${k.at} { transform: scale(${k.glowScale}); opacity: ${k.glowOpacity}; }`).join(' ')}
+    100% { transform: scale(${APPROACH.at(-1).glowScale}); opacity: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .wwd-car, .wwd-glow { animation: none; }
+    .wwd-second { display: none; }
+  }
+`
+
+const OncomingCar = ({ className }) => (
+  <g className={`wwd-car ${className}`}>
+    <ellipse className="wwd-glow" cx="836" cy="432" rx="46" ry="74" fill="url(#wwd-glow)" fillOpacity="0.4" />
+    <path d="M806 354 L812 326 Q814 320 822 320 H860 Q868 320 870 326 L876 354 V374 H806 Z" fill="#0b1120" />
+    <circle className="wwd-glow" cx="816" cy="356" r="118" fill="url(#wwd-glow)" />
+    <circle className="wwd-glow" cx="866" cy="356" r="118" fill="url(#wwd-glow)" />
+    <circle cx="816" cy="356" r="8" fill="#ffffff" />
+    <circle cx="866" cy="356" r="8" fill="#ffffff" />
+  </g>
+)
+
 const NightScene = ({ pick }) => (
   <svg
     viewBox="0 0 1280 640"
@@ -62,11 +113,7 @@ const NightScene = ({ pick }) => (
     )}
     className="block h-full w-full"
   >
-    <style>{`
-      .wwd-lights { transform-origin: ${VP[0]}px ${VP[1]}px; animation: wwd-approach 5s cubic-bezier(.45,0,.75,.6) both; }
-      @keyframes wwd-approach { from { transform: scale(.3); } to { transform: scale(1); } }
-      @media (prefers-reduced-motion: reduce) { .wwd-lights { animation: none; } }
-    `}</style>
+    <style>{LOOP_CSS}</style>
     <defs>
       <linearGradient id="wwd-sky" x1="0" y1="0" x2="0" y2="1">
         <stop offset="0" stopColor="#070c18" />
@@ -125,14 +172,8 @@ const NightScene = ({ pick }) => (
     })}
 
     {/* The oncoming headlights in the viewer's lane */}
-    <g className="wwd-lights">
-      <ellipse cx="836" cy="432" rx="46" ry="74" fill="url(#wwd-glow)" opacity="0.4" />
-      <path d="M806 354 L812 326 Q814 320 822 320 H860 Q868 320 870 326 L876 354 V374 H806 Z" fill="#0b1120" />
-      <circle cx="816" cy="356" r="118" fill="url(#wwd-glow)" />
-      <circle cx="866" cy="356" r="118" fill="url(#wwd-glow)" />
-      <circle cx="816" cy="356" r="8" fill="#ffffff" />
-      <circle cx="866" cy="356" r="8" fill="#ffffff" />
-    </g>
+    <OncomingCar className="wwd-second" />
+    <OncomingCar className="wwd-first" />
   </svg>
 )
 
