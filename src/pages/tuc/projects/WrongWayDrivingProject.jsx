@@ -51,43 +51,47 @@ const quad = (x1, x2, t1, t2) =>
 const DASHES = [[0.07, 0.085], [0.11, 0.14], [0.19, 0.25], [0.34, 0.46], [0.64, 0.88]]
 const POSTS = [0.05, 0.08, 0.125, 0.19, 0.29, 0.45, 0.7]
 
-// The oncoming cars drive past the viewer in an endless loop. Two copies take
-// turns, half a loop apart. Each is on the road for a little more than half of
-// it, so the next headlights appear far away just before the last ones leave at
-// the lower edge. Scale 1 is the car as drawn below; it grows from the vanishing
-// point. The glow grows more slowly than the car: far headlights stay visible,
-// near ones do not wash out the text.
-const LOOP_SECONDS = 14
-const ON_ROAD = 0.57
-const FAR = 0.05
-const NEAR = 7.5
-const APPROACH = Array.from({ length: 33 }, (_, i) => {
-  const t = i / 32
-  const scale = FAR * (NEAR / FAR) ** (t ** 1.15)
-  return {
-    at: `${(t * ON_ROAD * 100).toFixed(2)}%`,
-    scale: scale.toFixed(4),
-    opacity: Math.min(1, t / 0.08).toFixed(2),
-    glowScale: (scale ** -0.35).toFixed(4),
-    glowOpacity: Math.min(1, (1 - t) / 0.2).toFixed(2),
-  }
-})
+// Both directions of traffic loop endlessly, two copies each, half a loop apart.
+// A car is scaled around the vanishing point: small is far away. Lights glow
+// relatively larger when far, so they stay visible there and do not wash out the
+// text when near.
+//
+// Oncoming: a new car starts while the one before it is still far away, as a point
+// of light inside its glare, so nobody sees it appear.
+const FAR = 0.015
+const drive = (name, near, away) => {
+  const frames = Array.from({ length: 41 }, (_, i) => {
+    const time = i / 40
+    const closeness = away ? 1 - time : time
+    const scale = FAR * (near / FAR) ** (closeness ** 1.45)
+    return {
+      at: `${(time * 100).toFixed(1)}%`,
+      scale: scale.toFixed(4),
+      opacity: Math.min(1, closeness / 0.15).toFixed(2),
+      glowScale: (scale ** -0.35).toFixed(4),
+      glowOpacity: Math.min(1, (1 - closeness) / 0.12).toFixed(2),
+    }
+  })
+  return `
+  @keyframes ${name} { ${frames.map((k) => `${k.at} { transform: scale(${k.scale}); opacity: ${k.opacity}; }`).join(' ')} }
+  @keyframes ${name}-glow { ${frames.map((k) => `${k.at} { transform: scale(${k.glowScale}); opacity: ${k.glowOpacity}; }`).join(' ')} }`
+}
 const LOOP_CSS = `
-  .wwd-car { transform-origin: ${VP[0]}px ${VP[1]}px; animation: wwd-approach ${LOOP_SECONDS}s linear infinite; }
-  .wwd-glow { transform-box: fill-box; transform-origin: center; animation: wwd-glow ${LOOP_SECONDS}s linear infinite; }
-  .wwd-first, .wwd-first .wwd-glow { animation-delay: -3s; }
-  .wwd-second, .wwd-second .wwd-glow { animation-delay: ${LOOP_SECONDS / 2 - 3}s; animation-fill-mode: backwards; }
-  @keyframes wwd-approach {
-    ${APPROACH.map((k) => `${k.at} { transform: scale(${k.scale}); opacity: ${k.opacity}; }`).join(' ')}
-    ${(ON_ROAD * 100 + 0.01).toFixed(2)}%, 100% { transform: scale(${NEAR}); opacity: 0; }
-  }
-  @keyframes wwd-glow {
-    ${APPROACH.map((k) => `${k.at} { transform: scale(${k.glowScale}); opacity: ${k.glowOpacity}; }`).join(' ')}
-    100% { transform: scale(${APPROACH.at(-1).glowScale}); opacity: 0; }
-  }
+  .wwd-car { transform-origin: ${VP[0]}px ${VP[1]}px; animation: wwd-oncoming 14s linear infinite; }
+  .wwd-glow { transform-box: fill-box; transform-origin: center; animation: wwd-oncoming-glow 14s linear infinite; }
+  .wwd-ahead { animation: wwd-ahead 20s linear infinite; }
+  .wwd-ahead .wwd-glow { animation: wwd-ahead-glow 20s linear infinite; }
+  .wwd-oncoming-1, .wwd-oncoming-1 .wwd-glow { animation-delay: -8s; }
+  .wwd-oncoming-2, .wwd-oncoming-2 .wwd-glow { animation-delay: -1s; }
+  .wwd-ahead-1, .wwd-ahead-1 .wwd-glow { animation-delay: -7s; }
+  .wwd-ahead-2, .wwd-ahead-2 .wwd-glow { animation-delay: -17s; }
+  ${drive('wwd-oncoming', 7.5, false)}
+  ${drive('wwd-ahead', 2.4, true)}
   @media (prefers-reduced-motion: reduce) {
-    .wwd-car, .wwd-glow { animation: none; }
-    .wwd-second { display: none; }
+    .wwd-car, .wwd-car .wwd-glow { animation: none; }
+    .wwd-oncoming-2 { display: none; }
+    .wwd-ahead-1 { transform: scale(.13); }
+    .wwd-ahead-2 { transform: scale(.06); }
   }
 `
 
@@ -99,6 +103,22 @@ const OncomingCar = ({ className }) => (
     <circle className="wwd-glow" cx="866" cy="356" r="118" fill="url(#wwd-glow)" />
     <circle cx="816" cy="356" r="8" fill="#ffffff" />
     <circle cx="866" cy="356" r="8" fill="#ffffff" />
+  </g>
+)
+
+// Traffic in the right direction, seen from behind in the right lane: it passes
+// the viewer and drives off. Scale 1 stands on the lower edge of the picture.
+const CarAhead = ({ className }) => (
+  <g className={`wwd-car wwd-ahead ${className}`}>
+    <rect x="1066" y="616" width="34" height="26" rx="6" fill="#020617" />
+    <rect x="1200" y="616" width="34" height="26" rx="6" fill="#020617" />
+    <path d="M1052 560 Q1052 542 1066 536 L1084 490 Q1089 476 1106 476 H1194 Q1211 476 1216 490 L1234 536 Q1248 542 1248 560 V614 Q1248 624 1238 624 H1062 Q1052 624 1052 614 Z" fill="#0b1120" />
+    <path d="M1084 534 L1099 495 Q1102 488 1110 488 H1190 Q1198 488 1201 495 L1216 534 Z" fill="#27364f" />
+    <rect x="1122" y="578" width="56" height="16" rx="3" fill="#94a3b8" opacity="0.7" />
+    <circle className="wwd-glow" cx="1077" cy="562" r="46" fill="url(#wwd-tail)" />
+    <circle className="wwd-glow" cx="1223" cy="562" r="46" fill="url(#wwd-tail)" />
+    <rect x="1060" y="554" width="36" height="15" rx="6" fill="#ef4444" />
+    <rect x="1204" y="554" width="36" height="15" rx="6" fill="#ef4444" />
   </g>
 )
 
@@ -128,6 +148,11 @@ const NightScene = ({ pick }) => (
         <stop offset="0.12" stopColor="#fef3c7" stopOpacity="0.6" />
         <stop offset="0.45" stopColor="#fde68a" stopOpacity="0.14" />
         <stop offset="1" stopColor="#fde68a" stopOpacity="0" />
+      </radialGradient>
+      <radialGradient id="wwd-tail">
+        <stop offset="0" stopColor="#f87171" stopOpacity="0.9" />
+        <stop offset="0.3" stopColor="#ef4444" stopOpacity="0.35" />
+        <stop offset="1" stopColor="#ef4444" stopOpacity="0" />
       </radialGradient>
     </defs>
 
@@ -160,20 +185,12 @@ const NightScene = ({ pick }) => (
       )
     })}
 
-    {/* Traffic in the right direction, ahead in the right lane */}
-    {[0.06, 0.13].map((t) => {
-      const [x, y] = at(1150, t)
-      return (
-        <g key={t} fill="#ef4444">
-          <circle cx={x - 62 * t} cy={y - 44 * t} r={Math.max(1.4, 13 * t)} />
-          <circle cx={x + 62 * t} cy={y - 44 * t} r={Math.max(1.4, 13 * t)} />
-        </g>
-      )
-    })}
+    <CarAhead className="wwd-ahead-2" />
+    <CarAhead className="wwd-ahead-1" />
 
     {/* The oncoming headlights in the viewer's lane */}
-    <OncomingCar className="wwd-second" />
-    <OncomingCar className="wwd-first" />
+    <OncomingCar className="wwd-oncoming-2" />
+    <OncomingCar className="wwd-oncoming-1" />
   </svg>
 )
 
